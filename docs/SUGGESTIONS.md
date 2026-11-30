@@ -1,7 +1,8 @@
 # Suggestions: from character builder to an all-in-one table tool
 
 Ideas for growing DaybreakBuilder into a tool for both players and GMs. Kept as a backlog: move an item into the
-roadmap in the README when work on it starts, and into *Done* when it ships.
+roadmap in the README when work on it starts, and into *Done* when it ships. The full history, release by release,
+is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Done
 
@@ -22,6 +23,7 @@ roadmap in the README when work on it starts, and into *Done* when it ships.
 | 2.1.0 | **Party treasury** | Shared purse and loot on the Party tab: deposit, withdraw, split coins (by value or coin by coin, half shares), give items to characters and take them back, unidentified magic items (generic name for players, no attunement), and a ledger with undo. |
 | 2.1.0 | **Level-up wizard** | *Level up* on the Sheet and in Play mode: class or multiclass (prerequisites checked), hit points (average or rolled), only the new level's choices, and a before/after summary. One undo step; Cancel changes nothing. |
 | 2.1.0 | **Compendium filters and rules glossary** | Spells by level, school, class, ritual and concentration; magic items by rarity, category and attunement; creatures by CR. Conditions and weapon properties show their rules as tooltips in Play mode, the tracker and item details (from the loaded content, picking the version for the character's rules). |
+| 2.5.0 | **Android tablet app** | The same app on Android tablets: touch-sized controls, tap instead of hover, numeric keypads, portrait layout, the player screen, a signed APK with each release. Campaign folders, the custom content folder and portable mode stay desktop-only. |
 
 Also in the app before this backlog: the rules engine that computes every character's real numbers (AC, HP, saves,
 passives, spell DCs, attacks, feature uses), creature stat blocks from loaded content, the party overview, the
@@ -54,10 +56,6 @@ Follow-ups from the navigation review (1.3.5):
 
 - **First step (done):** export and import a campaign as a file, since the app is local-only.
 - **Later:** live sync between devices, which needs a server.
-
-## Later
-
-- Map and handout viewer.
 
 ## Not planned
 
