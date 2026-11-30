@@ -19,6 +19,7 @@
 			<grant type="Grants" id="ID_INTERNAL_GRANTS_ARMOR_CLASS_BASE" />
 			<grant type="Grants" id="ID_INTERNAL_GRANTS_ARMOR_CLASS_DEXTERITY_MODIFIER" />
 			<grant type="Grants" id="ID_INTERNAL_GRANTS_HP_CONSTITUTION_MODIFIER" />
+			<grant type="Grants" id="ID_INTERNAL_GRANTS_MULTICLASS_SPELLCASTING" />
 			<select type="Race" name="Race" />
 			<select type="Class" name="Class" />
 			<select type="Background" name="Background" />
