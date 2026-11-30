@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
+import { PlayerViewPage } from "./pages/PlayerViewPage";
 import { AppProvider } from "./state/app";
 import "./styles.css";
 import { applyTheme, storedTheme } from "./theme";
@@ -8,10 +9,17 @@ import { applyTheme, storedTheme } from "./theme";
 // Before the first render, so the page never flashes in the wrong theme.
 applyTheme(storedTheme());
 
+// The players' window (opened from the initiative tracker) shows only the shared turn order.
+const playerWindow = new URLSearchParams(location.search).get("view") === "player";
+
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <AppProvider>
-      <App />
-    </AppProvider>
+    {playerWindow ? (
+      <PlayerViewPage />
+    ) : (
+      <AppProvider>
+        <App />
+      </AppProvider>
+    )}
   </StrictMode>,
 );

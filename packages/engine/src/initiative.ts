@@ -18,7 +18,8 @@ export interface TrackedCondition {
 
 export interface Combatant {
   id: string;
-  kind: "character" | "monster";
+  /** "lair": the lair's actions, on initiative 20 (losing ties). */
+  kind: "character" | "monster" | "lair";
   name: string;
   /** Saved character (kind "character"). */
   characterId?: string;
@@ -38,6 +39,8 @@ export interface Combatant {
   legendary?: { max: number; used: number };
   defeated: boolean;
   note: string;
+  /** Kept off the players' view (not yet revealed). */
+  hidden?: boolean;
 }
 
 export interface Combat {
@@ -77,12 +80,69 @@ export function logCombat(c: Combat, text: string): Combat {
   return { ...c, log: [...c.log, text].slice(-COMBAT_LOG_LIMIT) };
 }
 
-/** Turn order: highest initiative first; ties go to the higher bonus, then by name. Missing initiative goes last. */
+/** Turn order: highest initiative first; lair actions lose ties, then the higher bonus wins, then by name. Missing initiative goes last. */
 export function turnOrder(combatants: Combatant[]): Combatant[] {
+  const lair = (c: Combatant) => (c.kind === "lair" ? 1 : 0);
   return [...combatants].sort(
     (a, b) =>
-      (b.initiative ?? -Infinity) - (a.initiative ?? -Infinity) || b.initiativeBonus - a.initiativeBonus || a.name.localeCompare(b.name, undefined, { numeric: true }),
+      (b.initiative ?? -Infinity) - (a.initiative ?? -Infinity) ||
+      lair(a) - lair(b) ||
+      b.initiativeBonus - a.initiativeBonus ||
+      a.name.localeCompare(b.name, undefined, { numeric: true }),
   );
+}
+
+/** The lair's turn on initiative count 20 (once per combat). */
+export function addLairActions(c: Combat, id: string): Combat {
+  if (c.combatants.some((x) => x.kind === "lair")) return c;
+  return logCombat({ ...c, combatants: [...c.combatants, newCombatant(id, { kind: "lair", name: "Lair actions", initiative: 20 })] }, "Lair actions on initiative 20.");
+}
+
+export type HealthStatus = "Healthy" | "Bloodied" | "Down";
+
+/** What players may see of a creature's health: Bloodied at half hit points or less. */
+export function healthStatus(hp: number, maxHp: number, defeated = false): HealthStatus {
+  if (defeated || hp <= 0) return "Down";
+  return maxHp > 0 && hp <= maxHp / 2 ? "Bloodied" : "Healthy";
+}
+
+export interface PlayerViewRow {
+  id: string;
+  name: string;
+  kind: Combatant["kind"];
+  /** Present only for characters, when the GM shows their hit points. */
+  hp?: { current: number; max: number };
+  /** Monsters (and characters whose hit points are hidden). Absent for lair actions. */
+  status?: HealthStatus;
+  current: boolean;
+  conditions: string[];
+}
+
+export interface PlayerView {
+  round: number;
+  rows: PlayerViewRow[];
+}
+
+/**
+ * The turn order as players may see it: no monster numbers, no hidden
+ * creatures. `characterHp` gives a character's hit points (from Play mode).
+ */
+export function playerView(c: Combat, opts: { showCharacterHp: boolean; characterHp?: (characterId: string) => { current: number; max: number } | undefined }): PlayerView {
+  const rows = turnOrder(c.combatants)
+    .filter((x) => !x.hidden && x.initiative !== null)
+    .map((x): PlayerViewRow => {
+      const row: PlayerViewRow = { id: x.id, name: x.name, kind: x.kind, current: x.id === c.turnId, conditions: x.conditions.map((k) => k.name) };
+      if (x.kind === "lair") return row;
+      if (x.kind === "character") {
+        const hp = x.characterId ? opts.characterHp?.(x.characterId) : undefined;
+        if (hp && opts.showCharacterHp) row.hp = hp;
+        else if (hp) row.status = healthStatus(hp.current, hp.max);
+        return row;
+      }
+      row.status = healthStatus(x.hp, x.maxHp, x.defeated);
+      return row;
+    });
+  return { round: c.round, rows };
 }
 
 /** The fixed initiative some GMs use for monsters: 10 + bonus. */
