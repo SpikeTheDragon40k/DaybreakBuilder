@@ -5,6 +5,7 @@ import { ContentRegistry } from "../src/index.js";
 export const repoRoot = join(import.meta.dirname, "..", "..", "..");
 export const coreDir = join(repoRoot, "content", "core");
 export const srdDir = join(repoRoot, "content", "srd");
+export const srd52Dir = join(repoRoot, "content", "srd52");
 /** Optional local checkout of github.com/AuroraLegacy/elements (not committed). */
 export const auroraLegacyDir = process.env.AURORA_LEGACY_DIR ?? join(repoRoot, "fixtures", "external", "aurora-legacy");
 export const hasAuroraLegacy = existsSync(join(auroraLegacyDir, "core"));

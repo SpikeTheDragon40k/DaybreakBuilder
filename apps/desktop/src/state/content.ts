@@ -4,6 +4,7 @@ import { getPlatform, packs, settings, type PackMeta, type StoredFile } from "..
 // Content shipped with the app: system elements (and the SRD pack, when present).
 const bundledCore = import.meta.glob("../../../../content/core/**/*.xml", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 const bundledSrd = import.meta.glob("../../../../content/srd/**/*.xml", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
+const bundledSrd52 = import.meta.glob("../../../../content/srd52/**/*.xml", { query: "?raw", import: "default", eager: true }) as Record<string, string>;
 
 export interface ContentSourceSummary {
   id: string;
@@ -35,6 +36,11 @@ export async function loadAllContent(): Promise<LoadedContent> {
     const enabled = settings.get("srdEnabled", true);
     if (enabled) for (const [path, xml] of Object.entries(bundledSrd)) registry.addXml(xml, shortPath(path));
     sources.push({ id: "bundled:srd", name: "System Reference Document 5.1 (built in, CC-BY-4.0)", kind: "bundled", fileCount: Object.keys(bundledSrd).length, enabled });
+  }
+  if (Object.keys(bundledSrd52).length) {
+    const enabled = settings.get("srd52Enabled", true);
+    if (enabled) for (const [path, xml] of Object.entries(bundledSrd52)) registry.addXml(xml, shortPath(path));
+    sources.push({ id: "bundled:srd52", name: "System Reference Document 5.2.1, 2024 rules (built in, CC-BY-4.0)", kind: "bundled", fileCount: Object.keys(bundledSrd52).length, enabled });
   }
 
   for (const meta of await packs.list()) {

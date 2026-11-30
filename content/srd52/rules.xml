@@ -1,0 +1,157 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated file; edit the generator in scripts/, not this file. -->
+<!-- This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License (https://creativecommons.org/licenses/by/4.0/legalcode). Text has been condensed and adapted for this application. -->
+<elements>
+	<info>
+		<name>SRD 5.2.1: Rules</name>
+		<description>The source, and the 2024 conditions and weapon masteries, condensed, for the glossary.</description>
+		<author url="https://github.com/SpikeTheDragon40k/DaybreakBuilder">DaybreakBuilder contributors (SRD 5.2.1 content by Wizards of the Coast, CC-BY-4.0)</author>
+	</info>
+
+	<element name="System Reference Document 5.2.1" type="Source" source="Core" id="ID_WOTC_SOURCE_SYSTEM_REFERENCE_DOCUMENT_5_2_1">
+		<description><p>The System Reference Document 5.2.1 is the openly licensed part of the 2024 rules, bundled with the app (CC-BY-4.0).</p></description>
+		<setters>
+			<set name="abbreviation">SRD52</set>
+			<set name="url">https://www.dndbeyond.com/srd</set>
+			<set name="release">20250401</set>
+		</setters>
+	</element>
+
+	<element name="Blinded" type="Rule" source="System Reference Document 5.2.1" id="ID_SRD52_RULE_CONDITION_BLINDED">
+		<supports>Condition</supports>
+		<description><p>Can't see; fails checks that need sight. Attack rolls against it have advantage; its attack rolls have disadvantage.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Charmed" type="Rule" source="System Reference Document 5.2.1" id="ID_SRD52_RULE_CONDITION_CHARMED">
+		<supports>Condition</supports>
+		<description><p>Can't attack the charmer or target it with damaging abilities or magic. The charmer has advantage on checks to interact socially with it.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Deafened" type="Rule" source="System Reference Document 5.2.1" id="ID_SRD52_RULE_CONDITION_DEAFENED">
+		<supports>Condition</supports>
+		<description><p>Can't hear; fails checks that need hearing.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Exhaustion" type="Rule" source="System Reference Document 5.2.1" id="ID_SRD52_RULE_CONDITION_EXHAUSTION">
+		<supports>Condition</supports>
+		<description><p>Levels 1 to 6, cumulative. Each level gives -2 to every d20 test and -5 feet of speed. Level 6 is death. A long rest removes one level.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Frightened" type="Rule" source="System Reference Document 5.2.1" id="ID_SRD52_RULE_CONDITION_FRIGHTENED">
+		<supports>Condition</supports>
+		<description><p>Disadvantage on ability checks and attack rolls while the source of fear is in sight; can't willingly move closer to it.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Grappled" type="Rule" source="System Reference Document 5.2.1" id="ID_SRD52_RULE_CONDITION_GRAPPLED">
+		<supports>Condition</supports>
+		<description><p>Speed 0. Disadvantage on attacks against anyone other than the grappler. The grappler can drag or carry it (extra movement cost). Escape with an action.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Incapacitated" type="Rule" source="System Reference Document 5.2.1" id="ID_SRD52_RULE_CONDITION_INCAPACITATED">
+		<supports>Condition</supports>
+		<description><p>No actions, bonus actions or reactions; concentration breaks; can't speak. Disadvantage on initiative if incapacitated when it is rolled.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Invisible" type="Rule" source="System Reference Document 5.2.1" id="ID_SRD52_RULE_CONDITION_INVISIBLE">
+		<supports>Condition</supports>
+		<description><p>Can't be seen; advantage on initiative. Attacks against it have disadvantage and its attacks have advantage, unless the other creature can see it.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Paralyzed" type="Rule" source="System Reference Document 5.2.1" id="ID_SRD52_RULE_CONDITION_PARALYZED">
+		<supports>Condition</supports>
+		<description><p>Incapacitated, speed 0. Fails Strength and Dexterity saves. Attacks against it have advantage; hits from within 5 feet are critical hits.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Petrified" type="Rule" source="System Reference Document 5.2.1" id="ID_SRD52_RULE_CONDITION_PETRIFIED">
+		<supports>Condition</supports>
+		<description><p>Turned to an inanimate substance: incapacitated, speed 0, fails Strength and Dexterity saves, attacks against it have advantage; resistance to all damage, immune to poison.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Poisoned" type="Rule" source="System Reference Document 5.2.1" id="ID_SRD52_RULE_CONDITION_POISONED">
+		<supports>Condition</supports>
+		<description><p>Disadvantage on attack rolls and ability checks.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Prone" type="Rule" source="System Reference Document 5.2.1" id="ID_SRD52_RULE_CONDITION_PRONE">
+		<supports>Condition</supports>
+		<description><p>Can crawl or spend half its speed to stand. Disadvantage on its attacks. Attacks against it have advantage within 5 feet, disadvantage beyond.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Restrained" type="Rule" source="System Reference Document 5.2.1" id="ID_SRD52_RULE_CONDITION_RESTRAINED">
+		<supports>Condition</supports>
+		<description><p>Speed 0. Attacks against it have advantage; its attacks have disadvantage. Disadvantage on Dexterity saves.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Stunned" type="Rule" source="System Reference Document 5.2.1" id="ID_SRD52_RULE_CONDITION_STUNNED">
+		<supports>Condition</supports>
+		<description><p>Incapacitated. Fails Strength and Dexterity saves. Attacks against it have advantage.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Unconscious" type="Rule" source="System Reference Document 5.2.1" id="ID_SRD52_RULE_CONDITION_UNCONSCIOUS">
+		<supports>Condition</supports>
+		<description><p>Incapacitated and prone, drops what it holds, speed 0. Fails Strength and Dexterity saves. Attacks against it have advantage; hits within 5 feet are critical hits.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Cleave" type="Weapon Property" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_WEAPON_PROPERTY_CLEAVE">
+		<supports>Weapon Mastery</supports>
+		<description><p>Once per turn, after a melee hit, make one more attack against a second creature within 5 feet of the first, without your ability modifier to damage unless negative.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Graze" type="Weapon Property" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_WEAPON_PROPERTY_GRAZE">
+		<supports>Weapon Mastery</supports>
+		<description><p>When the attack misses, the target still takes damage equal to your attack ability modifier.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Nick" type="Weapon Property" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_WEAPON_PROPERTY_NICK">
+		<supports>Weapon Mastery</supports>
+		<description><p>The extra attack from the Light property becomes part of the Attack action instead of a bonus action, once per turn.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Push" type="Weapon Property" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_WEAPON_PROPERTY_PUSH">
+		<supports>Weapon Mastery</supports>
+		<description><p>On a hit, push a Large or smaller target up to 10 feet straight away from you.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Sap" type="Weapon Property" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_WEAPON_PROPERTY_SAP">
+		<supports>Weapon Mastery</supports>
+		<description><p>On a hit, the target has disadvantage on its next attack roll before your next turn.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Slow" type="Weapon Property" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_WEAPON_PROPERTY_SLOW">
+		<supports>Weapon Mastery</supports>
+		<description><p>On a hit that deals damage, the target's speed drops by 10 feet until your next turn (not cumulative).</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Topple" type="Weapon Property" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_WEAPON_PROPERTY_TOPPLE">
+		<supports>Weapon Mastery</supports>
+		<description><p>On a hit, the target makes a Constitution save (DC 8 + your attack modifier and proficiency) or falls prone.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Vex" type="Weapon Property" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_WEAPON_PROPERTY_VEX">
+		<supports>Weapon Mastery</supports>
+		<description><p>On a hit that deals damage, your next attack against that creature before the end of your next turn has advantage.</p></description>
+		<sheet display="false" />
+	</element>
+</elements>

@@ -75,6 +75,7 @@ const fromCwd = (p: string) => {
 const base = [
   ...collect(join(repoRoot, "content", "core"), fromRepo),
   ...(srd ? collect(join(repoRoot, "content", "srd"), fromRepo) : []),
+  ...(srd ? collect(join(repoRoot, "content", "srd52"), fromRepo) : []),
   ...bases.flatMap((b) => collect(b, fromCwd)),
 ];
 const files = targets.flatMap((t) => collect(t, fromCwd));

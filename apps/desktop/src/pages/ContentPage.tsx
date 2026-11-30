@@ -89,11 +89,12 @@ export function ContentPage() {
                   <input
                     type="checkbox"
                     checked={s.enabled}
-                    disabled={(s.kind !== "pack" && s.id !== "bundled:srd") || !!busy}
+                    disabled={(s.kind !== "pack" && s.id !== "bundled:srd" && s.id !== "bundled:srd52") || !!busy}
                     aria-label={`Enable ${s.name}`}
                     onChange={(e) => {
                       const on = e.target.checked;
                       if (s.id === "bundled:srd") void run("Updating", async () => settings.set("srdEnabled", on));
+                      else if (s.id === "bundled:srd52") void run("Updating", async () => settings.set("srd52Enabled", on));
                       else if (s.meta) void run("Updating", async () => void (await packs.update({ ...s.meta!, enabled: on })));
                     }}
                   />
