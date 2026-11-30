@@ -52,6 +52,8 @@ export interface Platform {
 }
 
 export const isTauri = typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
+/** The Android app: Tauri, but no file system folders and no second windows. */
+export const isAndroid = isTauri && /Android/i.test(navigator.userAgent);
 
 // ---------------------------------------------------------------------------
 // Storage (IndexedDB in both the browser and the desktop webview)
@@ -185,6 +187,11 @@ async function createTauriPlatform(): Promise<Platform> {
   const { invoke } = await import("@tauri-apps/api/core");
   const dialog = await import("@tauri-apps/plugin-dialog");
   const http = await import("@tauri-apps/plugin-http");
+  // Android's dialogs return content:// addresses that only the fs plugin can read and write (in the dialog's scope).
+  const fs = await import("@tauri-apps/plugin-fs");
+  const readText = (path: string) => (isAndroid ? fs.readTextFile(path) : invoke<string>("read_text_file", { path }));
+  const readBinary = async (path: string) =>
+    isAndroid ? fs.readFile(path) : new Uint8Array(await invoke<ArrayBuffer>("read_binary_file", { path }));
   return {
     kind: "tauri",
     async fetchText(url) {
@@ -197,33 +204,35 @@ async function createTauriPlatform(): Promise<Platform> {
       if (!picked) return [];
       const paths = Array.isArray(picked) ? picked : [picked];
       return Promise.all(
-        paths.map(async (p) => ({ name: p.split(/[\\/]/).pop() ?? p, content: await invoke<string>("read_text_file", { path: p }) })),
+        paths.map(async (p) => ({ name: p.split(/[\\/]/).pop() ?? p, content: await readText(p) })),
       );
     },
     async pickBinaryFile(extensions) {
       const p = await dialog.open({ multiple: false, filters: [{ name: "Files", extensions }] });
       if (typeof p !== "string") return null;
-      const bytes = await invoke<ArrayBuffer>("read_binary_file", { path: p });
-      return { name: p.split(/[\\/]/).pop() ?? p, data: new Uint8Array(bytes) };
+      return { name: p.split(/[\\/]/).pop() ?? p, data: await readBinary(p) };
     },
     async saveTextFile(defaultName, content, extension) {
       const path = await dialog.save({ defaultPath: defaultName, filters: [{ name: extension.toUpperCase(), extensions: [extension] }] });
       if (!path) return false;
-      await invoke("write_text_file", { path, content });
+      await (isAndroid ? fs.writeTextFile(path, content) : invoke("write_text_file", { path, content }));
       return true;
     },
     async saveBinaryFile(defaultName, data, extension) {
       const path = await dialog.save({ defaultPath: defaultName, filters: [{ name: extension.toUpperCase(), extensions: [extension] }] });
       if (!path) return false;
-      await invoke("write_binary_file", { path, data: Array.from(data) });
+      await (isAndroid ? fs.writeFile(path, data) : invoke("write_binary_file", { path, data: Array.from(data) }));
       return true;
     },
-    async readCustomFolder() {
-      return invoke<{ folder: string; files: StoredFile[] }>("read_custom_content");
-    },
-    async openCustomFolder() {
-      await invoke("open_custom_content_folder");
-    },
+    // Android's scoped storage has no custom content folder: Import XML files… covers it.
+    ...(!isAndroid && {
+      async readCustomFolder() {
+        return invoke<{ folder: string; files: StoredFile[] }>("read_custom_content");
+      },
+      async openCustomFolder() {
+        await invoke("open_custom_content_folder");
+      },
+    }),
   };
 }
 

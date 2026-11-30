@@ -215,16 +215,18 @@ ul.plain {
 
 /* Layout */
 .app {
-  --appbar-h: 3.2rem;
+  padding-bottom: env(safe-area-inset-bottom);
+  --appbar-h: calc(3.2rem + env(safe-area-inset-top));
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 /* App bar: the sections, then (when a character is open) that character's pages. */
 .app.has-character {
-  --appbar-h: 6rem;
+  --appbar-h: calc(6rem + env(safe-area-inset-top));
 }
 .appbar {
+  padding-top: env(safe-area-inset-top);
   position: sticky;
   top: 0;
   z-index: 10;
@@ -2938,4 +2940,58 @@ button.swatch.on {
 .calendar-date {
   min-width: 10rem;
   font-variant-numeric: tabular-nums;
+}
+
+/* Touch screens (the Android tablet app): fingers need about 44 px targets. */
+@media (pointer: coarse) {
+  button,
+  input,
+  select {
+    min-height: 2.75rem;
+  }
+  button.small {
+    padding: 0.35rem 0.75rem;
+  }
+  button.link {
+    min-height: 0;
+    padding: 0.4rem 0;
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    min-height: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .pips {
+    gap: 0.6rem;
+  }
+  button.pip {
+    min-height: 0;
+    width: 2rem;
+    height: 2rem;
+  }
+}
+.player-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  overflow: auto;
+}
+.player-screen-back {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  opacity: 0.7;
+}
+.touch-title {
+  position: fixed;
+  z-index: 1000;
+  max-width: min(28rem, calc(100vw - 16px));
+  padding: 0.5rem 0.75rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  font-size: 0.9rem;
+  white-space: pre-wrap;
 }
