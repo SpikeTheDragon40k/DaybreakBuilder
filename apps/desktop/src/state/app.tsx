@@ -46,6 +46,31 @@ export function useApp(): AppState {
   return v;
 }
 
+/**
+ * Gives its children a copy of the open character: `useCharacter` there reads
+ * the copy (resolved and on a sheet of its own) and `update` edits only the
+ * copy. Used by dialogs that commit all their changes in one step (level up).
+ */
+export function DraftCharacter({ state, onChange, children }: { state: CharacterState; onChange: (s: CharacterState) => void; children: ReactNode }) {
+  const app = useApp();
+  const resolved = useMemo(() => (app.content ? resolveCharacter(app.content.registry, state) : null), [app.content, state]);
+  const sheet = useMemo(() => (resolved ? buildSheet(resolved) : null), [resolved]);
+  const value: AppState = {
+    ...app,
+    character: app.character && { ...app.character, state },
+    resolved,
+    sheet,
+    update: (fn) => {
+      const draft = structuredClone(state);
+      fn(draft);
+      onChange(draft);
+    },
+    undo: () => {},
+    redo: () => {},
+  };
+  return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
+}
+
 /** Like useApp, for components that only render with an open character. */
 export function useCharacter() {
   const app = useApp();
