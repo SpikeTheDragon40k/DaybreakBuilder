@@ -70,6 +70,18 @@ and the platform differences.
 
 Phases run in this order; the release CI phase comes last, after the player screen.
 
+## Phase 1 findings
+
+- `npx tauri android init` generates `apps/desktop/src-tauri/gen/android` (now committed; the rest of `gen/` stays
+  ignored). The app already had the mobile entry point and the `cdylib` crate type, so no Rust changes were needed.
+- A debug APK builds for arm64 with no errors (`npx tauri android build --apk --debug --target aarch64`, with
+  `ANDROID_HOME`, `NDK_HOME` and `JAVA_HOME` set).
+- The dialog and HTTP plugins both compile for Android. Tauri has no official share plugin, so phase 2 has to pick
+  one (or write a small one) for the share sheet.
+- `reveal_folder` compiles but runs `xdg-open` on Android, which fails. Phase 2 hides it.
+- **Still to check on the tablet:** startup, `browserStore` campaigns, a content download, and how long the
+  ~6500-element content index takes to parse.
+
 ## Open questions
 
 - Content index parsing speed and memory on a mid-range tablet (phase 1 decides whether it needs work).
