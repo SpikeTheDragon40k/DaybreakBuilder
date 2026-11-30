@@ -52,7 +52,8 @@ and the platform differences.
 ## Workflow
 
 - **Target version: 2.5.0.** Every phase is built on the single branch `2.5.0-b1`, one commit per phase. No pull
-  request per phase and nothing is pushed until the phase has been tested on the tablet.
+  request per phase and nothing is pushed. Phases 1–3 are tested on the tablet together after phase 3, before
+  the release CI phase.
 - **Test builds** may carry beta versions `2.5.0-1`, `2.5.0-2`, … set with `node scripts/version.mjs 2.5.0-N`.
 - **At the end:** `node scripts/version.mjs 2.5.0`, push `2.5.0-b1`, open one pull request for the whole port.
 
@@ -81,6 +82,18 @@ Phases run in this order; the release CI phase comes last, after the player scre
 - `reveal_folder` compiles but runs `xdg-open` on Android, which fails. Phase 2 hides it.
 - **Still to check on the tablet:** startup, `browserStore` campaigns, a content download, and how long the
   ~6500-element content index takes to parse.
+
+## Phase 2 notes
+
+- `isAndroid` (`platform/index.ts`) drops the custom content folder and makes campaigns use `browserStore`, which
+  hides *Open folder…*, *Show folder*, *Rescan* and the custom folder's *Open folder*.
+- Files are read and saved through Android's own picker and save screen with the official `tauri-plugin-fs`, since
+  the dialogs return `content://` addresses. A share sheet can come later if wanted.
+- Touch: 44 px controls and larger pips under `@media (pointer: coarse)`; a long press shows an element's `title`
+  (glossary entries, tracker hints) in a bubble (`src/touch.ts`). Hover previews already follow taps.
+- Number inputs are `type="number"`, which already opens the numeric keypad and keeps the minus sign for initiative.
+- The portrait breakpoint already existed: the two-column pages stack below 1000 px.
+- Still on the desktop path: *Player view* opens a second window, which Android lacks (phase 3).
 
 ## Open questions
 

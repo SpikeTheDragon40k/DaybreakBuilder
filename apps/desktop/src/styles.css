@@ -2939,3 +2939,45 @@ button.swatch.on {
   min-width: 10rem;
   font-variant-numeric: tabular-nums;
 }
+
+/* Touch screens (the Android tablet app): fingers need about 44 px targets. */
+@media (pointer: coarse) {
+  button,
+  input,
+  select {
+    min-height: 2.75rem;
+  }
+  button.small {
+    padding: 0.35rem 0.75rem;
+  }
+  button.link {
+    min-height: 0;
+    padding: 0.4rem 0;
+  }
+  input[type="checkbox"],
+  input[type="radio"] {
+    min-height: 0;
+    width: 1.5rem;
+    height: 1.5rem;
+  }
+  .pips {
+    gap: 0.6rem;
+  }
+  button.pip {
+    min-height: 0;
+    width: 2rem;
+    height: 2rem;
+  }
+}
+.touch-title {
+  position: fixed;
+  z-index: 1000;
+  max-width: min(28rem, calc(100vw - 16px));
+  padding: 0.5rem 0.75rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  font-size: 0.9rem;
+  white-space: pre-wrap;
+}

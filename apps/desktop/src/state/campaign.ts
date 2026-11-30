@@ -1,5 +1,5 @@
 import { cleanTreasury, type Combat, type PartyTreasury } from "@daybreakbuilder/engine";
-import { isTauri, settings, type StoredFile } from "../platform";
+import { isAndroid, isTauri, settings, type StoredFile } from "../platform";
 import { idbAll, idbDelete, idbGet, idbPut } from "../platform/idb";
 import { cleanMaps, type MapFog } from "./maps";
 import type { CalendarSettings } from "../pages/CampaignCalendar";
@@ -240,7 +240,7 @@ export function browserStore(newId: () => string): CampaignStore {
 let storePromise: Promise<CampaignStore> | null = null;
 
 export function getCampaignStore(newId: () => string): Promise<CampaignStore> {
-  if (!storePromise) storePromise = isTauri ? diskStore() : Promise.resolve(browserStore(newId));
+  if (!storePromise) storePromise = isTauri && !isAndroid ? diskStore() : Promise.resolve(browserStore(newId));
   return storePromise;
 }
 

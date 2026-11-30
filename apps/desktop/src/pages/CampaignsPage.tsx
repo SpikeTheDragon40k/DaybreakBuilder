@@ -29,7 +29,7 @@ import { ElementDetail } from "../components/ElementDetail";
 import { expandDescription } from "../components/Html";
 import { MarkdownEditor, type LinkKind, type LinkSuggestion } from "../components/MarkdownEditor";
 import { Portrait } from "../components/Portrait";
-import { getPlatform, isTauri, parties, settings } from "../platform";
+import { getPlatform, isAndroid, isTauri, parties, settings } from "../platform";
 import { ARCHIVE_EXTENSION, archiveFileName, exportCampaign, importCampaign, readCampaignArchive } from "../state/campaignArchive";
 import { DEFAULT_TOKEN_COLOR } from "../portraits";
 import { newId, useApp } from "../state/app";
@@ -918,7 +918,7 @@ function NoteEditor({
   };
 
   const remove = async () => {
-    if (!confirm(`Delete “${note.title}”?${isTauri ? " It goes to the campaign's .trash folder, where you can still recover it." : ""}`)) return;
+    if (!confirm(`Delete “${note.title}”?${isTauri && !isAndroid ? " It goes to the campaign's .trash folder, where you can still recover it." : ""}`)) return;
     await campaign.deleteNote(note.path);
     onDeleted();
   };
