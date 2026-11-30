@@ -2900,3 +2900,42 @@ button.swatch.on {
 .player-view.player-map .map-stage img {
   max-height: 100vh;
 }
+
+/* Campaign calendar */
+.campaign-calendar {
+  display: grid;
+  gap: 1rem;
+}
+.campaign-calendar label.block {
+  display: grid;
+  gap: 0.3rem;
+  margin-top: 0.6rem;
+}
+.calendar-advance {
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+  align-items: center;
+}
+.calendar-timeline {
+  list-style: none;
+  padding: 0;
+}
+.calendar-timeline h3 {
+  margin: 0.8rem 0 0.3rem;
+}
+.calendar-entry {
+  display: flex;
+  gap: 0.8rem;
+  align-items: baseline;
+  padding: 0.2rem 0;
+}
+.calendar-entry.past {
+  opacity: 0.6;
+}
+.calendar-entry.deadline .calendar-date {
+  color: var(--warn);
+}
+.calendar-date {
+  min-width: 10rem;
+  font-variant-numeric: tabular-nums;
+}

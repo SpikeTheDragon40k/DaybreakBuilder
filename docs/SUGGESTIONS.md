@@ -15,6 +15,7 @@ roadmap in the README when work on it starts, and into *Done* when it ships.
 | 2.0.0 | **Notes extras and random tables** | Images in notes (paste, drop or insert; `![[map.png]]`), note templates (Obsidian's Templates folder, starter set), a graph of the links between notes, random tables written as notes (with dice and nested tables) and generators for NPCs, names, taverns, shops, encounters from the loaded monsters and coin treasure. |
 | 2.0.0 | **Campaign export and import** | *Export…* saves a campaign as one `.zip` (notes, images, `campaign.json` and the party's characters); *Import…* makes a campaign from it or from any zipped notes folder or Obsidian vault. Works between desktop and browser. |
 | 2.0.0 | **Saved encounters** | Pick monsters from the loaded content in the planner (search by name and CR), save named encounters with notes to the campaign, load them back or *Run* one straight into the initiative tracker with the party. |
+| 2.1.0-b7 | **Campaign calendar** | Harptos, Gregorian or custom calendar per campaign, today's in-game date with time moving on, and a timeline of sessions, dated notes, spans and quest deadlines. |
 | 2.1.0-b6 | **Export to Aurora** | *Aurora* on the Characters page saves a `.dnd5e` file: levels, choices, hit points, options, abilities, details, portrait, currency and inventory, as Aurora's own build tree. |
 | 2.1.0-b5 | **Maps and handouts** | Campaign images shown in the player window, with fog of war revealed by dragging rectangles (kept in campaign.json); handouts without fog. |
 | 2.1.0-b4 | **Player view and lair actions** | A second window for the players' screen: turn order, round, current turn, monsters as Healthy / Bloodied / Down (no numbers), hidden monsters left out, character HP optional. Lair actions on initiative 20, losing ties. |
@@ -57,7 +58,6 @@ Follow-ups from the navigation review (1.3.5):
 ## Later
 
 - Map and handout viewer.
-- Campaign calendar (in-game dates, downtime, events).
 
 ## Not planned
 
