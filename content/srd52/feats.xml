@@ -33,4 +33,100 @@
 			<select type="Proficiency" name="Skill or Tool Proficiency (Skilled)" supports="Skill||Tool" number="3" />
 		</rules>
 	</element>
+
+	<element name="Magic Initiate" type="Feat" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_FEAT_MAGIC_INITIATE">
+		<supports>Origin</supports>
+		<description><p>Choose the Cleric, Druid or Wizard list: learn two of its cantrips and one level 1 spell, which you always have prepared and can cast once per long rest without a slot. Intelligence, Wisdom or Charisma is your spellcasting ability for them.</p></description>
+		<sheet display="false" />
+		<rules>
+			<select type="Feat Feature" name="Spell List (Magic Initiate)" supports="ID_WOTC_PHB24_FEAT_MAGIC_INITIATE_CLERIC|ID_WOTC_PHB24_FEAT_MAGIC_INITIATE_DRUID|ID_WOTC_PHB24_FEAT_MAGIC_INITIATE_WIZARD" />
+		</rules>
+	</element>
+
+	<element name="Cleric" type="Feat Feature" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_FEAT_MAGIC_INITIATE_CLERIC">
+		<compendium display="false" />
+		<description><p>Magic Initiate with the Cleric spell list.</p></description>
+		<sheet display="false" />
+		<rules>
+			<select type="Feat Feature" name="Spellcasting Ability (Magic Initiate)" supports="ID_WOTC_PHB24_FEAT_FEATURE_MAGIC_INITIATE_CLERIC_INTELLIGENCE|ID_WOTC_PHB24_FEAT_FEATURE_MAGIC_INITIATE_CLERIC_WISDOM|ID_WOTC_PHB24_FEAT_FEATURE_MAGIC_INITIATE_CLERIC_CHARISMA" />
+			<select type="Spell" name="Cantrip (Magic Initiate)" supports="0,Cleric" number="2" />
+			<select type="Spell" name="Level 1 Spell (Magic Initiate)" supports="1,Cleric" />
+		</rules>
+	</element>
+
+	<element name="Intelligence" type="Feat Feature" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_FEAT_FEATURE_MAGIC_INITIATE_CLERIC_INTELLIGENCE">
+		<compendium display="false" />
+		<description><p>You cast your Magic Initiate spells with Intelligence.</p></description>
+		<sheet alt="Magic Initiate"><description>Magic Initiate (Cleric): cast these spells with Intelligence; the level 1 spell once per long rest without a slot.</description></sheet>
+	</element>
+
+	<element name="Wisdom" type="Feat Feature" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_FEAT_FEATURE_MAGIC_INITIATE_CLERIC_WISDOM">
+		<compendium display="false" />
+		<description><p>You cast your Magic Initiate spells with Wisdom.</p></description>
+		<sheet alt="Magic Initiate"><description>Magic Initiate (Cleric): cast these spells with Wisdom; the level 1 spell once per long rest without a slot.</description></sheet>
+	</element>
+
+	<element name="Charisma" type="Feat Feature" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_FEAT_FEATURE_MAGIC_INITIATE_CLERIC_CHARISMA">
+		<compendium display="false" />
+		<description><p>You cast your Magic Initiate spells with Charisma.</p></description>
+		<sheet alt="Magic Initiate"><description>Magic Initiate (Cleric): cast these spells with Charisma; the level 1 spell once per long rest without a slot.</description></sheet>
+	</element>
+
+	<element name="Druid" type="Feat Feature" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_FEAT_MAGIC_INITIATE_DRUID">
+		<compendium display="false" />
+		<description><p>Magic Initiate with the Druid spell list.</p></description>
+		<sheet display="false" />
+		<rules>
+			<select type="Feat Feature" name="Spellcasting Ability (Magic Initiate)" supports="ID_WOTC_PHB24_FEAT_FEATURE_MAGIC_INITIATE_DRUID_INTELLIGENCE|ID_WOTC_PHB24_FEAT_FEATURE_MAGIC_INITIATE_DRUID_WISDOM|ID_WOTC_PHB24_FEAT_FEATURE_MAGIC_INITIATE_DRUID_CHARISMA" />
+			<select type="Spell" name="Cantrip (Magic Initiate)" supports="0,Druid" number="2" />
+			<select type="Spell" name="Level 1 Spell (Magic Initiate)" supports="1,Druid" />
+		</rules>
+	</element>
+
+	<element name="Intelligence" type="Feat Feature" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_FEAT_FEATURE_MAGIC_INITIATE_DRUID_INTELLIGENCE">
+		<compendium display="false" />
+		<description><p>You cast your Magic Initiate spells with Intelligence.</p></description>
+		<sheet alt="Magic Initiate"><description>Magic Initiate (Druid): cast these spells with Intelligence; the level 1 spell once per long rest without a slot.</description></sheet>
+	</element>
+
+	<element name="Wisdom" type="Feat Feature" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_FEAT_FEATURE_MAGIC_INITIATE_DRUID_WISDOM">
+		<compendium display="false" />
+		<description><p>You cast your Magic Initiate spells with Wisdom.</p></description>
+		<sheet alt="Magic Initiate"><description>Magic Initiate (Druid): cast these spells with Wisdom; the level 1 spell once per long rest without a slot.</description></sheet>
+	</element>
+
+	<element name="Charisma" type="Feat Feature" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_FEAT_FEATURE_MAGIC_INITIATE_DRUID_CHARISMA">
+		<compendium display="false" />
+		<description><p>You cast your Magic Initiate spells with Charisma.</p></description>
+		<sheet alt="Magic Initiate"><description>Magic Initiate (Druid): cast these spells with Charisma; the level 1 spell once per long rest without a slot.</description></sheet>
+	</element>
+
+	<element name="Wizard" type="Feat Feature" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_FEAT_MAGIC_INITIATE_WIZARD">
+		<compendium display="false" />
+		<description><p>Magic Initiate with the Wizard spell list.</p></description>
+		<sheet display="false" />
+		<rules>
+			<select type="Feat Feature" name="Spellcasting Ability (Magic Initiate)" supports="ID_WOTC_PHB24_FEAT_FEATURE_MAGIC_INITIATE_WIZARD_INTELLIGENCE|ID_WOTC_PHB24_FEAT_FEATURE_MAGIC_INITIATE_WIZARD_WISDOM|ID_WOTC_PHB24_FEAT_FEATURE_MAGIC_INITIATE_WIZARD_CHARISMA" />
+			<select type="Spell" name="Cantrip (Magic Initiate)" supports="0,Wizard" number="2" />
+			<select type="Spell" name="Level 1 Spell (Magic Initiate)" supports="1,Wizard" />
+		</rules>
+	</element>
+
+	<element name="Intelligence" type="Feat Feature" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_FEAT_FEATURE_MAGIC_INITIATE_WIZARD_INTELLIGENCE">
+		<compendium display="false" />
+		<description><p>You cast your Magic Initiate spells with Intelligence.</p></description>
+		<sheet alt="Magic Initiate"><description>Magic Initiate (Wizard): cast these spells with Intelligence; the level 1 spell once per long rest without a slot.</description></sheet>
+	</element>
+
+	<element name="Wisdom" type="Feat Feature" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_FEAT_FEATURE_MAGIC_INITIATE_WIZARD_WISDOM">
+		<compendium display="false" />
+		<description><p>You cast your Magic Initiate spells with Wisdom.</p></description>
+		<sheet alt="Magic Initiate"><description>Magic Initiate (Wizard): cast these spells with Wisdom; the level 1 spell once per long rest without a slot.</description></sheet>
+	</element>
+
+	<element name="Charisma" type="Feat Feature" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_FEAT_FEATURE_MAGIC_INITIATE_WIZARD_CHARISMA">
+		<compendium display="false" />
+		<description><p>You cast your Magic Initiate spells with Charisma.</p></description>
+		<sheet alt="Magic Initiate"><description>Magic Initiate (Wizard): cast these spells with Charisma; the level 1 spell once per long rest without a slot.</description></sheet>
+	</element>
 </elements>

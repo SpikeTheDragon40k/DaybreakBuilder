@@ -162,8 +162,10 @@ unidentified; treasury survives `campaignArchive` export → import; old `campai
   background to level 20). Tests alongside `srd.test.ts`, `origin-feats.test.ts`, `editions.test.ts`.
 - Decided: both SRD packs are always loaded (one shared registry); SRD 5.1 characters on the 2024 rules get the 2024
   background choices, explained by a hint on the Build page.
-- Progress: stage 1 (source, 2024 conditions, weapon masteries) and stage 2a (Dwarf, Goliath, Halfling, Human, Orc;
-  Alert, Savage Attacker, Skilled; Criminal, Soldier) done. Next: spells, then Dragonborn, Elf, Gnome, Tiefling,
-  Magic Initiate, Acolyte, Sage, the other feats, classes, equipment.
+- Progress: done so far: source, 2024 conditions and weapon masteries; all 9 species; Alert, Magic Initiate, Savage
+  Attacker, Skilled; Acolyte, Criminal, Sage, Soldier; 316 spells (the SRD 5.1 list under 2024 names and ids, plus
+  Ray of Sickness). Spell game data comes from `scripts/srd52/spell-data.json` (extracted from the fork by
+  `scripts/srd52/extract-spell-data.mjs`); spell text is the condensed SRD 5.1 text and still needs a pass where the
+  2024 rules changed a spell. Next: general feats, fighting styles, epic boons, classes, equipment.
 - Biggest item: build it in stages (basics → species/backgrounds/feats → classes → spells → equipment), one commit
   each. Write rules text as condensed summaries.

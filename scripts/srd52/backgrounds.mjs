@@ -1,8 +1,7 @@
 /**
  * SRD 5.2.1 backgrounds (2024 rules), condensed. Each gives ability scores
  * (+2/+1 or +1/+1/+1 among three), an Origin feat, two skills and a tool. Ids
- * match the community 2024 content. Stage 2a: Criminal and Soldier; Acolyte
- * and Sage (Magic Initiate) follow with the spells.
+ * match the community 2024 content.
  */
 import { element, grant, select } from "../lib/content.mjs";
 import { SOURCE } from "./common.mjs";
@@ -19,20 +18,34 @@ const background = (name, { abilities, feat, skills, tool, text }) =>
     rules: [
       grant({ type: "Ability Score Improvement", id: `ID_INTERNAL_ABILITY_SCORE_IMPROVEMENT_COMBINATION_${abilities.map((a) => a.slice(0, 3).toUpperCase()).join("_")}` }),
       grant({ type: "Grants", id: "ID_INTERNAL_GRANTS_BACKGROUND_ASI" }),
-      grant({ type: "Feat", id: `ID_WOTC_PHB24_FEAT_${feat.key}` }),
+      grant({ type: feat.type ?? "Feat", id: `ID_WOTC_PHB24_FEAT_${feat.key}` }),
       ...skills.map((s) => grant({ type: "Proficiency", id: `ID_PROFICIENCY_SKILL_${s.replace(/ /g, "").toUpperCase()}` })),
       tool.id ? grant({ type: "Proficiency", id: tool.id }) : select({ type: "Proficiency", name: `${tool.name} (${name})`, supports: tool.name }),
     ],
   });
 
-export function backgrounds2a() {
+export function backgrounds() {
   return [
+    background("Acolyte", {
+      abilities: ["Intelligence", "Wisdom", "Charisma"],
+      feat: { name: "Magic Initiate (Cleric)", key: "MAGIC_INITIATE_CLERIC", type: "Feat Feature" },
+      skills: ["Insight", "Religion"],
+      tool: { name: "Calligrapher's Supplies", id: "ID_PROFICIENCY_TOOL_PROFICIENCY_CALLIGRAPHERS_SUPPLIES" },
+      text: "You devoted yourself to service in a temple, learning its rites and a little of its magic.",
+    }),
     background("Criminal", {
       abilities: ["Dexterity", "Constitution", "Intelligence"],
       feat: { name: "Alert", key: "ALERT" },
       skills: ["Sleight of Hand", "Stealth"],
       tool: { name: "Thieves' Tools", id: "ID_PROFICIENCY_TOOL_PROFICIENCY_THIEVES_TOOLS" },
       text: "You made a living in back alleys, picking pockets and breaking into places you weren't welcome.",
+    }),
+    background("Sage", {
+      abilities: ["Constitution", "Intelligence", "Wisdom"],
+      feat: { name: "Magic Initiate (Wizard)", key: "MAGIC_INITIATE_WIZARD", type: "Feat Feature" },
+      skills: ["Arcana", "History"],
+      tool: { name: "Calligrapher's Supplies", id: "ID_PROFICIENCY_TOOL_PROFICIENCY_CALLIGRAPHERS_SUPPLIES" },
+      text: "You spent your formative years among manuscripts and scholars, learning the lore of the multiverse.",
     }),
     background("Soldier", {
       abilities: ["Strength", "Dexterity", "Constitution"],

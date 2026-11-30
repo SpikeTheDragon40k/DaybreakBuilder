@@ -4,7 +4,7 @@
 <elements>
 	<info>
 		<name>SRD 5.2.1: Species</name>
-		<description>Dwarf, Goliath, Halfling, Human and Orc (more to come).</description>
+		<description>The nine SRD species.</description>
 		<author url="https://github.com/SpikeTheDragon40k/DaybreakBuilder">DaybreakBuilder contributors (SRD 5.2.1 content by Wizards of the Coast, CC-BY-4.0)</author>
 	</info>
 
@@ -245,5 +245,572 @@
 		<sheet>
 			<description usage="1/Long Rest">When you drop to 0 hit points but aren't killed outright, drop to 1 instead.</description>
 		</sheet>
+	</element>
+
+	<element name="Dragonborn" type="Race" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACE_DRAGONBORN">
+		<description><p>Dragonborn carry the blood of dragons and can exhale their ancestors' breath.</p></description>
+		<sheet display="false" />
+		<rules>
+			<grant type="Size" id="ID_SIZE_MEDIUM" />
+			<stat name="innate speed" value="30" bonus="base" />
+			<grant type="Language" id="ID_LANGUAGE_COMMON" />
+			<select type="Language" name="Language (Dragonborn)" supports="Standard" number="2" />
+			<grant type="Vision" id="ID_VISION_DARKVISION" />
+			<stat name="darkvision:range" value="60" bonus="base" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_DRACONIC_ANCESTRY" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_BREATH_WEAPON" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_DAMAGE_RESISTANCE" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_DRACONIC_FLIGHT" level="5" />
+		</rules>
+	</element>
+
+	<element name="Draconic Ancestry" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_DRACONIC_ANCESTRY">
+		<description><p>Choose the kind of dragon in your ancestry; it sets your breath weapon's damage and your resistance.</p></description>
+		<sheet display="false" />
+		<rules>
+			<select type="Racial Trait" name="Draconic Ancestry" supports="Draconic Ancestry 2024" />
+		</rules>
+	</element>
+
+	<element name="Black" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_DRACONIC_ANCESTRY_BLACK">
+		<supports>Draconic Ancestry 2024</supports>
+		<description><p>Acid damage.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Blue" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_DRACONIC_ANCESTRY_BLUE">
+		<supports>Draconic Ancestry 2024</supports>
+		<description><p>Lightning damage.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Brass" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_DRACONIC_ANCESTRY_BRASS">
+		<supports>Draconic Ancestry 2024</supports>
+		<description><p>Fire damage.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Bronze" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_DRACONIC_ANCESTRY_BRONZE">
+		<supports>Draconic Ancestry 2024</supports>
+		<description><p>Lightning damage.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Copper" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_DRACONIC_ANCESTRY_COPPER">
+		<supports>Draconic Ancestry 2024</supports>
+		<description><p>Acid damage.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Gold" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_DRACONIC_ANCESTRY_GOLD">
+		<supports>Draconic Ancestry 2024</supports>
+		<description><p>Fire damage.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Green" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_DRACONIC_ANCESTRY_GREEN">
+		<supports>Draconic Ancestry 2024</supports>
+		<description><p>Poison damage.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Red" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_DRACONIC_ANCESTRY_RED">
+		<supports>Draconic Ancestry 2024</supports>
+		<description><p>Fire damage.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Silver" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_DRACONIC_ANCESTRY_SILVER">
+		<supports>Draconic Ancestry 2024</supports>
+		<description><p>Cold damage.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="White" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_DRACONIC_ANCESTRY_WHITE">
+		<supports>Draconic Ancestry 2024</supports>
+		<description><p>Cold damage.</p></description>
+		<sheet display="false" />
+	</element>
+
+	<element name="Breath Weapon" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_BREATH_WEAPON">
+		<description><p>In place of an attack, exhale in a 15-foot cone or a 30-foot line. Each creature there makes a Dexterity save (DC 8 + Constitution modifier + proficiency bonus): 1d10 damage of your ancestry's type on a failure, half on a success. The damage grows to 2d10 at level 5, 3d10 at 11 and 4d10 at 17.</p></description>
+		<sheet>
+			<description usage="{{proficiency}}/Long Rest">In place of an attack, exhale in a 15-foot cone or a 30-foot line. Each creature there makes a Dexterity save (DC 8 + Constitution modifier + proficiency bonus): 1d10 damage of your ancestry's type on a failure, half on a success. The damage grows to 2d10 at level 5, 3d10 at 11 and 4d10 at 17.</description>
+		</sheet>
+		<rules>
+			<stat name="breath weapon:dc" value="8" bonus="base" />
+			<stat name="breath weapon:dc" value="constitution:modifier" bonus="ability" />
+			<stat name="breath weapon:dc" value="proficiency" bonus="proficiency" />
+		</rules>
+	</element>
+
+	<element name="Draconic Resistance" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_DAMAGE_RESISTANCE">
+		<description><p>Resistance to the damage type of your draconic ancestry.</p></description>
+		<sheet><description>Resistance to the damage type of your draconic ancestry.</description></sheet>
+		<rules>
+			<grant type="Condition" id="ID_INTERNAL_CONDITION_DAMAGE_RESISTANCE_ACID" requirements="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_DRACONIC_ANCESTRY_BLACK" />
+			<grant type="Condition" id="ID_INTERNAL_CONDITION_DAMAGE_RESISTANCE_LIGHTNING" requirements="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_DRACONIC_ANCESTRY_BLUE" />
+			<grant type="Condition" id="ID_INTERNAL_CONDITION_DAMAGE_RESISTANCE_FIRE" requirements="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_DRACONIC_ANCESTRY_BRASS" />
+			<grant type="Condition" id="ID_INTERNAL_CONDITION_DAMAGE_RESISTANCE_LIGHTNING" requirements="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_DRACONIC_ANCESTRY_BRONZE" />
+			<grant type="Condition" id="ID_INTERNAL_CONDITION_DAMAGE_RESISTANCE_ACID" requirements="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_DRACONIC_ANCESTRY_COPPER" />
+			<grant type="Condition" id="ID_INTERNAL_CONDITION_DAMAGE_RESISTANCE_FIRE" requirements="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_DRACONIC_ANCESTRY_GOLD" />
+			<grant type="Condition" id="ID_INTERNAL_CONDITION_DAMAGE_RESISTANCE_POISON" requirements="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_DRACONIC_ANCESTRY_GREEN" />
+			<grant type="Condition" id="ID_INTERNAL_CONDITION_DAMAGE_RESISTANCE_FIRE" requirements="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_DRACONIC_ANCESTRY_RED" />
+			<grant type="Condition" id="ID_INTERNAL_CONDITION_DAMAGE_RESISTANCE_COLD" requirements="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_DRACONIC_ANCESTRY_SILVER" />
+			<grant type="Condition" id="ID_INTERNAL_CONDITION_DAMAGE_RESISTANCE_COLD" requirements="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_DRACONIC_ANCESTRY_WHITE" />
+		</rules>
+	</element>
+
+	<element name="Draconic Flight" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_DRAGONBORN_DRACONIC_FLIGHT">
+		<description><p>Bonus action: sprout spectral wings for 10 minutes, gaining a fly speed equal to your speed.</p></description>
+		<sheet>
+			<description usage="1/Long Rest" action="Bonus Action">Bonus action: sprout spectral wings for 10 minutes, gaining a fly speed equal to your speed.</description>
+		</sheet>
+	</element>
+
+	<element name="Elf" type="Race" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACE_ELF">
+		<description><p>Elves are a magical people of otherworldly grace, long-lived and close to the Feywild.</p></description>
+		<sheet display="false" />
+		<rules>
+			<grant type="Size" id="ID_SIZE_MEDIUM" />
+			<stat name="innate speed" value="30" bonus="base" />
+			<grant type="Language" id="ID_LANGUAGE_COMMON" />
+			<select type="Language" name="Language (Elf)" supports="Standard" number="2" />
+			<grant type="Vision" id="ID_VISION_DARKVISION" />
+			<stat name="darkvision:range" value="60" bonus="base" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_ELF_ELVEN_LINEAGE" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_ELF_FEY_ANCESTRY" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_ELF_KEEN_SENSES" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_ELF_TRANCE" />
+		</rules>
+	</element>
+
+	<element name="Elven Lineage" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_ELF_ELVEN_LINEAGE">
+		<description><p>Choose a lineage: drow, high elf or wood elf.</p></description>
+		<sheet display="false" />
+		<rules>
+			<select type="Racial Trait" name="Elven Lineage" supports="Elven Lineage 2024" />
+		</rules>
+	</element>
+
+	<element name="Drow" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_ELF_ELVEN_LINEAGE_DROW">
+		<supports>Elven Lineage 2024</supports>
+		<description><p>Darkvision 120 feet. You know Dancing Lights, and gain Faerie Fire at level 3 and Darkness at level 5, each castable once per long rest without a slot.</p></description>
+		<sheet display="false" />
+		<rules>
+			<stat name="darkvision:range" value="120" bonus="base" />
+			<select type="Racial Trait" name="Spellcasting Ability (Elven Lineage)" supports="ID_WOTC_PHB24_RACIAL_TRAIT_ELF_ELVEN_LINEAGE_DROW_INTELLIGENCE|ID_WOTC_PHB24_RACIAL_TRAIT_ELF_ELVEN_LINEAGE_DROW_WISDOM|ID_WOTC_PHB24_RACIAL_TRAIT_ELF_ELVEN_LINEAGE_DROW_CHARISMA" />
+		</rules>
+	</element>
+
+	<element name="Intelligence" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_ELF_ELVEN_LINEAGE_DROW_INTELLIGENCE">
+		<compendium display="false" />
+		<sheet alt="Elven Lineage (Drow)"><description>You cast these spells with Intelligence.</description></sheet>
+		<rules>
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_DANCING_LIGHTS" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_FAERIE_FIRE" level="3" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_DARKNESS" level="5" />
+		</rules>
+	</element>
+
+	<element name="Wisdom" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_ELF_ELVEN_LINEAGE_DROW_WISDOM">
+		<compendium display="false" />
+		<sheet alt="Elven Lineage (Drow)"><description>You cast these spells with Wisdom.</description></sheet>
+		<rules>
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_DANCING_LIGHTS" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_FAERIE_FIRE" level="3" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_DARKNESS" level="5" />
+		</rules>
+	</element>
+
+	<element name="Charisma" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_ELF_ELVEN_LINEAGE_DROW_CHARISMA">
+		<compendium display="false" />
+		<sheet alt="Elven Lineage (Drow)"><description>You cast these spells with Charisma.</description></sheet>
+		<rules>
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_DANCING_LIGHTS" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_FAERIE_FIRE" level="3" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_DARKNESS" level="5" />
+		</rules>
+	</element>
+
+	<element name="High Elf" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_ELF_ELVEN_LINEAGE_HIGH_ELF">
+		<supports>Elven Lineage 2024</supports>
+		<description><p>You know a wizard cantrip (Prestidigitation by default; swap it after a long rest), and gain Detect Magic at level 3 and Misty Step at level 5, each once per long rest without a slot.</p></description>
+		<sheet display="false" />
+		<rules>
+			<select type="Racial Trait" name="Spellcasting Ability (Elven Lineage)" supports="ID_WOTC_PHB24_RACIAL_TRAIT_ELF_ELVEN_LINEAGE_HIGH_ELF_INTELLIGENCE|ID_WOTC_PHB24_RACIAL_TRAIT_ELF_ELVEN_LINEAGE_HIGH_ELF_WISDOM|ID_WOTC_PHB24_RACIAL_TRAIT_ELF_ELVEN_LINEAGE_HIGH_ELF_CHARISMA" />
+		</rules>
+	</element>
+
+	<element name="Intelligence" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_ELF_ELVEN_LINEAGE_HIGH_ELF_INTELLIGENCE">
+		<compendium display="false" />
+		<sheet alt="Elven Lineage (High Elf)"><description>You cast these spells with Intelligence.</description></sheet>
+		<rules>
+			<select type="Spell" name="Wizard Cantrip (High Elf)" supports="Wizard,0" default="ID_WOTC_PHB24_SPELL_PRESTIDIGITATION" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_DETECT_MAGIC" level="3" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_MISTY_STEP" level="5" />
+		</rules>
+	</element>
+
+	<element name="Wisdom" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_ELF_ELVEN_LINEAGE_HIGH_ELF_WISDOM">
+		<compendium display="false" />
+		<sheet alt="Elven Lineage (High Elf)"><description>You cast these spells with Wisdom.</description></sheet>
+		<rules>
+			<select type="Spell" name="Wizard Cantrip (High Elf)" supports="Wizard,0" default="ID_WOTC_PHB24_SPELL_PRESTIDIGITATION" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_DETECT_MAGIC" level="3" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_MISTY_STEP" level="5" />
+		</rules>
+	</element>
+
+	<element name="Charisma" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_ELF_ELVEN_LINEAGE_HIGH_ELF_CHARISMA">
+		<compendium display="false" />
+		<sheet alt="Elven Lineage (High Elf)"><description>You cast these spells with Charisma.</description></sheet>
+		<rules>
+			<select type="Spell" name="Wizard Cantrip (High Elf)" supports="Wizard,0" default="ID_WOTC_PHB24_SPELL_PRESTIDIGITATION" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_DETECT_MAGIC" level="3" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_MISTY_STEP" level="5" />
+		</rules>
+	</element>
+
+	<element name="Wood Elf" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_ELF_ELVEN_LINEAGE_WOOD_ELF">
+		<supports>Elven Lineage 2024</supports>
+		<description><p>Your speed is 35 feet. You know Druidcraft, and gain Longstrider at level 3 and Pass without Trace at level 5, each once per long rest without a slot.</p></description>
+		<sheet display="false" />
+		<rules>
+			<stat name="innate speed" value="35" bonus="base" />
+			<select type="Racial Trait" name="Spellcasting Ability (Elven Lineage)" supports="ID_WOTC_PHB24_RACIAL_TRAIT_ELF_ELVEN_LINEAGE_WOOD_ELF_INTELLIGENCE|ID_WOTC_PHB24_RACIAL_TRAIT_ELF_ELVEN_LINEAGE_WOOD_ELF_WISDOM|ID_WOTC_PHB24_RACIAL_TRAIT_ELF_ELVEN_LINEAGE_WOOD_ELF_CHARISMA" />
+		</rules>
+	</element>
+
+	<element name="Intelligence" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_ELF_ELVEN_LINEAGE_WOOD_ELF_INTELLIGENCE">
+		<compendium display="false" />
+		<sheet alt="Elven Lineage (Wood Elf)"><description>You cast these spells with Intelligence.</description></sheet>
+		<rules>
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_DRUIDCRAFT" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_LONGSTRIDER" level="3" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_PASS_WITHOUT_TRACE" level="5" />
+		</rules>
+	</element>
+
+	<element name="Wisdom" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_ELF_ELVEN_LINEAGE_WOOD_ELF_WISDOM">
+		<compendium display="false" />
+		<sheet alt="Elven Lineage (Wood Elf)"><description>You cast these spells with Wisdom.</description></sheet>
+		<rules>
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_DRUIDCRAFT" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_LONGSTRIDER" level="3" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_PASS_WITHOUT_TRACE" level="5" />
+		</rules>
+	</element>
+
+	<element name="Charisma" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_ELF_ELVEN_LINEAGE_WOOD_ELF_CHARISMA">
+		<compendium display="false" />
+		<sheet alt="Elven Lineage (Wood Elf)"><description>You cast these spells with Charisma.</description></sheet>
+		<rules>
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_DRUIDCRAFT" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_LONGSTRIDER" level="3" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_PASS_WITHOUT_TRACE" level="5" />
+		</rules>
+	</element>
+
+	<element name="Fey Ancestry" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_ELF_FEY_ANCESTRY">
+		<description><p>Advantage on saves to avoid or end the Charmed condition.</p></description>
+		<sheet><description>Advantage on saves to avoid or end the Charmed condition.</description></sheet>
+	</element>
+
+	<element name="Keen Senses" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_ELF_KEEN_SENSES">
+		<description><p>Proficiency in Insight, Perception or Survival.</p></description>
+		<sheet display="false" />
+		<rules>
+			<select type="Proficiency" name="Skill Proficiency (Keen Senses)" supports="ID_PROFICIENCY_SKILL_INSIGHT|ID_PROFICIENCY_SKILL_PERCEPTION|ID_PROFICIENCY_SKILL_SURVIVAL" />
+		</rules>
+	</element>
+
+	<element name="Trance" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_ELF_TRANCE">
+		<description><p>You don't need sleep; a long rest takes 4 hours of meditation, and magic can't put you to sleep.</p></description>
+		<sheet><description>You don't need sleep; a long rest takes 4 hours of meditation, and magic can't put you to sleep.</description></sheet>
+	</element>
+
+	<element name="Gnome" type="Race" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACE_GNOME">
+		<description><p>Gnomes are small, curious folk with a knack for invention and illusion.</p></description>
+		<sheet display="false" />
+		<rules>
+			<grant type="Size" id="ID_SIZE_SMALL" />
+			<stat name="innate speed" value="30" bonus="base" />
+			<grant type="Language" id="ID_LANGUAGE_COMMON" />
+			<select type="Language" name="Language (Gnome)" supports="Standard" number="2" />
+			<grant type="Vision" id="ID_VISION_DARKVISION" />
+			<stat name="darkvision:range" value="60" bonus="base" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_GNOME_GNOMISH_CUNNING" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_GNOME_GNOMISH_LINEAGE" />
+		</rules>
+	</element>
+
+	<element name="Gnomish Cunning" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_GNOME_GNOMISH_CUNNING">
+		<description><p>Advantage on Intelligence, Wisdom and Charisma saving throws.</p></description>
+		<sheet><description>Advantage on Intelligence, Wisdom and Charisma saving throws.</description></sheet>
+	</element>
+
+	<element name="Gnomish Lineage" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_GNOME_GNOMISH_LINEAGE">
+		<description><p>Choose a lineage: forest gnome or rock gnome.</p></description>
+		<sheet display="false" />
+		<rules>
+			<select type="Racial Trait" name="Gnomish Lineage" supports="Gnomish Lineage 2024" />
+		</rules>
+	</element>
+
+	<element name="Forest Gnome" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_GNOME_GNOMISH_LINEAGE_FOREST_GNOME">
+		<supports>Gnomish Lineage 2024</supports>
+		<description><p>You know Minor Illusion, and always have Speak with Animals prepared; cast it without a slot a number of times equal to your proficiency bonus per long rest.</p></description>
+		<sheet display="false" />
+		<rules>
+			<select type="Racial Trait" name="Spellcasting Ability (Gnomish Lineage)" supports="ID_WOTC_PHB24_RACIAL_TRAIT_GNOME_GNOMISH_LINEAGE_FOREST_GNOME_INTELLIGENCE|ID_WOTC_PHB24_RACIAL_TRAIT_GNOME_GNOMISH_LINEAGE_FOREST_GNOME_WISDOM|ID_WOTC_PHB24_RACIAL_TRAIT_GNOME_GNOMISH_LINEAGE_FOREST_GNOME_CHARISMA" />
+		</rules>
+	</element>
+
+	<element name="Intelligence" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_GNOME_GNOMISH_LINEAGE_FOREST_GNOME_INTELLIGENCE">
+		<compendium display="false" />
+		<sheet alt="Gnomish Lineage (Forest Gnome)"><description>You cast these spells with Intelligence.</description></sheet>
+		<rules>
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_MINOR_ILLUSION" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_SPEAK_WITH_ANIMALS" level="3" />
+		</rules>
+	</element>
+
+	<element name="Wisdom" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_GNOME_GNOMISH_LINEAGE_FOREST_GNOME_WISDOM">
+		<compendium display="false" />
+		<sheet alt="Gnomish Lineage (Forest Gnome)"><description>You cast these spells with Wisdom.</description></sheet>
+		<rules>
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_MINOR_ILLUSION" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_SPEAK_WITH_ANIMALS" level="3" />
+		</rules>
+	</element>
+
+	<element name="Charisma" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_GNOME_GNOMISH_LINEAGE_FOREST_GNOME_CHARISMA">
+		<compendium display="false" />
+		<sheet alt="Gnomish Lineage (Forest Gnome)"><description>You cast these spells with Charisma.</description></sheet>
+		<rules>
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_MINOR_ILLUSION" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_SPEAK_WITH_ANIMALS" level="3" />
+		</rules>
+	</element>
+
+	<element name="Rock Gnome" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_GNOME_GNOMISH_LINEAGE_ROCK_GNOME">
+		<supports>Gnomish Lineage 2024</supports>
+		<description><p>You know Mending and Prestidigitation, and can spend 10 minutes casting Prestidigitation to make a tiny clockwork device.</p></description>
+		<sheet display="false" />
+		<rules>
+			<select type="Racial Trait" name="Spellcasting Ability (Gnomish Lineage)" supports="ID_WOTC_PHB24_RACIAL_TRAIT_GNOME_GNOMISH_LINEAGE_ROCK_GNOME_INTELLIGENCE|ID_WOTC_PHB24_RACIAL_TRAIT_GNOME_GNOMISH_LINEAGE_ROCK_GNOME_WISDOM|ID_WOTC_PHB24_RACIAL_TRAIT_GNOME_GNOMISH_LINEAGE_ROCK_GNOME_CHARISMA" />
+		</rules>
+	</element>
+
+	<element name="Intelligence" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_GNOME_GNOMISH_LINEAGE_ROCK_GNOME_INTELLIGENCE">
+		<compendium display="false" />
+		<sheet alt="Gnomish Lineage (Rock Gnome)"><description>You cast these spells with Intelligence.</description></sheet>
+		<rules>
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_MENDING" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_PRESTIDIGITATION" level="3" />
+		</rules>
+	</element>
+
+	<element name="Wisdom" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_GNOME_GNOMISH_LINEAGE_ROCK_GNOME_WISDOM">
+		<compendium display="false" />
+		<sheet alt="Gnomish Lineage (Rock Gnome)"><description>You cast these spells with Wisdom.</description></sheet>
+		<rules>
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_MENDING" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_PRESTIDIGITATION" level="3" />
+		</rules>
+	</element>
+
+	<element name="Charisma" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_GNOME_GNOMISH_LINEAGE_ROCK_GNOME_CHARISMA">
+		<compendium display="false" />
+		<sheet alt="Gnomish Lineage (Rock Gnome)"><description>You cast these spells with Charisma.</description></sheet>
+		<rules>
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_MENDING" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_PRESTIDIGITATION" level="3" />
+		</rules>
+	</element>
+
+	<element name="Tiefling" type="Race" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACE_TIEFLING">
+		<description><p>Tieflings carry the mark of the Lower Planes in their blood.</p></description>
+		<sheet display="false" />
+		<rules>
+			<select type="Racial Trait" name="Size (Tiefling)" supports="ID_INTERNAL_RACIAL_TRAIT_SMALL|ID_INTERNAL_RACIAL_TRAIT_MEDIUM" />
+			<stat name="innate speed" value="30" bonus="base" />
+			<grant type="Language" id="ID_LANGUAGE_COMMON" />
+			<select type="Language" name="Language (Tiefling)" supports="Standard" number="2" />
+			<grant type="Vision" id="ID_VISION_DARKVISION" />
+			<stat name="darkvision:range" value="60" bonus="base" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_FIENDISH_LEGACY" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_OTHERWORLDLY_PRESENCE_INTELLIGENCE" requirements="ID_WOTC_PHB24_GRANTS_TIEFLING_FIENDISH_LEGACY_SPELLCASTING_ABILITY_INTELLIGENCE" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_OTHERWORLDLY_PRESENCE_WISDOM" requirements="ID_WOTC_PHB24_GRANTS_TIEFLING_FIENDISH_LEGACY_SPELLCASTING_ABILITY_WISDOM" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_OTHERWORLDLY_PRESENCE_CHARISMA" requirements="ID_WOTC_PHB24_GRANTS_TIEFLING_FIENDISH_LEGACY_SPELLCASTING_ABILITY_CHARISMA" />
+		</rules>
+	</element>
+
+	<element name="Fiendish Legacy" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_FIENDISH_LEGACY">
+		<description><p>Choose an abyssal, chthonic or infernal legacy.</p></description>
+		<sheet display="false" />
+		<rules>
+			<select type="Racial Trait" name="Fiendish Legacy" supports="Fiendish Legacy 2024" />
+		</rules>
+	</element>
+
+	<element name="Abyssal Legacy" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_FIENDISH_LEGACY_ABYSSAL">
+		<supports>Fiendish Legacy 2024</supports>
+		<description><p>Resistance to Poison damage. Spells: Poison Spray; Ray of Sickness at level 3; Hold Person at level 5, the leveled ones once per long rest without a slot.</p></description>
+		<sheet display="false" />
+		<rules>
+			<grant type="Condition" id="ID_INTERNAL_CONDITION_DAMAGE_RESISTANCE_POISON" />
+			<select type="Racial Trait" name="Spellcasting Ability (Fiendish Legacy)" supports="ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_FIENDISH_LEGACY_ABYSSAL_INTELLIGENCE|ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_FIENDISH_LEGACY_ABYSSAL_WISDOM|ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_FIENDISH_LEGACY_ABYSSAL_CHARISMA" />
+		</rules>
+	</element>
+
+	<element name="Intelligence" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_FIENDISH_LEGACY_ABYSSAL_INTELLIGENCE">
+		<compendium display="false" />
+		<sheet alt="Fiendish Legacy (Abyssal)"><description>You cast these spells with Intelligence.</description></sheet>
+		<rules>
+			<grant type="Grants" id="ID_WOTC_PHB24_GRANTS_TIEFLING_FIENDISH_LEGACY_SPELLCASTING_ABILITY_INTELLIGENCE" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_POISON_SPRAY" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_RAY_OF_SICKNESS" level="3" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_HOLD_PERSON" level="5" />
+		</rules>
+	</element>
+
+	<element name="Wisdom" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_FIENDISH_LEGACY_ABYSSAL_WISDOM">
+		<compendium display="false" />
+		<sheet alt="Fiendish Legacy (Abyssal)"><description>You cast these spells with Wisdom.</description></sheet>
+		<rules>
+			<grant type="Grants" id="ID_WOTC_PHB24_GRANTS_TIEFLING_FIENDISH_LEGACY_SPELLCASTING_ABILITY_WISDOM" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_POISON_SPRAY" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_RAY_OF_SICKNESS" level="3" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_HOLD_PERSON" level="5" />
+		</rules>
+	</element>
+
+	<element name="Charisma" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_FIENDISH_LEGACY_ABYSSAL_CHARISMA">
+		<compendium display="false" />
+		<sheet alt="Fiendish Legacy (Abyssal)"><description>You cast these spells with Charisma.</description></sheet>
+		<rules>
+			<grant type="Grants" id="ID_WOTC_PHB24_GRANTS_TIEFLING_FIENDISH_LEGACY_SPELLCASTING_ABILITY_CHARISMA" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_POISON_SPRAY" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_RAY_OF_SICKNESS" level="3" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_HOLD_PERSON" level="5" />
+		</rules>
+	</element>
+
+	<element name="Chthonic Legacy" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_FIENDISH_LEGACY_CHTHONIC">
+		<supports>Fiendish Legacy 2024</supports>
+		<description><p>Resistance to Necrotic damage. Spells: Chill Touch; False Life at level 3; Ray of Enfeeblement at level 5, the leveled ones once per long rest without a slot.</p></description>
+		<sheet display="false" />
+		<rules>
+			<grant type="Condition" id="ID_INTERNAL_CONDITION_DAMAGE_RESISTANCE_NECROTIC" />
+			<select type="Racial Trait" name="Spellcasting Ability (Fiendish Legacy)" supports="ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_FIENDISH_LEGACY_CHTHONIC_INTELLIGENCE|ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_FIENDISH_LEGACY_CHTHONIC_WISDOM|ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_FIENDISH_LEGACY_CHTHONIC_CHARISMA" />
+		</rules>
+	</element>
+
+	<element name="Intelligence" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_FIENDISH_LEGACY_CHTHONIC_INTELLIGENCE">
+		<compendium display="false" />
+		<sheet alt="Fiendish Legacy (Chthonic)"><description>You cast these spells with Intelligence.</description></sheet>
+		<rules>
+			<grant type="Grants" id="ID_WOTC_PHB24_GRANTS_TIEFLING_FIENDISH_LEGACY_SPELLCASTING_ABILITY_INTELLIGENCE" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_CHILL_TOUCH" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_FALSE_LIFE" level="3" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_RAY_OF_ENFEEBLEMENT" level="5" />
+		</rules>
+	</element>
+
+	<element name="Wisdom" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_FIENDISH_LEGACY_CHTHONIC_WISDOM">
+		<compendium display="false" />
+		<sheet alt="Fiendish Legacy (Chthonic)"><description>You cast these spells with Wisdom.</description></sheet>
+		<rules>
+			<grant type="Grants" id="ID_WOTC_PHB24_GRANTS_TIEFLING_FIENDISH_LEGACY_SPELLCASTING_ABILITY_WISDOM" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_CHILL_TOUCH" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_FALSE_LIFE" level="3" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_RAY_OF_ENFEEBLEMENT" level="5" />
+		</rules>
+	</element>
+
+	<element name="Charisma" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_FIENDISH_LEGACY_CHTHONIC_CHARISMA">
+		<compendium display="false" />
+		<sheet alt="Fiendish Legacy (Chthonic)"><description>You cast these spells with Charisma.</description></sheet>
+		<rules>
+			<grant type="Grants" id="ID_WOTC_PHB24_GRANTS_TIEFLING_FIENDISH_LEGACY_SPELLCASTING_ABILITY_CHARISMA" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_CHILL_TOUCH" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_FALSE_LIFE" level="3" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_RAY_OF_ENFEEBLEMENT" level="5" />
+		</rules>
+	</element>
+
+	<element name="Infernal Legacy" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_FIENDISH_LEGACY_INFERNAL">
+		<supports>Fiendish Legacy 2024</supports>
+		<description><p>Resistance to Fire damage. Spells: Fire Bolt; Hellish Rebuke at level 3; Darkness at level 5, the leveled ones once per long rest without a slot.</p></description>
+		<sheet display="false" />
+		<rules>
+			<grant type="Condition" id="ID_INTERNAL_CONDITION_DAMAGE_RESISTANCE_FIRE" />
+			<select type="Racial Trait" name="Spellcasting Ability (Fiendish Legacy)" supports="ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_FIENDISH_LEGACY_INFERNAL_INTELLIGENCE|ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_FIENDISH_LEGACY_INFERNAL_WISDOM|ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_FIENDISH_LEGACY_INFERNAL_CHARISMA" />
+		</rules>
+	</element>
+
+	<element name="Intelligence" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_FIENDISH_LEGACY_INFERNAL_INTELLIGENCE">
+		<compendium display="false" />
+		<sheet alt="Fiendish Legacy (Infernal)"><description>You cast these spells with Intelligence.</description></sheet>
+		<rules>
+			<grant type="Grants" id="ID_WOTC_PHB24_GRANTS_TIEFLING_FIENDISH_LEGACY_SPELLCASTING_ABILITY_INTELLIGENCE" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_FIRE_BOLT" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_HELLISH_REBUKE" level="3" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_DARKNESS" level="5" />
+		</rules>
+	</element>
+
+	<element name="Wisdom" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_FIENDISH_LEGACY_INFERNAL_WISDOM">
+		<compendium display="false" />
+		<sheet alt="Fiendish Legacy (Infernal)"><description>You cast these spells with Wisdom.</description></sheet>
+		<rules>
+			<grant type="Grants" id="ID_WOTC_PHB24_GRANTS_TIEFLING_FIENDISH_LEGACY_SPELLCASTING_ABILITY_WISDOM" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_FIRE_BOLT" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_HELLISH_REBUKE" level="3" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_DARKNESS" level="5" />
+		</rules>
+	</element>
+
+	<element name="Charisma" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_FIENDISH_LEGACY_INFERNAL_CHARISMA">
+		<compendium display="false" />
+		<sheet alt="Fiendish Legacy (Infernal)"><description>You cast these spells with Charisma.</description></sheet>
+		<rules>
+			<grant type="Grants" id="ID_WOTC_PHB24_GRANTS_TIEFLING_FIENDISH_LEGACY_SPELLCASTING_ABILITY_CHARISMA" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_FIRE_BOLT" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_HELLISH_REBUKE" level="3" />
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_DARKNESS" level="5" />
+		</rules>
+	</element>
+
+	<element name="Fiendish Legacy Spellcasting Ability (Intelligence)" type="Grants" source="Internal" id="ID_WOTC_PHB24_GRANTS_TIEFLING_FIENDISH_LEGACY_SPELLCASTING_ABILITY_INTELLIGENCE">
+	</element>
+
+	<element name="Fiendish Legacy Spellcasting Ability (Wisdom)" type="Grants" source="Internal" id="ID_WOTC_PHB24_GRANTS_TIEFLING_FIENDISH_LEGACY_SPELLCASTING_ABILITY_WISDOM">
+	</element>
+
+	<element name="Fiendish Legacy Spellcasting Ability (Charisma)" type="Grants" source="Internal" id="ID_WOTC_PHB24_GRANTS_TIEFLING_FIENDISH_LEGACY_SPELLCASTING_ABILITY_CHARISMA">
+	</element>
+
+	<element name="Otherworldly Presence" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_OTHERWORLDLY_PRESENCE_INTELLIGENCE">
+		<description><p>You know Thaumaturgy, cast with Intelligence.</p></description>
+		<rules>
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_THAUMATURGY" />
+		</rules>
+	</element>
+
+	<element name="Otherworldly Presence" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_OTHERWORLDLY_PRESENCE_WISDOM">
+		<description><p>You know Thaumaturgy, cast with Wisdom.</p></description>
+		<rules>
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_THAUMATURGY" />
+		</rules>
+	</element>
+
+	<element name="Otherworldly Presence" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_TIEFLING_OTHERWORLDLY_PRESENCE_CHARISMA">
+		<description><p>You know Thaumaturgy, cast with Charisma.</p></description>
+		<rules>
+			<grant type="Spell" id="ID_WOTC_PHB24_SPELL_THAUMATURGY" />
+		</rules>
 	</element>
 </elements>

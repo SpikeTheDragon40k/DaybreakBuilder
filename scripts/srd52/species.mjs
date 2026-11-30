@@ -118,3 +118,229 @@ function orc() {
 export function species2a() {
   return [...dwarf(), ...goliath(), ...halfling(), ...human(), ...orc()];
 }
+
+// ---------------------------------------------------------------------------
+// Stage 2b: species that grant spells.
+
+const spell = (key) => `ID_WOTC_PHB24_SPELL_${key}`;
+const ABILITIES = ["INTELLIGENCE", "WISDOM", "CHARISMA"];
+const cap = (s) => s.charAt(0) + s.slice(1).toLowerCase();
+
+/**
+ * A lineage or legacy: choose Intelligence, Wisdom or Charisma for its spells,
+ * then gain a cantrip and spells at levels 3 and 5 (as the community content
+ * models it: one option element per ability, granting the same spells).
+ */
+function spellLineage({ name, key, group, alt, text, rules = [], spells: [cantrip, at3, at5], marker }) {
+  const options = ABILITIES.map((a) =>
+    element({
+      name: cap(a),
+      type: "Racial Trait",
+      source: SOURCE,
+      id: trait(`${key}_${a}`),
+      compendium: false,
+      sheet: `You cast these spells with ${cap(a)}.`,
+      sheetAlt: alt,
+      rules: [
+        marker && grant({ type: "Grants", id: `${marker}_${a}` }),
+        cantrip.startsWith("<") ? cantrip : grant({ type: "Spell", id: spell(cantrip) }),
+        at3 && grant({ type: "Spell", id: spell(at3), level: 3 }),
+        at5 && grant({ type: "Spell", id: spell(at5), level: 5 }),
+      ],
+    }),
+  );
+  return [
+    element({
+      name,
+      type: "Racial Trait",
+      source: SOURCE,
+      id: trait(key),
+      supports: [group],
+      text,
+      sheet: false,
+      rules: [...rules, select({ type: "Racial Trait", name: `Spellcasting Ability (${group.replace(/ 2024$/, "")})`, supports: options.map((_, i) => trait(`${key}_${ABILITIES[i]}`)).join("|") })],
+    }),
+    ...options,
+  ];
+}
+
+const DRAGONS = [
+  ["BLACK", "Acid"],
+  ["BLUE", "Lightning"],
+  ["BRASS", "Fire"],
+  ["BRONZE", "Lightning"],
+  ["COPPER", "Acid"],
+  ["GOLD", "Fire"],
+  ["GREEN", "Poison"],
+  ["RED", "Fire"],
+  ["SILVER", "Cold"],
+  ["WHITE", "Cold"],
+];
+
+function dragonborn() {
+  const anc = (c) => trait(`DRAGONBORN_DRACONIC_ANCESTRY_${c}`);
+  return [
+    species("Dragonborn", "DRAGONBORN", "Dragonborn carry the blood of dragons and can exhale their ancestors' breath.", [
+      ...base("Dragonborn", "MEDIUM", 30),
+      ...darkvision(60),
+      grant({ type: "Racial Trait", id: trait("DRAGONBORN_DRACONIC_ANCESTRY") }),
+      grant({ type: "Racial Trait", id: trait("DRAGONBORN_BREATH_WEAPON") }),
+      grant({ type: "Racial Trait", id: trait("DRAGONBORN_DAMAGE_RESISTANCE") }),
+      grant({ type: "Racial Trait", id: trait("DRAGONBORN_DRACONIC_FLIGHT"), level: 5 }),
+    ]),
+    feature("Draconic Ancestry", "DRAGONBORN_DRACONIC_ANCESTRY", "Choose the kind of dragon in your ancestry; it sets your breath weapon's damage and your resistance.", {
+      sheet: false,
+      rules: [select({ type: "Racial Trait", name: "Draconic Ancestry", supports: "Draconic Ancestry 2024" })],
+    }),
+    ...DRAGONS.map(([c, dmg]) =>
+      element({ name: cap(c), type: "Racial Trait", source: SOURCE, id: anc(c), supports: ["Draconic Ancestry 2024"], text: `${dmg} damage.`, sheet: false }),
+    ),
+    feature(
+      "Breath Weapon",
+      "DRAGONBORN_BREATH_WEAPON",
+      "In place of an attack, exhale in a 15-foot cone or a 30-foot line. Each creature there makes a Dexterity save (DC 8 + Constitution modifier + proficiency bonus): 1d10 damage of your ancestry's type on a failure, half on a success. The damage grows to 2d10 at level 5, 3d10 at 11 and 4d10 at 17.",
+      {
+        sheetAttrs: { usage: "{{proficiency}}/Long Rest" },
+        rules: [
+          stat({ name: "breath weapon:dc", value: 8, bonus: "base" }),
+          stat({ name: "breath weapon:dc", value: "constitution:modifier", bonus: "ability" }),
+          stat({ name: "breath weapon:dc", value: "proficiency", bonus: "proficiency" }),
+        ],
+      },
+    ),
+    feature("Draconic Resistance", "DRAGONBORN_DAMAGE_RESISTANCE", "Resistance to the damage type of your draconic ancestry.", {
+      rules: DRAGONS.map(([c, dmg]) => grant({ type: "Condition", id: `ID_INTERNAL_CONDITION_DAMAGE_RESISTANCE_${dmg.toUpperCase()}`, requirements: anc(c) })),
+    }),
+    feature("Draconic Flight", "DRAGONBORN_DRACONIC_FLIGHT", "Bonus action: sprout spectral wings for 10 minutes, gaining a fly speed equal to your speed.", {
+      sheetAttrs: { action: "Bonus Action", usage: "1/Long Rest" },
+    }),
+  ];
+}
+
+function elf() {
+  return [
+    species("Elf", "ELF", "Elves are a magical people of otherworldly grace, long-lived and close to the Feywild.", [
+      ...base("Elf", "MEDIUM", 30),
+      ...darkvision(60),
+      ...["ELVEN_LINEAGE", "FEY_ANCESTRY", "KEEN_SENSES", "TRANCE"].map((k) => grant({ type: "Racial Trait", id: trait(`ELF_${k}`) })),
+    ]),
+    feature("Elven Lineage", "ELF_ELVEN_LINEAGE", "Choose a lineage: drow, high elf or wood elf.", {
+      sheet: false,
+      rules: [select({ type: "Racial Trait", name: "Elven Lineage", supports: "Elven Lineage 2024" })],
+    }),
+    ...spellLineage({
+      name: "Drow",
+      key: "ELF_ELVEN_LINEAGE_DROW",
+      group: "Elven Lineage 2024",
+      alt: "Elven Lineage (Drow)",
+      text: "Darkvision 120 feet. You know Dancing Lights, and gain Faerie Fire at level 3 and Darkness at level 5, each castable once per long rest without a slot.",
+      rules: [stat({ name: "darkvision:range", value: 120, bonus: "base" })],
+      spells: ["DANCING_LIGHTS", "FAERIE_FIRE", "DARKNESS"],
+    }),
+    ...spellLineage({
+      name: "High Elf",
+      key: "ELF_ELVEN_LINEAGE_HIGH_ELF",
+      group: "Elven Lineage 2024",
+      alt: "Elven Lineage (High Elf)",
+      text: "You know a wizard cantrip (Prestidigitation by default; swap it after a long rest), and gain Detect Magic at level 3 and Misty Step at level 5, each once per long rest without a slot.",
+      spells: [select({ type: "Spell", name: "Wizard Cantrip (High Elf)", supports: "Wizard,0", default: spell("PRESTIDIGITATION") }), "DETECT_MAGIC", "MISTY_STEP"],
+    }),
+    ...spellLineage({
+      name: "Wood Elf",
+      key: "ELF_ELVEN_LINEAGE_WOOD_ELF",
+      group: "Elven Lineage 2024",
+      alt: "Elven Lineage (Wood Elf)",
+      text: "Your speed is 35 feet. You know Druidcraft, and gain Longstrider at level 3 and Pass without Trace at level 5, each once per long rest without a slot.",
+      rules: [stat({ name: "innate speed", value: 35, bonus: "base" })],
+      spells: ["DRUIDCRAFT", "LONGSTRIDER", "PASS_WITHOUT_TRACE"],
+    }),
+    feature("Fey Ancestry", "ELF_FEY_ANCESTRY", "Advantage on saves to avoid or end the Charmed condition."),
+    feature("Keen Senses", "ELF_KEEN_SENSES", "Proficiency in Insight, Perception or Survival.", {
+      sheet: false,
+      rules: [select({ type: "Proficiency", name: "Skill Proficiency (Keen Senses)", supports: "ID_PROFICIENCY_SKILL_INSIGHT|ID_PROFICIENCY_SKILL_PERCEPTION|ID_PROFICIENCY_SKILL_SURVIVAL" })],
+    }),
+    feature("Trance", "ELF_TRANCE", "You don't need sleep; a long rest takes 4 hours of meditation, and magic can't put you to sleep."),
+  ];
+}
+
+function gnome() {
+  return [
+    species("Gnome", "GNOME", "Gnomes are small, curious folk with a knack for invention and illusion.", [
+      ...base("Gnome", "SMALL", 30),
+      ...darkvision(60),
+      grant({ type: "Racial Trait", id: trait("GNOME_GNOMISH_CUNNING") }),
+      grant({ type: "Racial Trait", id: trait("GNOME_GNOMISH_LINEAGE") }),
+    ]),
+    feature("Gnomish Cunning", "GNOME_GNOMISH_CUNNING", "Advantage on Intelligence, Wisdom and Charisma saving throws."),
+    feature("Gnomish Lineage", "GNOME_GNOMISH_LINEAGE", "Choose a lineage: forest gnome or rock gnome.", {
+      sheet: false,
+      rules: [select({ type: "Racial Trait", name: "Gnomish Lineage", supports: "Gnomish Lineage 2024" })],
+    }),
+    ...spellLineage({
+      name: "Forest Gnome",
+      key: "GNOME_GNOMISH_LINEAGE_FOREST_GNOME",
+      group: "Gnomish Lineage 2024",
+      alt: "Gnomish Lineage (Forest Gnome)",
+      text: "You know Minor Illusion, and always have Speak with Animals prepared; cast it without a slot a number of times equal to your proficiency bonus per long rest.",
+      spells: ["MINOR_ILLUSION", "SPEAK_WITH_ANIMALS"],
+    }),
+    ...spellLineage({
+      name: "Rock Gnome",
+      key: "GNOME_GNOMISH_LINEAGE_ROCK_GNOME",
+      group: "Gnomish Lineage 2024",
+      alt: "Gnomish Lineage (Rock Gnome)",
+      text: "You know Mending and Prestidigitation, and can spend 10 minutes casting Prestidigitation to make a tiny clockwork device.",
+      spells: ["MENDING", "PRESTIDIGITATION"],
+    }),
+  ];
+}
+
+const LEGACY_MARKER = "ID_WOTC_PHB24_GRANTS_TIEFLING_FIENDISH_LEGACY_SPELLCASTING_ABILITY";
+
+function tiefling() {
+  return [
+    species("Tiefling", "TIEFLING", "Tieflings carry the mark of the Lower Planes in their blood.", [
+      select({ type: "Racial Trait", name: "Size (Tiefling)", supports: "ID_INTERNAL_RACIAL_TRAIT_SMALL|ID_INTERNAL_RACIAL_TRAIT_MEDIUM" }),
+      stat({ name: "innate speed", value: 30, bonus: "base" }),
+      ...languages("Tiefling"),
+      ...darkvision(60),
+      grant({ type: "Racial Trait", id: trait("TIEFLING_FIENDISH_LEGACY") }),
+      ...ABILITIES.map((a) => grant({ type: "Racial Trait", id: trait(`TIEFLING_OTHERWORLDLY_PRESENCE_${a}`), requirements: `${LEGACY_MARKER}_${a}` })),
+    ]),
+    feature("Fiendish Legacy", "TIEFLING_FIENDISH_LEGACY", "Choose an abyssal, chthonic or infernal legacy.", {
+      sheet: false,
+      rules: [select({ type: "Racial Trait", name: "Fiendish Legacy", supports: "Fiendish Legacy 2024" })],
+    }),
+    ...[
+      ["Abyssal Legacy", "ABYSSAL", "Poison", ["POISON_SPRAY", "RAY_OF_SICKNESS", "HOLD_PERSON"], "Poison Spray; Ray of Sickness at level 3; Hold Person at level 5"],
+      ["Chthonic Legacy", "CHTHONIC", "Necrotic", ["CHILL_TOUCH", "FALSE_LIFE", "RAY_OF_ENFEEBLEMENT"], "Chill Touch; False Life at level 3; Ray of Enfeeblement at level 5"],
+      ["Infernal Legacy", "INFERNAL", "Fire", ["FIRE_BOLT", "HELLISH_REBUKE", "DARKNESS"], "Fire Bolt; Hellish Rebuke at level 3; Darkness at level 5"],
+    ].flatMap(([name, key, dmg, list, desc]) =>
+      spellLineage({
+        name,
+        key: `TIEFLING_FIENDISH_LEGACY_${key}`,
+        group: "Fiendish Legacy 2024",
+        alt: `Fiendish Legacy (${name.replace(" Legacy", "")})`,
+        text: `Resistance to ${dmg} damage. Spells: ${desc}, the leveled ones once per long rest without a slot.`,
+        rules: [grant({ type: "Condition", id: `ID_INTERNAL_CONDITION_DAMAGE_RESISTANCE_${dmg.toUpperCase()}` })],
+        spells: list,
+        marker: LEGACY_MARKER,
+      }),
+    ),
+    ...ABILITIES.map((a) => element({ name: `Fiendish Legacy Spellcasting Ability (${cap(a)})`, type: "Grants", source: "Internal", id: `${LEGACY_MARKER}_${a}` })),
+    ...ABILITIES.map((a) =>
+      element({
+        name: "Otherworldly Presence",
+        type: "Racial Trait",
+        source: SOURCE,
+        id: trait(`TIEFLING_OTHERWORLDLY_PRESENCE_${a}`),
+        text: `You know Thaumaturgy, cast with ${cap(a)}.`,
+        rules: [grant({ type: "Spell", id: spell("THAUMATURGY") })],
+      }),
+    ),
+  ];
+}
+
+export function species2b() {
+  return [...dragonborn(), ...elf(), ...gnome(), ...tiefling()];
+}

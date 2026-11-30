@@ -1,6 +1,6 @@
 /** The bundled SRD 5.2.1 pack (2024 rules), built in stages; see docs/plan-2.1.md. */
 import { describe, expect, it } from "vitest";
-import { buildSheet, ContentRegistry, hasRevisedContent, newCharacter, resolveCharacter, selectionKey, type CharacterState } from "../src/index.js";
+import { buildSheet, ContentRegistry, hasRevisedContent, newCharacter, resolveCharacter, selectionKey, selectionOptions, type CharacterState } from "../src/index.js";
 import { coreDir, loadDirs, srd52Dir, srdDir } from "./helpers.js";
 
 describe("SRD 5.2.1 content pack", () => {
@@ -58,5 +58,31 @@ describe("SRD 5.2.1 content pack", () => {
     expect(sheet.features.map((f) => f.name)).toContain("Alert");
     // Alert adds the proficiency bonus (+3 at level 5) to initiative: Dex 14 (+2), no background increase chosen yet.
     expect(sheet.initiative).toBe(5);
+  });
+
+  const T = (k: string) => `ID_WOTC_PHB24_RACIAL_TRAIT_${k}`;
+
+  it("grants lineage and legacy spells through the chosen spellcasting ability", () => {
+    const pick = (rcSel: string, ids: string[]) => ({ [rcSel]: ids });
+    // First pass to find the selection keys, then choose.
+    let { rc } = build("ID_WOTC_PHB24_RACE_TIEFLING", "ID_WOTC_PHB24_BACKGROUND_SOLDIER");
+    const legacy = rc.selections.find((p) => p.rule.name === "Fiendish Legacy")!;
+    ({ rc } = build("ID_WOTC_PHB24_RACE_TIEFLING", "ID_WOTC_PHB24_BACKGROUND_SOLDIER", pick(legacy.key, [T("TIEFLING_FIENDISH_LEGACY_INFERNAL")])));
+    const ability = rc.selections.find((p) => p.rule.name === "Spellcasting Ability (Fiendish Legacy)")!;
+    ({ rc } = build("ID_WOTC_PHB24_RACE_TIEFLING", "ID_WOTC_PHB24_BACKGROUND_SOLDIER", {
+      ...pick(legacy.key, [T("TIEFLING_FIENDISH_LEGACY_INFERNAL")]),
+      ...pick(ability.key, [T("TIEFLING_FIENDISH_LEGACY_INFERNAL_CHARISMA")]),
+    }));
+    for (const id of ["FIRE_BOLT", "HELLISH_REBUKE", "DARKNESS", "THAUMATURGY"]) expect(rc.ids.has(`ID_WOTC_PHB24_SPELL_${id}`)).toBe(true);
+    expect(rc.ids.has("ID_INTERNAL_CONDITION_DAMAGE_RESISTANCE_FIRE")).toBe(true);
+  });
+
+  it("gives the Sage Magic Initiate with wizard cantrips to choose", () => {
+    const { rc } = build("ID_WOTC_PHB24_RACE_HUMAN", "ID_WOTC_PHB24_BACKGROUND_SAGE");
+    const cantrips = rc.selections.find((p) => p.rule.name === "Cantrip (Magic Initiate)")!;
+    expect(cantrips.chosen).toHaveLength(2);
+    const names = selectionOptions(rc, cantrips).map((o) => o.element.id);
+    expect(names).toContain("ID_WOTC_PHB24_SPELL_FIRE_BOLT");
+    expect(names.every((id) => id.startsWith("ID_WOTC_PHB24_SPELL_"))).toBe(true);
   });
 });
