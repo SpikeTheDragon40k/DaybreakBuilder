@@ -31,7 +31,7 @@ from-scratch reimplementation of the rules engine, with a modern UI:
 > **About content.** The app ships with the rules plumbing (`content/core`) and the
 > [System Reference Document 5.1](https://dnd.wizards.com/resources/systems-reference-document) (`content/srd`), which
 > is licensed under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/): nine races, the twelve classes with one
-> subclass each, the Acolyte background, equipment, 315 spells and condensed rules for the conditions and weapon properties, so it works out of the box. It does not ship any other
+> subclass each, the Acolyte background, equipment and 315 spells, so it works out of the box. It does not ship any other
 > copyrighted game content. Load content you own or that is openly licensed, from an index URL or your own XML files.
 > SRD element ids match the community content, so characters stay valid when you add more sources.
 
@@ -161,8 +161,8 @@ Characters autosave locally. Use *Export* to get a portable `.json` file.
 **Compendium:** search everything loaded by name, or pick a type. Spells filter by level range, school, class, ritual
 and concentration; magic items by rarity, category and attunement; creatures by challenge rating. The last filter per
 type is remembered. **Glossary:** hover a condition in Play mode or the initiative tracker, or a weapon property on an
-item, to read its rules. Conditions and the SRD weapon properties come with the app; loaded content with the same name
-(for example 2024 rules) takes over for characters on those rules.
+item, to read its rules, when the loaded content defines them (as rules or weapon properties). With both a 2014 and
+a 2024 version loaded, the one for the character's rules is shown.
 
 **Units:** *Settings* (top right) → *Meters, kilograms* shows distances and weights in meters and kilograms everywhere
 (sheet, descriptions, compendium, PDF export). It uses the convention of the game's metric editions, which keeps the

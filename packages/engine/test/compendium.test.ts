@@ -60,19 +60,31 @@ describe("compendium filters", () => {
 });
 
 describe("glossary", () => {
-  it("finds conditions and weapon properties by name, ignoring case", () => {
+  const RULES = `<elements>
+    <element name="Grappled" type="Rule" source="Player's Handbook" id="ID_TEST14_GRAPPLED"><description><p>2014 text.</p></description></element>
+    <element name="Finesse" type="Weapon Property" source="Test Book" id="ID_TEST_FINESSE"><description><p>Use Strength or Dexterity.</p></description></element>
+    <element name="Resistance to Fire" type="Condition" source="Test Book" id="ID_TEST_RESIST_FIRE" />
+  </elements>`;
+  const load = (...extra: string[]) => {
     const registry = loadDirs(new ContentRegistry(), coreDir, srdDir);
-    expect(glossaryEntry(registry, "grappled")?.id).toBe("ID_SRD_RULE_CONDITION_GRAPPLED");
+    for (const [i, xml] of [RULES, ...extra].entries()) registry.addXml(xml, `rules-${i}.xml`);
+    registry.finalize();
+    return registry;
+  };
+
+  it("finds rules and weapon properties from loaded content by name, ignoring case", () => {
+    const registry = load();
+    expect(glossaryEntry(registry, "grappled")?.id).toBe("ID_TEST14_GRAPPLED");
     expect(glossaryEntry(registry, " Finesse ")?.type).toBe("Weapon Property");
+    // Aurora's Condition type is damage resistances, not glossary entries.
+    expect(glossaryEntry(registry, "Resistance to Fire")).toBeUndefined();
     expect(glossaryEntry(registry, "No such rule")).toBeUndefined();
     expect(glossaryEntry(registry, "")).toBeUndefined();
   });
 
   it("picks the version for the character's rules when 2014 and 2024 both exist", () => {
-    const registry = loadDirs(new ContentRegistry(), coreDir, srdDir);
-    registry.addXml(FIXTURE, "fixture.xml");
-    registry.finalize();
+    const registry = load(FIXTURE);
     expect(glossaryEntry(registry, "Grappled", "2024")?.id).toBe("ID_TEST24_GRAPPLED");
-    expect(glossaryEntry(registry, "Grappled", "2014")?.id).toBe("ID_SRD_RULE_CONDITION_GRAPPLED");
+    expect(glossaryEntry(registry, "Grappled", "2014")?.id).toBe("ID_TEST14_GRAPPLED");
   });
 });
