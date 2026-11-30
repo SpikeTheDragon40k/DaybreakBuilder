@@ -2969,6 +2969,18 @@ button.swatch.on {
     height: 2rem;
   }
 }
+.player-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  overflow: auto;
+}
+.player-screen-back {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  opacity: 0.7;
+}
 .touch-title {
   position: fixed;
   z-index: 1000;

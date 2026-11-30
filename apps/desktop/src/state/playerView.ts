@@ -1,5 +1,5 @@
 import type { PlayerView } from "@daybreakbuilder/engine";
-import { isTauri, settings } from "../platform";
+import { isAndroid, isTauri, settings } from "../platform";
 import type { MapFog } from "./maps";
 
 /** What the player window shows: the turn order as players may see it, plus how to draw each token. */
@@ -25,6 +25,8 @@ let channel: BroadcastChannel | null = null;
 const getChannel = () => (channel ??= typeof BroadcastChannel !== "undefined" ? new BroadcastChannel(CHANNEL) : null);
 
 let current: PlayerViewSnapshot | null = null;
+// A channel never delivers to its own page, so the Android player screen (same page) listens here.
+const local = new Set<(s: PlayerViewSnapshot) => void>();
 let answering = false;
 
 function post(): void {
@@ -33,6 +35,7 @@ function post(): void {
   const { display: _, ...small } = current;
   settings.set(KEY, small);
   getChannel()?.postMessage({ type: "snapshot", snapshot: current } satisfies Message);
+  for (const fn of local) fn(current);
   if (!answering) {
     answering = true;
     getChannel()?.addEventListener("message", (e: MessageEvent<Message>) => e.data?.type === "hello" && post());
@@ -60,12 +63,20 @@ export function onPlayerView(fn: (s: PlayerViewSnapshot) => void): () => void {
   const handler = (e: MessageEvent<Message>) => e.data?.type === "snapshot" && fn(e.data.snapshot);
   ch?.addEventListener("message", handler);
   ch?.postMessage({ type: "hello" } satisfies Message);
-  return () => ch?.removeEventListener("message", handler);
+  local.add(fn);
+  if (current) fn(current);
+  return () => {
+    ch?.removeEventListener("message", handler);
+    local.delete(fn);
+  };
 }
 
-/** Open (or focus) the player window: a second desktop window, or a browser popup. */
+export const PLAYER_SCREEN_EVENT = "daybreak-player-screen";
+
+/** Open (or focus) the player window: a second desktop window, a browser popup, or Android's full-screen player screen. */
 export async function openPlayerWindow(): Promise<void> {
   const url = `${location.pathname}?view=player`;
+  if (isAndroid) return void window.dispatchEvent(new Event(PLAYER_SCREEN_EVENT));
   if (isTauri) {
     const { WebviewWindow } = await import("@tauri-apps/api/webviewWindow");
     const existing = await WebviewWindow.getByLabel("player-view");

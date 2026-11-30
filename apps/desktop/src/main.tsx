@@ -1,7 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { App } from "./App";
-import { PlayerViewPage } from "./pages/PlayerViewPage";
+import { PlayerScreen, PlayerViewPage } from "./pages/PlayerViewPage";
 import { AppProvider } from "./state/app";
 import "./styles.css";
 import { applyTheme, storedTheme } from "./theme";
@@ -21,6 +21,7 @@ createRoot(document.getElementById("root")!).render(
     ) : (
       <AppProvider>
         <App />
+        <PlayerScreen />
       </AppProvider>
     )}
   </StrictMode>,

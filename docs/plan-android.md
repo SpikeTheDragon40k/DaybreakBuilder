@@ -93,7 +93,13 @@ Phases run in this order; the release CI phase comes last, after the player scre
   (glossary entries, tracker hints) in a bubble (`src/touch.ts`). Hover previews already follow taps.
 - Number inputs are `type="number"`, which already opens the numeric keypad and keeps the minus sign for initiative.
 - The portrait breakpoint already existed: the two-column pages stack below 1000 px.
-- Still on the desktop path: *Player view* opens a second window, which Android lacks (phase 3).
+
+## Phase 3 notes
+
+- On Android, *Player view* (initiative tracker, maps) covers the app with the full-screen player screen
+  (`PlayerScreen` in `pages/PlayerViewPage.tsx`); *Back to GM* returns. It updates live, since `publishPlayerView`
+  now also calls listeners in the same page (a BroadcastChannel never delivers to its sender).
+- Two tablets over local Wi-Fi is not built: the one-tablet toggle comes first; add the server only if it's missed.
 
 ## Open questions
 
