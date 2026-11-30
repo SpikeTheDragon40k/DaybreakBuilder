@@ -43,11 +43,40 @@ Get the latest version from [Releases](https://github.com/SpikeTheDragon40k/Dayb
 |---|---|
 | Windows 10/11 | `…_x64-setup.exe` or `…_x64_en-US.msi` (installers), or `…_x64_portable.exe` (no install; keeps its data next to the exe, good for a USB stick) |
 | Linux | `….AppImage` (any distribution), `….deb` (Debian, Ubuntu), `….rpm` (Fedora, openSUSE) |
+| Android tablets (Android 7 or later) | `…_android.apk` |
 
 `SHA256SUMS.txt` on each release lists the files' checksums. The builds aren't code-signed, so Windows SmartScreen may
 warn the first time: *More info* → *Run anyway*. On Linux, make the AppImage executable (`chmod +x`) before running it. If the app then says *Unable to establish IDB
 database file*, its saved data was written by a different build: close it, rename `~/.local/share/io.github.dndbuilder`
 and start it again (export your characters from the old build first if you need them).
+
+### Install and keep it updated
+
+**Android tablets with [Obtainium](https://obtainium.imranr.dev).** Obtainium installs apps straight from their
+GitHub releases and updates them when a new release comes out.
+
+1. Install Obtainium from its [GitHub releases](https://github.com/ImranR98/Obtainium/releases),
+   [F-Droid](https://f-droid.org/packages/dev.imranr.obtainium.fdroid/) or
+   [IzzyOnDroid](https://apt.izzysoft.de/fdroid/index/apk/dev.imranr.obtainium).
+2. In Obtainium, add an app with the source URL `https://github.com/SpikeTheDragon40k/DaybreakBuilder`. GitHub is
+   detected on its own.
+3. If it asks which file to use, pick `…_android.apk`. To make that automatic, set **Filter APKs by Regular
+   Expression** to `android\.apk$` in the app's options.
+4. Install it. The first time, Android asks you to allow Obtainium to install apps: allow it.
+
+Obtainium then checks for new releases and offers the update. The APK is the same signed build attached to each
+release, so you can also download it by hand and later switch to Obtainium without losing your data.
+
+**Linux with [Gear Lever](https://gearlever.mijorus.it).** Gear Lever puts AppImages in your app menu and updates
+them from GitHub.
+
+1. Install it from Flathub: `flatpak install flathub it.mijorus.gearlever`.
+2. Download `DaybreakBuilder_…_amd64.AppImage`, open it with Gear Lever and add it to the app menu.
+3. In Gear Lever's update settings for DaybreakBuilder, choose GitHub and enter:
+   * **Repo:** `SpikeTheDragon40k/DaybreakBuilder`
+   * **Release file name:** `DaybreakBuilder_*_amd64.AppImage`
+
+Gear Lever then shows when a newer release is available and updates the AppImage in place.
 
 ## Repository layout
 
