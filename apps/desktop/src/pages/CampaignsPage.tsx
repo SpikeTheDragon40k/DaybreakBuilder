@@ -39,11 +39,12 @@ import { useCampaign, type OpenCampaign } from "../state/useCampaign";
 import { useCampaignImages, type CampaignImages } from "../state/useCampaignImages";
 import { NoteGraph } from "../components/NoteGraph";
 import { CampaignTables } from "./CampaignTables";
+import { CampaignMaps } from "./CampaignMaps";
 import { newEncounter } from "../state/party";
 import { useUnits } from "../units";
 import { CampaignParty, usePartyMembers } from "./CampaignParty";
 
-type Tab = "notes" | "sessions" | "quests" | "tables" | "graph" | "party";
+type Tab = "notes" | "sessions" | "quests" | "tables" | "graph" | "maps" | "party";
 
 const OPEN_KEY = "openCampaign";
 
@@ -237,7 +238,7 @@ function CampaignWorkspace({ store, campaign, onForget, onRenamed }: { store: Ca
   const party = useMemo(() => (open ? campaignParty(campaign.id, open.meta) : null), [open?.meta, campaign.id]);
   const { members, states } = usePartyMembers(party);
   const [tab, setTab] = useState<Tab>("notes");
-  const [selected, setSelected] = useState<Record<Tab, string | null>>({ notes: null, sessions: null, quests: null, tables: null, graph: null, party: null });
+  const [selected, setSelected] = useState<Record<Tab, string | null>>({ notes: null, sessions: null, quests: null, tables: null, graph: null, maps: null, party: null });
   const [justCreated, setJustCreated] = useState<string | null>(null);
   const [popup, setPopup] = useState<Target | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -486,6 +487,7 @@ function CampaignWorkspace({ store, campaign, onForget, onRenamed }: { store: Ca
             ["quests", `Quests (${linkable.filter((n) => n.type === "quest" && n.status === "open").length} open)`],
             ["tables", "Tables"],
             ["graph", "Graph"],
+            ["maps", `Maps (${images.paths.length})`],
             ["party", `Party (${open.meta.party.memberIds.length})`],
           ] as [Tab, string][]
         ).map(([t, label]) => (
@@ -497,6 +499,8 @@ function CampaignWorkspace({ store, campaign, onForget, onRenamed }: { store: Ca
 
       {tab === "party" && party ? (
         <CampaignParty party={party} onChange={(p) => open.updateMeta((m) => withParty(m, p))} />
+      ) : tab === "maps" ? (
+        <CampaignMaps images={images} maps={open.meta.maps ?? {}} onChange={(maps) => open.updateMeta((m) => ({ ...m, maps }))} />
       ) : tab === "graph" ? (
         <NoteGraph
           notes={linkable}

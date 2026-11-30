@@ -134,6 +134,10 @@ Play), with Undo, Redo, the change history and *Close*.
      shops, coin treasure by CR, and encounters from the loaded monsters sized to the party (one click puts them in
      the encounter planner). Results can be saved as notes.
    * **Graph**: every note and the links between them; click a note to open it.
+   * **Maps**: the campaign's images as maps and handouts. Turn on *Fog of war* and drag over the map to reveal an
+     area (*Undo reveal*, *Reveal all*, *Reset*); *Show to players* puts it in the player window, which shows only the
+     revealed parts and follows your changes; *Back to the turn order* returns it to the initiative. The revealed
+     areas are kept in `campaign.json`.
    * **Export and import**: *Export…* saves the campaign as one `.zip` file with its notes, images, `campaign.json` and
      the party's characters (in a hidden `.daybreakbuilder` folder, so the unzipped archive is still a plain notes
      folder). *Import…* in the campaign list makes a new campaign from such a file, or from any zipped folder of
