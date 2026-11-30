@@ -2,7 +2,7 @@
 
 A tablet app for players and GMs at the table, built from the same project with Tauri 2's Android support (APK/AAB).
 Phones are out of scope: on a tablet the current interface mostly fits, so the work is touch, a few layout breakpoints
-and the platform differences. Each phase ships on its own branch and pull request, as `CONTRIBUTING.md` asks.
+and the platform differences.
 
 ## What carries over unchanged
 
@@ -49,6 +49,13 @@ and the platform differences. Each phase ships on its own branch and pull reques
   view on the local Wi-Fi for the second tablet's browser. That is the only genuinely new piece and is decided in
   phase 3.
 
+## Workflow
+
+- **Target version: 2.5.0.** Every phase is built on the single branch `2.5.0-b1`, one commit per phase. No pull
+  request per phase and nothing is pushed until the phase has been tested on the tablet.
+- **Test builds** may carry beta versions `2.5.0-1`, `2.5.0-2`, … set with `node scripts/version.mjs 2.5.0-N`.
+- **At the end:** `node scripts/version.mjs 2.5.0`, push `2.5.0-b1`, open one pull request for the whole port.
+
 ## Phases
 
 1. **Proof of concept** (small): `npx tauri android init`, run on a tablet with `browserStore` campaigns, list what
@@ -61,7 +68,7 @@ and the platform differences. Each phase ships on its own branch and pull reques
 4. **Release** (small–medium): a CI job with the Android SDK, NDK and Java that builds and signs the APK (signing key
    as a GitHub secret) and attaches it to the GitHub release. F-Droid or the Play Store later, if wanted.
 
-Phases 1, 2 and 4 alone give a usable tablet app for players and GMs.
+Phases run in this order; the release CI phase comes last, after the player screen.
 
 ## Open questions
 
