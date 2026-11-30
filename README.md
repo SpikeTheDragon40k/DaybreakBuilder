@@ -20,7 +20,7 @@ from-scratch reimplementation of the rules engine, with a modern UI:
   (+2/+1 or +1/+1/+1) and feat categories;
 * computes the full sheet (abilities, saves, skills, AC, HP, speeds, proficiencies, features, spellcasting) with
   breakdowns showing where each number comes from;
-* imports Aurora `.dnd5e` character files and exports PDF character sheets;
+* imports and exports Aurora `.dnd5e` character files and exports PDF character sheets;
 * has a Play mode for using a character at the table (hit points, slots, rests, conditions, attacks);
 * gives GMs campaigns with linked Markdown notes (Obsidian-compatible), sessions, quests, random tables and
   generators, an encounter planner and an initiative tracker;
@@ -176,7 +176,8 @@ Play), with Undo, Redo, the change history and *Close*.
    Deleted notes go to the campaign's `.trash` folder. In the browser version campaigns are kept in browser storage.
    Parties made with earlier versions become campaigns automatically.
 
-Characters autosave locally. Use *Export* to get a portable `.json` file.
+Characters autosave locally. Use *Export* to get a portable `.json` file, or *Aurora* to save an Aurora Builder
+character file (`.dnd5e`) that Aurora, and DaybreakBuilder's own *Import…*, can open.
 
 **Compendium:** search everything loaded by name, or pick a type. Spells filter by level range, school, class, ritual
 and concentration; magic items by rarity, category and attunement; creatures by challenge rating. The last filter per
@@ -284,7 +285,6 @@ build with `NO_STRIP=true npx tauri build --bundles appimage`.
 
 * More GM tools: see [docs/SUGGESTIONS.md](docs/SUGGESTIONS.md)
 * SRD 5.2 (2024 rules) content pack
-* Export to Aurora `.dnd5e`
 * Live reload of the custom content folder
 
 Contributions are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Please add a test in `packages/engine/test` for any

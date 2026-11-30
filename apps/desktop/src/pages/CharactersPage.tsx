@@ -1,4 +1,4 @@
-import { importAuroraCharacter, loadCharacterJson, newCharacter } from "@daybreakbuilder/engine";
+import { exportAuroraCharacter, importAuroraCharacter, loadCharacterJson, newCharacter, resolveCharacter } from "@daybreakbuilder/engine";
 import { useEffect, useState } from "react";
 import { Portrait } from "../components/Portrait";
 import { characters, getPlatform, type CharacterMeta } from "../platform";
@@ -83,6 +83,19 @@ export function CharactersPage() {
                   }}
                 >
                   Export
+                </button>
+                <button
+                  className="small ghost"
+                  title="Save as an Aurora Builder character file (.dnd5e)"
+                  disabled={!content}
+                  onClick={async () => {
+                    const state = await characters.load(c.id);
+                    if (!state || !content) return;
+                    const xml = exportAuroraCharacter(resolveCharacter(content.registry, loadCharacterJson(state)), __APP_VERSION__);
+                    await (await getPlatform()).saveTextFile(`${c.name || "character"}.dnd5e`, xml, "dnd5e");
+                  }}
+                >
+                  Aurora
                 </button>
                 <button
                   className="small ghost"
