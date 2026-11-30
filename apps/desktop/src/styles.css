@@ -215,16 +215,18 @@ ul.plain {
 
 /* Layout */
 .app {
-  --appbar-h: 3.2rem;
+  padding-bottom: env(safe-area-inset-bottom);
+  --appbar-h: calc(3.2rem + env(safe-area-inset-top));
   min-height: 100vh;
   display: flex;
   flex-direction: column;
 }
 /* App bar: the sections, then (when a character is open) that character's pages. */
 .app.has-character {
-  --appbar-h: 6rem;
+  --appbar-h: calc(6rem + env(safe-area-inset-top));
 }
 .appbar {
+  padding-top: env(safe-area-inset-top);
   position: sticky;
   top: 0;
   z-index: 10;
