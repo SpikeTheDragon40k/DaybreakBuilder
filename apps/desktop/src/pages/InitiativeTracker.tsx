@@ -41,6 +41,12 @@ interface Props {
 
 const numberOrUndefined = (s: string) => (s.trim() === "" || !Number.isFinite(Number(s)) ? undefined : Number(s));
 
+/** Whether monsters from this encounter line are already in the tracker ("Goblin" or "Goblin A", "Goblin B"…). */
+export function inCombat(combat: Combat, name: string): boolean {
+  const n = name.trim().toLowerCase();
+  return combat.combatants.some((c) => c.kind === "monster" && (c.name.toLowerCase() === n || c.name.toLowerCase().startsWith(`${n} `)));
+}
+
 /** Run an encounter: turn order, rounds, hit points, conditions with durations, concentration. */
 export function InitiativeTracker({ party, members, registry, playOf, updatePlay, onChange }: Props) {
   const combat = party.combat ?? newCombat();
@@ -62,7 +68,8 @@ export function InitiativeTracker({ party, members, registry, playOf, updatePlay
 
   /** The planned encounter's monsters, with stats from the loaded content when the name matches. */
   const addPlanned = () => {
-    const next = addEncounterLines(combat, party.encounter?.monsters ?? [], templates, newId);
+    const missing = (party.encounter?.monsters ?? []).filter((l) => !inCombat(combat, l.name));
+    const next = addEncounterLines(combat, missing, templates, newId);
     if (next !== combat) setCombat(next);
   };
 
@@ -107,7 +114,7 @@ export function InitiativeTracker({ party, members, registry, playOf, updatePlay
       <AddCombatants
         templates={templates}
         hasPartyToAdd={members.some((m) => !combat.combatants.some((x) => x.characterId === m.id))}
-        hasPlanned={!!party.encounter?.monsters.some((l) => l.name.trim() && l.count > 0)}
+        hasPlanned={!!party.encounter?.monsters.some((l) => l.name.trim() && l.count > 0 && !inCombat(combat, l.name))}
         onAddParty={addParty}
         onAddPlanned={addPlanned}
         onAdd={(t, count) => setCombat(addMonsters(combat, t, count, newId))}
@@ -491,7 +498,12 @@ function CombatantRow({
             </button>
           </>
         )}
-        {c.kind === "monster" && (
+        {c.kind === "monster" && !c.legendary && (
+          <button className="link small legendary" onClick={() => set((x) => ({ ...x, legendary: { max: 3, used: 0 } }))} title="Track this monster's legendary actions">
+            + Legendary
+          </button>
+        )}
+        {c.kind === "monster" && c.legendary && (
           <span className="legendary small">
             Legendary
             <input

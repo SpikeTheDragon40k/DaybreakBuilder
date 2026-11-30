@@ -102,3 +102,16 @@ describe("saved encounters", () => {
     ]);
   });
 });
+
+describe("planned monsters in the tracker", () => {
+  it("knows which encounter lines are already in the combat", async () => {
+    const { inCombat } = await import("../src/pages/InitiativeTracker");
+    const lines = [lineFromTemplate("l1", { elementId: "G", name: "Goblin", source: "", challenge: "1/4", ac: 15, hp: 7, initiativeBonus: 2 })];
+    lines[0].count = 2;
+    const c = combatForEncounter("x", [], lines, [], () => Math.random().toString());
+    expect(inCombat(c, "Goblin")).toBe(true);
+    expect(inCombat(c, "goblin ")).toBe(true);
+    expect(inCombat(c, "Gob")).toBe(false);
+    expect(inCombat(c, "Goblin Boss")).toBe(false);
+  });
+});

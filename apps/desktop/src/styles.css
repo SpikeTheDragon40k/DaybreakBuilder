@@ -2688,3 +2688,12 @@ button.swatch.on {
   padding-top: 0.4rem;
   border-top: 1px solid var(--border);
 }
+/* The sidebar's rows (two selects, select + button) are wider than its 270px; let them shrink instead of scrolling sideways. */
+.notes-sidebar {
+  grid-template-columns: minmax(0, 1fr);
+}
+.notes-sidebar .row > select,
+.notes-sidebar .row > button {
+  min-width: 0;
+  flex: 1 1 0;
+}
