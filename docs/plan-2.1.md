@@ -35,7 +35,7 @@ Working plan. Each feature ships on its own beta branch and pull request; tick a
 | 2 | `2.1.0-b2` | Level-up wizard | M | done (PR) |
 | 3 | `2.1.0-b3` | Party treasury, loot ledger and coin splitting | M | done (PR) |
 | 4 | `2.1.0-b4` | Initiative player view + lair actions | M | done (PR) |
-| 5 | `2.1.0-b5` | Map and handout viewer (uses b4's second window) | M–L | |
+| 5 | `2.1.0-b5` | Map and handout viewer (uses b4's second window) | M–L | done (PR): rectangles in campaign.json instead of a mask PNG; no brush, no synced pan/zoom |
 | 6 | `2.1.0-b6` | Export to Aurora `.dnd5e` | M | |
 | 7 | `2.1.0-b7` | Campaign calendar | M | |
 | 8 | — | ~~SRD 5.2 content pack~~ | — | dropped: content lives in `SpikeTheDragon40k/elements` |

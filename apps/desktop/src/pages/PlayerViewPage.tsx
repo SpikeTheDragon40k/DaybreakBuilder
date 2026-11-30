@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { MapView } from "../components/MapView";
 import { Portrait } from "../components/Portrait";
 import { lastPlayerView, onPlayerView, type PlayerViewSnapshot } from "../state/playerView";
 
@@ -6,6 +7,17 @@ import { lastPlayerView, onPlayerView, type PlayerViewSnapshot } from "../state/
 export function PlayerViewPage() {
   const [snap, setSnap] = useState<PlayerViewSnapshot | null>(() => lastPlayerView());
   useEffect(() => onPlayerView(setSnap), []);
+  const image = snap?.display?.image;
+  const imageUrl = useMemo(() => (image ? URL.createObjectURL(image) : null), [image]);
+  useEffect(() => () => void (imageUrl && URL.revokeObjectURL(imageUrl)), [imageUrl]);
+
+  if (snap?.display && imageUrl) {
+    return (
+      <div className="player-view player-map">
+        <MapView src={imageUrl} fog={snap.display.fog} fogOpacity={1} alt={snap.display.name} />
+      </div>
+    );
+  }
 
   if (!snap || !snap.view.rows.length) return <div className="player-view empty">Waiting for the GM to start the encounter…</div>;
   const { view, tokens } = snap;

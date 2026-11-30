@@ -2858,3 +2858,45 @@ button.swatch.on {
   text-align: center;
   font-weight: 700;
 }
+
+/* Maps and handouts */
+.campaign-maps {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+.maps-toolbar {
+  gap: 0.5rem;
+  margin-bottom: 0.4rem;
+}
+.map-stage {
+  position: relative;
+  display: inline-block;
+  max-width: 100%;
+  line-height: 0;
+}
+.map-stage img {
+  max-width: 100%;
+  max-height: 72vh;
+  user-select: none;
+}
+.map-fog {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.map-fog.editable {
+  cursor: crosshair;
+  touch-action: none;
+}
+.player-view.player-map {
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: #000;
+}
+.player-view.player-map .map-stage img {
+  max-height: 100vh;
+}

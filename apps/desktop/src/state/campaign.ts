@@ -1,6 +1,7 @@
 import { cleanTreasury, type Combat, type PartyTreasury } from "@daybreakbuilder/engine";
 import { isTauri, settings, type StoredFile } from "../platform";
 import { idbAll, idbDelete, idbGet, idbPut } from "../platform/idb";
+import { cleanMaps, type MapFog } from "./maps";
 import { cleanSavedEncounters, newEncounter, type Party, type PartyEncounter, type SavedEncounter } from "./party";
 
 /** A campaign in the list: a folder on disk (desktop) or a record in browser storage. */
@@ -19,6 +20,8 @@ export interface CampaignMeta {
   version: 1;
   name: string;
   party: { memberIds: string[]; encounter?: PartyEncounter; combat?: Combat; savedEncounters?: SavedEncounter[]; treasury?: PartyTreasury };
+  /** Fog of war per campaign image (path → revealed areas). */
+  maps?: Record<string, MapFog>;
   createdAt: string;
   updatedAt: string;
 }
@@ -40,6 +43,7 @@ export function parseCampaignMeta(text: string | undefined, fallbackName: string
   const party = raw.party && typeof raw.party === "object" ? raw.party : base.party;
   return {
     ...base,
+    ...(raw.maps ? { maps: cleanMaps(raw.maps) } : {}),
     createdAt: typeof raw.createdAt === "string" ? raw.createdAt : base.createdAt,
     updatedAt: typeof raw.updatedAt === "string" ? raw.updatedAt : base.updatedAt,
     party: {
