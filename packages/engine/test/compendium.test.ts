@@ -1,0 +1,78 @@
+import { beforeAll, describe, expect, it } from "vitest";
+import { compendiumFacets, ContentRegistry, facetValues, filterElements, glossaryEntry, matchesFilter } from "../src/index.js";
+import { coreDir, loadDirs, srdDir } from "./helpers.js";
+
+const FIXTURE = `<elements>
+  <element name="Ring of Testing" type="Magic Item" source="Test Book" id="ID_TEST_RING">
+    <setters>
+      <set name="type">Ring</set><set name="category">Rings</set><set name="rarity">Rare</set>
+      <set name="attunement" addition="by a Wizard">true</set><set name="cost" currency="gp">500</set>
+    </setters>
+  </element>
+  <element name="Potion of Testing" type="Magic Item" source="Test Book" id="ID_TEST_POTION">
+    <setters><set name="type">Potion</set><set name="rarity">Common</set></setters>
+  </element>
+  <element name="Test Imp" type="Companion" source="Test Book" id="ID_TEST_IMP"><setters><set name="challenge">1/4</set></setters></element>
+  <element name="Test Ogre" type="Information" source="Test Book" id="ID_TEST_OGRE"><description><p>AC 11 HP 68 CR 2</p></description></element>
+  <element name="Test Rat" type="Companion" source="Test Book" id="ID_TEST_RAT"><setters><set name="challenge">0.125</set></setters></element>
+  <element name="Grappled" type="Rule" source="Test Book (2024)" id="ID_TEST24_GRAPPLED"><description><p>2024 text.</p></description></element>
+</elements>`;
+
+describe("compendium filters", () => {
+  let registry: ContentRegistry;
+  beforeAll(() => {
+    registry = loadDirs(new ContentRegistry(), coreDir, srdDir);
+    registry.addXml(FIXTURE, "fixture.xml");
+    registry.finalize();
+  });
+
+  it("reads spell facets from the SRD", () => {
+    const f = compendiumFacets(registry.ofType("Spell").find((s) => s.name === "Fireball")!);
+    expect(f).toMatchObject({ level: 3, school: "Evocation", ritual: false, concentration: false });
+    expect(f.classes).toEqual(expect.arrayContaining(["Sorcerer", "Wizard"]));
+    const spells = registry.ofType("Spell");
+    expect(filterElements(spells, { className: "wizard", levelMin: 3, levelMax: 3 }).map((s) => s.name)).toContain("Fireball");
+    expect(filterElements(spells, { levelMax: 0 }).every((s) => compendiumFacets(s).level === 0)).toBe(true);
+    expect(filterElements(spells, { ritual: true }).map((s) => s.name)).toContain("Detect Magic");
+    expect(facetValues(spells, "school")).toContain("Necromancy");
+  });
+
+  it("reads magic item rarity and attunement", () => {
+    const ring = registry.get("ID_TEST_RING")!;
+    expect(compendiumFacets(ring)).toMatchObject({ rarity: "Rare", attunement: true, attunementBy: "by a Wizard", itemType: "Ring", cost: 500 });
+    const items = registry.ofType("Magic Item");
+    expect(filterElements(items, { attunement: false }).map((i) => i.id)).toEqual(["ID_TEST_POTION"]);
+    expect(filterElements(items, { rarity: "rare" }).map((i) => i.id)).toEqual(["ID_TEST_RING"]);
+  });
+
+  it("filters creatures by challenge rating, fractions included", () => {
+    const rat = registry.get("ID_TEST_RAT")!;
+    const imp = registry.get("ID_TEST_IMP")!;
+    const ogre = registry.get("ID_TEST_OGRE")!;
+    expect(compendiumFacets(rat).challenge).toBe("1/8");
+    expect(compendiumFacets(ogre).challenge).toBe("2");
+    expect(matchesFilter(imp, { crMin: "1/8", crMax: "1/2" })).toBe(true);
+    expect(matchesFilter(rat, { crMin: "1/4" })).toBe(false);
+    expect(matchesFilter(ogre, { crMin: "1", crMax: "2" })).toBe(true);
+    // Elements without a challenge never match a CR filter.
+    expect(matchesFilter(registry.get("ID_TEST_RING")!, { crMax: "30" })).toBe(false);
+  });
+});
+
+describe("glossary", () => {
+  it("finds conditions and weapon properties by name, ignoring case", () => {
+    const registry = loadDirs(new ContentRegistry(), coreDir, srdDir);
+    expect(glossaryEntry(registry, "grappled")?.id).toBe("ID_SRD_RULE_CONDITION_GRAPPLED");
+    expect(glossaryEntry(registry, " Finesse ")?.type).toBe("Weapon Property");
+    expect(glossaryEntry(registry, "No such rule")).toBeUndefined();
+    expect(glossaryEntry(registry, "")).toBeUndefined();
+  });
+
+  it("picks the version for the character's rules when 2014 and 2024 both exist", () => {
+    const registry = loadDirs(new ContentRegistry(), coreDir, srdDir);
+    registry.addXml(FIXTURE, "fixture.xml");
+    registry.finalize();
+    expect(glossaryEntry(registry, "Grappled", "2024")?.id).toBe("ID_TEST24_GRAPPLED");
+    expect(glossaryEntry(registry, "Grappled", "2014")?.id).toBe("ID_SRD_RULE_CONDITION_GRAPPLED");
+  });
+});

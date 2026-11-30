@@ -1,3 +1,4 @@
+import { useGlossaryText } from "../components/glossary";
 import {
   addMonsters,
   concentrationDc,
@@ -310,6 +311,7 @@ function CombatantRow({
   setCombat: (c: Combat) => void;
   updatePlay: (id: string, fn: (p: PlayState) => PlayState) => void;
 }) {
+  const glossary = useGlossaryText();
   const [amount, setAmount] = useState("");
   const [condition, setCondition] = useState("");
   const [rounds, setRounds] = useState("");
@@ -466,7 +468,7 @@ function CombatantRow({
           {conditionNames.map((name) => {
             const r = roundsOf(name);
             return (
-              <button key={name} className="chip on" title="Remove" onClick={() => removeCondition(name)}>
+              <button key={name} className="chip on" title={`${glossary(name) ?? name}\n\nClick to remove.`} onClick={() => removeCondition(name)}>
                 {name}
                 {r ? ` · ${r} rd` : ""} ✕
               </button>
