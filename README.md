@@ -44,7 +44,9 @@ Get the latest version from [Releases](https://github.com/SpikeTheDragon40k/Dayb
 | Linux | `….AppImage` (any distribution), `….deb` (Debian, Ubuntu), `….rpm` (Fedora, openSUSE) |
 
 `SHA256SUMS.txt` on each release lists the files' checksums. The builds aren't code-signed, so Windows SmartScreen may
-warn the first time: *More info* → *Run anyway*. On Linux, make the AppImage executable (`chmod +x`) before running it.
+warn the first time: *More info* → *Run anyway*. On Linux, make the AppImage executable (`chmod +x`) before running it. If the app then says *Unable to establish IDB
+database file*, its saved data was written by a different build: close it, rename `~/.local/share/io.github.dndbuilder`
+and start it again (export your characters from the old build first if you need them).
 
 ## Repository layout
 

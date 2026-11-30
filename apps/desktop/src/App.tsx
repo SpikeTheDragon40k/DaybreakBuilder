@@ -85,7 +85,20 @@ export function App() {
         )}
       </header>
       <main className="main">
-        {contentError && <div className="callout error">Failed to load content: {contentError}</div>}
+        {contentError && (
+          <div className="callout error">
+            Failed to load content: {contentError}
+            {/IDB|IndexedDB|database/i.test(contentError) && (
+              <p className="small">
+                The app couldn't open its saved data. This can happen after switching between builds (for example from a
+                self-built version to the AppImage). Close the app, rename its data folder (Linux:{" "}
+                <code>~/.local/share/io.github.dndbuilder</code>; portable version: <code>DaybreakBuilder-data/webview</code>)
+                and start it again. To get your characters back, open the old folder with the build that made it and use{" "}
+                <em>Export</em> on each one, then <em>Import…</em> them here.
+              </p>
+            )}
+          </div>
+        )}
         {!content && !contentError && <p className="muted">Loading content…</p>}
         {current === "characters" && <CharactersPage />}
         {current === "build" && ready && <BuildPage />}
