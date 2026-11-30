@@ -1,3 +1,4 @@
+import { PartyTreasury } from "../components/PartyTreasury";
 import { buildSheet, formatModifier, loadCharacterJson, monsterTemplates, newPlayState, resolveCharacter, type CharacterState, type ContentRegistry, type PlayState } from "@daybreakbuilder/engine";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Portrait } from "../components/Portrait";
@@ -45,26 +46,29 @@ export function usePartyMembers(party: Party | null) {
   }, [party, states, content, character]);
 
   const playOf = (id: string): PlayState | undefined => (character?.id === id ? character.state.play : states[id]?.play);
-  const updatePlay = (id: string, fn: (p: PlayState) => PlayState) => {
+  /** Change a member's character: the open one through `update` (so it's in its undo history), others saved directly. */
+  const updateCharacter = (id: string, fn: (d: CharacterState) => void) => {
     if (character?.id === id) {
-      update((d) => void (d.play = fn(d.play ?? newPlayState())));
+      update(fn);
       return;
     }
     const state = states[id];
     const meta = roster.find((m) => m.id === id);
     if (!state || !meta) return;
-    const next = { ...state, play: fn(state.play ?? newPlayState()) };
+    const next = structuredClone(state);
+    fn(next);
     setStates((s) => ({ ...s, [id]: next }));
     void characters.save({ ...meta, updatedAt: new Date().toISOString() }, next);
   };
+  const updatePlay = (id: string, fn: (p: PlayState) => PlayState) => updateCharacter(id, (d) => void (d.play = fn(d.play ?? newPlayState())));
 
-  return { roster, states, members, playOf, updatePlay };
+  return { roster, states, members, playOf, updatePlay, updateCharacter };
 }
 
 /** A campaign's party: overview, encounter planner and initiative tracker. */
 export function CampaignParty({ party, onChange }: { party: Party; onChange: (p: Party) => void }) {
   const { content, openCharacter } = useApp();
-  const { roster, states, members, playOf, updatePlay } = usePartyMembers(party);
+  const { roster, states, members, playOf, updatePlay, updateCharacter } = usePartyMembers(party);
   return (
     <PartyDetail
       party={party}
@@ -76,6 +80,8 @@ export function CampaignParty({ party, onChange }: { party: Party; onChange: (p:
       registry={content?.registry}
       playOf={playOf}
       updatePlay={updatePlay}
+      states={states}
+      updateCharacter={updateCharacter}
     />
   );
 }
@@ -90,6 +96,8 @@ function PartyDetail({
   registry,
   playOf,
   updatePlay,
+  states,
+  updateCharacter,
 }: {
   party: Party;
   members: PartyMember[];
@@ -100,6 +108,8 @@ function PartyDetail({
   registry: ContentRegistry | undefined;
   playOf: (id: string) => PlayState | undefined;
   updatePlay: (id: string, fn: (p: PlayState) => PlayState) => void;
+  states: Record<string, CharacterState>;
+  updateCharacter: (id: string, fn: (d: CharacterState) => void) => void;
 }) {
   const units = useUnits();
   const [view, setView] = useState<"overview" | "initiative">(() => (party.combat?.combatants.length ? "initiative" : "overview"));
@@ -176,6 +186,15 @@ function PartyDetail({
             savedEncounters={party.savedEncounters ?? []}
             onSavedChange={(savedEncounters) => onChange({ ...party, savedEncounters })}
             onRun={run}
+          />
+
+          <PartyTreasury
+            treasury={party.treasury}
+            members={members}
+            states={states}
+            registry={registry}
+            onChange={(treasury) => onChange({ ...party, treasury })}
+            updateCharacter={updateCharacter}
           />
 
           <section className="panel party-table-wrap">

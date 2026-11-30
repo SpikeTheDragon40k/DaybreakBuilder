@@ -152,6 +152,12 @@ Play), with Undo, Redo, the change history and *Close*.
      conditions with a number of rounds (counted down at the start of that creature's turn), concentration (with the
      save DC when hit), legendary actions and defeated monsters. Player characters' hit points and conditions are the
      same ones as in their Play mode, both ways.
+     **Party treasury** (on the Overview): deposit and withdraw coins (with their weight), add loot from the loaded
+     items (magic items start unidentified) or as a description, *Identify* it, *Give to…* a character or *Take from…*
+     one, and *Split the purse* among the party by value or coin by coin, with half shares for hirelings and absent
+     members left out; what doesn't divide stays in the purse. A ledger records every change, with the session it
+     belongs to; deposits, withdrawals, finds and identifications can be undone. Players see an unidentified item as
+     "Unidentified ring" (on the sheet and the PDF too) and can't attune to it until it's identified.
      *Add lair actions* gives the lair a turn on initiative 20 (after anyone else on 20). **Player view** opens a second
      window for the players' screen (a second desktop window, or a browser popup): the turn order, the round and whose
      turn it is, with monsters shown as *Healthy*, *Bloodied* (half hit points or less) or *Down*, never their numbers.

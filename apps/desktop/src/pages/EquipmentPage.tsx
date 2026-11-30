@@ -1,4 +1,4 @@
-import {
+import { canAttune, displayName,
   addCurrency,
   COIN_VALUE,
   coinWeight,
@@ -183,7 +183,7 @@ export function EquipmentPage() {
               const slots = equipSlots(resolved?.element);
               const bases = el && baseItemFilter(el) ? baseItemCandidates(registry, el, character.state) : [];
               return (
-                <tr key={item.uid} className={el && el === focused ? "selected" : undefined} onMouseEnter={() => el && setFocused(el)}>
+                <tr key={item.uid} className={el && el === focused ? "selected" : undefined} onMouseEnter={() => el && !item.unidentified && setFocused(el)}>
                   <td>
                     <input
                       type="number"
@@ -200,10 +200,10 @@ export function EquipmentPage() {
                     />
                   </td>
                   <td className="grow">
-                    <button className="link" onClick={() => el && setFocused(el)}>
-                      {item.name || resolved?.element.name || item.id}
+                    <button className="link" onClick={() => el && !item.unidentified && setFocused(el)} title={item.unidentified ? "Not identified yet: ask your GM" : undefined}>
+                      {displayName(registry, item)}
                     </button>
-                    {!el && <span className="error-text small"> (not loaded)</span>}
+                    {!el && item.id && <span className="error-text small"> (not loaded)</span>}
                     {el && baseItemFilter(el) && (
                       <div className="base-item">
                         {resolved?.needsBase && <span className="dot" title="Choice needed" />}
@@ -254,6 +254,8 @@ export function EquipmentPage() {
                         <input
                           type="checkbox"
                           checked={!!item.attuned}
+                          disabled={!canAttune(item)}
+                          title={canAttune(item) ? undefined : "Identify the item before attuning to it"}
                           onChange={(e) =>
                             update((d) => {
                               const it = d.inventory.find((x) => x.uid === item.uid);

@@ -16,6 +16,7 @@ roadmap in the README when work on it starts, and into *Done* when it ships.
 | 2.0.0 | **Campaign export and import** | *Export…* saves a campaign as one `.zip` (notes, images, `campaign.json` and the party's characters); *Import…* makes a campaign from it or from any zipped notes folder or Obsidian vault. Works between desktop and browser. |
 | 2.0.0 | **Saved encounters** | Pick monsters from the loaded content in the planner (search by name and CR), save named encounters with notes to the campaign, load them back or *Run* one straight into the initiative tracker with the party. |
 | 2.1.0-b4 | **Player view and lair actions** | A second window for the players' screen: turn order, round, current turn, monsters as Healthy / Bloodied / Down (no numbers), hidden monsters left out, character HP optional. Lair actions on initiative 20, losing ties. |
+| 2.1.0-b3 | **Party treasury** | Shared purse and loot on the Party tab: deposit, withdraw, split coins (by value or coin by coin, half shares), give items to characters and take them back, unidentified magic items (generic name for players, no attunement), and a ledger with undo. |
 | 2.1.0-b2 | **Level-up wizard** | *Level up* on the Sheet and in Play mode: class or multiclass (prerequisites checked), hit points (average or rolled), only the new level's choices, and a before/after summary. One undo step; Cancel changes nothing. |
 | 2.1.0-b1 | **Compendium filters and rules glossary** | Spells by level, school, class, ritual and concentration; magic items by rarity, category and attunement; creatures by CR. Conditions and weapon properties show their rules as tooltips in Play mode, the tracker and item details (from the loaded content, picking the version for the character's rules). |
 
@@ -31,7 +32,6 @@ encounter difficulty calculator, metric units and a dark theme.
 ## GM tools
 
 - **Initiative tracker extras:** monster portraits as tokens (letters and initials today).
-- **Loot and treasure:** hand out items and coins straight into characters' inventories.
 - **More generators:** treasure hoards and magic items, plot hooks, dungeon rooms; a shared library of tables between
   campaigns.
 

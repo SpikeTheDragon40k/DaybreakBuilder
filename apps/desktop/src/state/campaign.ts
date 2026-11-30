@@ -1,4 +1,4 @@
-import type { Combat } from "@daybreakbuilder/engine";
+import { cleanTreasury, type Combat, type PartyTreasury } from "@daybreakbuilder/engine";
 import { isTauri, settings, type StoredFile } from "../platform";
 import { idbAll, idbDelete, idbGet, idbPut } from "../platform/idb";
 import { cleanSavedEncounters, newEncounter, type Party, type PartyEncounter, type SavedEncounter } from "./party";
@@ -18,7 +18,7 @@ export interface CampaignMeta {
   format: typeof FORMAT;
   version: 1;
   name: string;
-  party: { memberIds: string[]; encounter?: PartyEncounter; combat?: Combat; savedEncounters?: SavedEncounter[] };
+  party: { memberIds: string[]; encounter?: PartyEncounter; combat?: Combat; savedEncounters?: SavedEncounter[]; treasury?: PartyTreasury };
   createdAt: string;
   updatedAt: string;
 }
@@ -47,6 +47,7 @@ export function parseCampaignMeta(text: string | undefined, fallbackName: string
       encounter: party.encounter ?? newEncounter(),
       combat: party.combat,
       ...(party.savedEncounters ? { savedEncounters: cleanSavedEncounters(party.savedEncounters) } : {}),
+      ...(party.treasury ? { treasury: cleanTreasury(party.treasury) } : {}),
     },
   };
 }
@@ -57,11 +58,11 @@ export function serializeCampaignMeta(meta: CampaignMeta): string {
 
 /** The campaign's party in the shape the party overview and initiative tracker use. */
 export function campaignParty(id: string, meta: CampaignMeta): Party {
-  return { id, name: meta.name, memberIds: meta.party.memberIds, notes: "", encounter: meta.party.encounter, combat: meta.party.combat, savedEncounters: meta.party.savedEncounters, updatedAt: meta.updatedAt };
+  return { id, name: meta.name, memberIds: meta.party.memberIds, notes: "", encounter: meta.party.encounter, combat: meta.party.combat, savedEncounters: meta.party.savedEncounters, treasury: meta.party.treasury, updatedAt: meta.updatedAt };
 }
 
 export function withParty(meta: CampaignMeta, party: Party): CampaignMeta {
-  return { ...meta, party: { memberIds: party.memberIds, encounter: party.encounter, combat: party.combat, ...(party.savedEncounters ? { savedEncounters: party.savedEncounters } : {}) } };
+  return { ...meta, party: { memberIds: party.memberIds, encounter: party.encounter, combat: party.combat, ...(party.savedEncounters ? { savedEncounters: party.savedEncounters } : {}), ...(party.treasury ? { treasury: party.treasury } : {}) } };
 }
 
 export const PARTY_NOTES_TITLE = "Party notes";
