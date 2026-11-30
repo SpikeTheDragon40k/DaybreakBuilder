@@ -1,4 +1,4 @@
-import { attackDetails, currencyValue, formatCurrency, formatModifier, formatPrice, itemName, logPlay, newPlayState, type StatPart } from "@daybreakbuilder/engine";
+import { displayName, attackDetails, currencyValue, formatCurrency, formatModifier, formatPrice, itemName, logPlay, newPlayState, type StatPart } from "@daybreakbuilder/engine";
 import { useState, type ReactNode } from "react";
 import { getPlatform, settings } from "../platform";
 import type { PaperSize, PdfStyle } from "../pdf/characterSheetPdf";
@@ -155,7 +155,7 @@ export function SheetPage() {
                 {character.state.inventory.map((i) => (
                   <li key={i.uid}>
                     {i.quantity > 1 ? `${i.quantity}× ` : ""}
-                    {itemName(content.registry, i)}
+                    {displayName(content.registry, i)}
                     {i.equipped && <span className="muted small"> (equipped)</span>}
                     {i.attuned && <span className="muted small"> (attuned)</span>}
                   </li>

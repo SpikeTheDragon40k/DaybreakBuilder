@@ -147,6 +147,12 @@ Play), with Undo, Redo, the change history and *Close*.
      conditions with a number of rounds (counted down at the start of that creature's turn), concentration (with the
      save DC when hit), legendary actions and defeated monsters. Player characters' hit points and conditions are the
      same ones as in their Play mode, both ways.
+     **Party treasury** (on the Overview): deposit and withdraw coins (with their weight), add loot from the loaded
+     items (magic items start unidentified) or as a description, *Identify* it, *Give to…* a character or *Take from…*
+     one, and *Split the purse* among the party by value or coin by coin, with half shares for hirelings and absent
+     members left out; what doesn't divide stays in the purse. A ledger records every change, with the session it
+     belongs to; deposits, withdrawals, finds and identifications can be undone. Players see an unidentified item as
+     "Unidentified ring" (on the sheet and the PDF too) and can't attune to it until it's identified.
 
    In the desktop app each campaign is a **folder of Markdown files** (in `Documents/DaybreakBuilder/Campaigns`, or
    in the portable data folder): `Notes/`, `Sessions/` and `Quests/` hold one `.md` file per note, with the type,

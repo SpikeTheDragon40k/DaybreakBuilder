@@ -1,4 +1,4 @@
-import { ABILITIES, addMonsters, logCombat, newCombat, newCombatant, normalizeChallenge, type Ability, type MonsterTemplate, type CharacterSheet, type CharacterState, type Combat, type Currency, type RulesEdition } from "@daybreakbuilder/engine";
+import { ABILITIES, addMonsters, type PartyTreasury, logCombat, newCombat, newCombatant, normalizeChallenge, type Ability, type MonsterTemplate, type CharacterSheet, type CharacterState, type Combat, type Currency, type RulesEdition } from "@daybreakbuilder/engine";
 
 /** A group of saved characters a DM runs together. Members are character ids. */
 export interface Party {
@@ -12,6 +12,8 @@ export interface Party {
   combat?: Combat;
   /** Encounters prepared ahead, ready to load into the planner or run. */
   savedEncounters?: SavedEncounter[];
+  /** The party's shared coins and loot, with a ledger. */
+  treasury?: PartyTreasury;
   updatedAt: string;
 }
 

@@ -33,7 +33,7 @@ Working plan. Each feature ships on its own beta branch and pull request; tick a
 |---|---|---|---|---|
 | 1 | `2.1.0-b1` | Compendium filters + Rules glossary | S–M | done (PR) |
 | 2 | `2.1.0-b2` | Level-up wizard | M | |
-| 3 | `2.1.0-b3` | Party treasury, loot ledger and coin splitting | M | |
+| 3 | `2.1.0-b3` | Party treasury, loot ledger and coin splitting | M | done (PR) |
 | 4 | `2.1.0-b4` | Initiative player view + lair actions | M | |
 | 5 | `2.1.0-b5` | Map and handout viewer (uses b4's second window) | M–L | |
 | 6 | `2.1.0-b6` | Export to Aurora `.dnd5e` | M | |
