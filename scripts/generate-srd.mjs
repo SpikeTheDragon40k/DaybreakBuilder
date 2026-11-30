@@ -19,7 +19,6 @@ import { improvementOptions } from "./srd/class-builder.mjs";
 import { backgrounds, feats } from "./srd/backgrounds-feats.mjs";
 import { equipment } from "./srd/equipment.mjs";
 import { spells } from "./srd/spells.mjs";
-import { glossary } from "./srd/rules.mjs";
 
 const out = (name) => join(repoRoot, "content", "srd", name);
 
@@ -36,4 +35,3 @@ writeElementsFile(out("backgrounds.xml"), FILE_INFO("SRD 5.1: Backgrounds", "The
 writeElementsFile(out("feats.xml"), FILE_INFO("SRD 5.1: Feats", "The Grappler feat."), feats());
 writeElementsFile(out("equipment.xml"), FILE_INFO("SRD 5.1: Equipment", "Armor, weapons, adventuring gear, packs and tools."), equipment());
 writeElementsFile(out("spells.xml"), FILE_INFO("SRD 5.1: Spells", "All spells from the SRD 5.1."), spells());
-writeElementsFile(out("rules.xml"), FILE_INFO("SRD 5.1: Rules", "Conditions and weapon properties, condensed, for the glossary."), glossary());
