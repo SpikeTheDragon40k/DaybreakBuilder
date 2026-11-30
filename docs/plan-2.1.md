@@ -38,7 +38,7 @@ Working plan. Each feature ships on its own beta branch and pull request; tick a
 | 5 | `2.1.0-b5` | Map and handout viewer (uses b4's second window) | M–L | |
 | 6 | `2.1.0-b6` | Export to Aurora `.dnd5e` | M | |
 | 7 | `2.1.0-b7` | Campaign calendar | M | |
-| 8 | `2.1.0-b8` | SRD 5.2 content pack | L | |
+| 8 | `2.1.0-b8` | SRD 5.2 content pack | L | in progress |
 | — | — | Free slot (candidate: treasure hoard / magic item generators, feeding b3's loot bag) | — | |
 
 ---
@@ -160,5 +160,10 @@ unidentified; treasury survives `campaignArchive` export → import; old `campai
   2024-rules character.
 - `npm run validate-content -- content/srd52 --no-srd` clean, plus the build check (every class, subclass, species,
   background to level 20). Tests alongside `srd.test.ts`, `origin-feats.test.ts`, `editions.test.ts`.
+- Decided: both SRD packs are always loaded (one shared registry); SRD 5.1 characters on the 2024 rules get the 2024
+  background choices, explained by a hint on the Build page.
+- Progress: stage 1 (source, 2024 conditions, weapon masteries) and stage 2a (Dwarf, Goliath, Halfling, Human, Orc;
+  Alert, Savage Attacker, Skilled; Criminal, Soldier) done. Next: spells, then Dragonborn, Elf, Gnome, Tiefling,
+  Magic Initiate, Acolyte, Sage, the other feats, classes, equipment.
 - Biggest item: build it in stages (basics → species/backgrounds/feats → classes → spells → equipment), one commit
   each. Write rules text as condensed summaries.

@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated file; edit the generator in scripts/, not this file. -->
+<!-- This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License (https://creativecommons.org/licenses/by/4.0/legalcode). Text has been condensed and adapted for this application. -->
+<elements>
+	<info>
+		<name>SRD 5.2.1: Feats</name>
+		<description>Origin feats (more to come).</description>
+		<author url="https://github.com/SpikeTheDragon40k/DaybreakBuilder">DaybreakBuilder contributors (SRD 5.2.1 content by Wizards of the Coast, CC-BY-4.0)</author>
+	</info>
+
+	<element name="Alert" type="Feat" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_FEAT_ALERT">
+		<supports>Origin</supports>
+		<description><p>Add your proficiency bonus to initiative. After rolling initiative, you can swap yours with a willing ally's.</p></description>
+		<sheet><description>Add your proficiency bonus to initiative. After rolling initiative, you can swap yours with a willing ally's.</description></sheet>
+		<rules>
+			<stat name="initiative" value="proficiency" bonus="proficiency" />
+		</rules>
+	</element>
+
+	<element name="Savage Attacker" type="Feat" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_FEAT_SAVAGE_ATTACKER">
+		<supports>Origin</supports>
+		<description><p>Once per turn when you hit with a weapon, roll its damage dice twice and use either roll.</p></description>
+		<sheet>
+			<description usage="1/Turn">Once per turn when you hit with a weapon, roll its damage dice twice and use either roll.</description>
+		</sheet>
+	</element>
+
+	<element name="Skilled" type="Feat" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_FEAT_SKILLED">
+		<supports>Origin</supports>
+		<description><p>Gain proficiency in any combination of three skills or tools.</p></description>
+		<sheet display="false" />
+		<rules>
+			<select type="Proficiency" name="Skill or Tool Proficiency (Skilled)" supports="Skill||Tool" number="3" />
+		</rules>
+	</element>
+</elements>

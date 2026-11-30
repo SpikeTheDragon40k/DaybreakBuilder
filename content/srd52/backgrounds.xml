@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated file; edit the generator in scripts/, not this file. -->
+<!-- This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License (https://creativecommons.org/licenses/by/4.0/legalcode). Text has been condensed and adapted for this application. -->
+<elements>
+	<info>
+		<name>SRD 5.2.1: Backgrounds</name>
+		<description>Criminal and Soldier (more to come).</description>
+		<author url="https://github.com/SpikeTheDragon40k/DaybreakBuilder">DaybreakBuilder contributors (SRD 5.2.1 content by Wizards of the Coast, CC-BY-4.0)</author>
+	</info>
+
+	<element name="Criminal" type="Background" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_BACKGROUND_CRIMINAL">
+		<description><p>You made a living in back alleys, picking pockets and breaking into places you weren't welcome.</p></description>
+		<sheet display="false" />
+		<setters>
+			<set name="short">Dexterity, Constitution, Intelligence; Alert feat; Sleight of Hand and Stealth skills; Thieves' Tools</set>
+		</setters>
+		<rules>
+			<grant type="Ability Score Improvement" id="ID_INTERNAL_ABILITY_SCORE_IMPROVEMENT_COMBINATION_DEX_CON_INT" />
+			<grant type="Grants" id="ID_INTERNAL_GRANTS_BACKGROUND_ASI" />
+			<grant type="Feat" id="ID_WOTC_PHB24_FEAT_ALERT" />
+			<grant type="Proficiency" id="ID_PROFICIENCY_SKILL_SLEIGHTOFHAND" />
+			<grant type="Proficiency" id="ID_PROFICIENCY_SKILL_STEALTH" />
+			<grant type="Proficiency" id="ID_PROFICIENCY_TOOL_PROFICIENCY_THIEVES_TOOLS" />
+		</rules>
+	</element>
+
+	<element name="Soldier" type="Background" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_BACKGROUND_SOLDIER">
+		<description><p>You trained for war from a young age and know the discipline of the march and the shock of battle.</p></description>
+		<sheet display="false" />
+		<setters>
+			<set name="short">Strength, Dexterity, Constitution; Savage Attacker feat; Athletics and Intimidation skills; Gaming Set</set>
+		</setters>
+		<rules>
+			<grant type="Ability Score Improvement" id="ID_INTERNAL_ABILITY_SCORE_IMPROVEMENT_COMBINATION_STR_DEX_CON" />
+			<grant type="Grants" id="ID_INTERNAL_GRANTS_BACKGROUND_ASI" />
+			<grant type="Feat" id="ID_WOTC_PHB24_FEAT_SAVAGE_ATTACKER" />
+			<grant type="Proficiency" id="ID_PROFICIENCY_SKILL_ATHLETICS" />
+			<grant type="Proficiency" id="ID_PROFICIENCY_SKILL_INTIMIDATION" />
+			<select type="Proficiency" name="Gaming Set (Soldier)" supports="Gaming Set" />
+		</rules>
+	</element>
+</elements>

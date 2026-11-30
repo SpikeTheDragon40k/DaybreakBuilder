@@ -1,0 +1,249 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Generated file; edit the generator in scripts/, not this file. -->
+<!-- This work includes material from the System Reference Document 5.2.1 ("SRD 5.2.1") by Wizards of the Coast LLC, available at https://www.dndbeyond.com/srd. The SRD 5.2.1 is licensed under the Creative Commons Attribution 4.0 International License (https://creativecommons.org/licenses/by/4.0/legalcode). Text has been condensed and adapted for this application. -->
+<elements>
+	<info>
+		<name>SRD 5.2.1: Species</name>
+		<description>Dwarf, Goliath, Halfling, Human and Orc (more to come).</description>
+		<author url="https://github.com/SpikeTheDragon40k/DaybreakBuilder">DaybreakBuilder contributors (SRD 5.2.1 content by Wizards of the Coast, CC-BY-4.0)</author>
+	</info>
+
+	<element name="Dwarf" type="Race" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACE_DWARF">
+		<description><p>Dwarves are sturdy folk who carved their cities into mountains and under the earth.</p></description>
+		<sheet display="false" />
+		<rules>
+			<grant type="Size" id="ID_SIZE_MEDIUM" />
+			<stat name="innate speed" value="30" bonus="base" />
+			<grant type="Language" id="ID_LANGUAGE_COMMON" />
+			<select type="Language" name="Language (Dwarf)" supports="Standard" number="2" />
+			<grant type="Vision" id="ID_VISION_DARKVISION" />
+			<stat name="darkvision:range" value="120" bonus="base" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_DWARF_DWARVEN_RESILIENCE" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_DWARF_DWARVEN_TOUGHNESS" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_DWARF_STONECUNNING" />
+		</rules>
+	</element>
+
+	<element name="Dwarven Resilience" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_DWARF_DWARVEN_RESILIENCE">
+		<description><p>Resistance to Poison damage, and advantage on saves to avoid or end the Poisoned condition.</p></description>
+		<sheet><description>Resistance to Poison damage, and advantage on saves to avoid or end the Poisoned condition.</description></sheet>
+		<rules>
+			<grant type="Condition" id="ID_INTERNAL_CONDITION_DAMAGE_RESISTANCE_POISON" />
+		</rules>
+	</element>
+
+	<element name="Dwarven Toughness" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_DWARF_DWARVEN_TOUGHNESS">
+		<description><p>Your hit point maximum increases by 1 per level.</p></description>
+		<sheet display="false" />
+		<rules>
+			<stat name="hp" value="level" />
+		</rules>
+	</element>
+
+	<element name="Stonecunning" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_DWARF_STONECUNNING">
+		<description><p>Bonus action: Tremorsense 60 feet for 10 minutes while on or touching stone.</p></description>
+		<sheet>
+			<description usage="{{proficiency}}/Long Rest" action="Bonus Action">Bonus action: Tremorsense 60 feet for 10 minutes while on or touching stone.</description>
+		</sheet>
+	</element>
+
+	<element name="Goliath" type="Race" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACE_GOLIATH">
+		<description><p>Towering and strong, goliaths carry a spark of their giant ancestors.</p></description>
+		<sheet display="false" />
+		<rules>
+			<grant type="Size" id="ID_SIZE_MEDIUM" />
+			<stat name="innate speed" value="35" bonus="base" />
+			<grant type="Language" id="ID_LANGUAGE_COMMON" />
+			<select type="Language" name="Language (Goliath)" supports="Standard" number="2" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_GOLIATH_GIANT_ANCESTRY" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_GOLIATH_LARGE_FORM" level="5" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_GOLIATH_POWERFUL_BUILD" />
+		</rules>
+	</element>
+
+	<element name="Giant Ancestry" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_GOLIATH_GIANT_ANCESTRY">
+		<description><p>Choose a supernatural boon from your giant ancestry; you can use it a number of times equal to your proficiency bonus per long rest.</p></description>
+		<sheet display="false" />
+		<rules>
+			<select type="Racial Trait" name="Ancestral Boon (Giant Ancestry)" supports="Giant Ancestry 2024" />
+		</rules>
+	</element>
+
+	<element name="Cloud’s Jaunt (Cloud Giant)" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_GOLIATH_GIANT_ANCESTRY_CLOUDS_JAUNT">
+		<supports>Giant Ancestry 2024</supports>
+		<description><p>Bonus action: teleport up to 30 feet to a space you can see.</p></description>
+		<sheet alt="Cloud’s Jaunt">
+			<description usage="{{proficiency}}/Long Rest" action="Bonus Action">Bonus action: teleport up to 30 feet to a space you can see.</description>
+		</sheet>
+	</element>
+
+	<element name="Fire’s Burn (Fire Giant)" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_GOLIATH_GIANT_ANCESTRY_FIRES_BURN">
+		<supports>Giant Ancestry 2024</supports>
+		<description><p>When you hit with an attack roll, deal an extra 1d10 Fire damage.</p></description>
+		<sheet alt="Fire’s Burn">
+			<description usage="{{proficiency}}/Long Rest">When you hit with an attack roll, deal an extra 1d10 Fire damage.</description>
+		</sheet>
+	</element>
+
+	<element name="Frost’s Chill (Frost Giant)" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_GOLIATH_GIANT_ANCESTRY_FROSTS_CHILL">
+		<supports>Giant Ancestry 2024</supports>
+		<description><p>When you hit with an attack roll, deal an extra 1d6 Cold damage and reduce the target's speed by 10 feet until your next turn.</p></description>
+		<sheet alt="Frost’s Chill">
+			<description usage="{{proficiency}}/Long Rest">When you hit with an attack roll, deal an extra 1d6 Cold damage and reduce the target's speed by 10 feet until your next turn.</description>
+		</sheet>
+	</element>
+
+	<element name="Hill’s Tumble (Hill Giant)" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_GOLIATH_GIANT_ANCESTRY_HILLS_TUMBLE">
+		<supports>Giant Ancestry 2024</supports>
+		<description><p>When you hit a Large or smaller creature with an attack roll, knock it prone.</p></description>
+		<sheet alt="Hill’s Tumble">
+			<description usage="{{proficiency}}/Long Rest">When you hit a Large or smaller creature with an attack roll, knock it prone.</description>
+		</sheet>
+	</element>
+
+	<element name="Stone’s Endurance (Stone Giant)" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_GOLIATH_GIANT_ANCESTRY_STONES_ENDURANCE">
+		<supports>Giant Ancestry 2024</supports>
+		<description><p>Reaction when you take damage: roll 1d12, add your Constitution modifier, and reduce the damage by that much.</p></description>
+		<sheet alt="Stone’s Endurance">
+			<description usage="{{proficiency}}/Long Rest" action="Reaction">Reaction when you take damage: roll 1d12, add your Constitution modifier, and reduce the damage by that much.</description>
+		</sheet>
+	</element>
+
+	<element name="Storm’s Thunder (Storm Giant)" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_GOLIATH_GIANT_ANCESTRY_STORMS_THUNDER">
+		<supports>Giant Ancestry 2024</supports>
+		<description><p>Reaction when a creature within 60 feet damages you: it takes 1d8 Thunder damage.</p></description>
+		<sheet alt="Storm’s Thunder">
+			<description usage="{{proficiency}}/Long Rest" action="Reaction">Reaction when a creature within 60 feet damages you: it takes 1d8 Thunder damage.</description>
+		</sheet>
+	</element>
+
+	<element name="Large Form" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_GOLIATH_LARGE_FORM">
+		<description><p>Bonus action: become Large for 10 minutes, with advantage on Strength checks and +10 feet of speed.</p></description>
+		<sheet>
+			<description usage="1/Long Rest" action="Bonus Action">Bonus action: become Large for 10 minutes, with advantage on Strength checks and +10 feet of speed.</description>
+		</sheet>
+	</element>
+
+	<element name="Powerful Build" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_GOLIATH_POWERFUL_BUILD">
+		<description><p>Advantage on checks to end the Grappled condition; you count as one size larger for carrying capacity.</p></description>
+		<sheet><description>Advantage on checks to end the Grappled condition; you count as one size larger for carrying capacity.</description></sheet>
+		<rules>
+			<grant type="Grants" id="ID_INTERNAL_GRANTS_WEIGHT_CAPACITY_COUNTS_AS_LARGER" />
+		</rules>
+	</element>
+
+	<element name="Halfling" type="Race" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACE_HALFLING">
+		<description><p>Small, cheerful and lucky, halflings are at home in villages and on the road alike.</p></description>
+		<sheet display="false" />
+		<rules>
+			<grant type="Size" id="ID_SIZE_SMALL" />
+			<stat name="innate speed" value="30" bonus="base" />
+			<grant type="Language" id="ID_LANGUAGE_COMMON" />
+			<select type="Language" name="Language (Halfling)" supports="Standard" number="2" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_HALFLING_BRAVE" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_HALFLING_HALFLING_NIMBLENESS" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_HALFLING_LUCK" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_HALFLING_NATURALLY_STEALTHY" />
+		</rules>
+	</element>
+
+	<element name="Brave" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_HALFLING_BRAVE">
+		<description><p>Advantage on saves to avoid or end the Frightened condition.</p></description>
+		<sheet><description>Advantage on saves to avoid or end the Frightened condition.</description></sheet>
+	</element>
+
+	<element name="Halfling Nimbleness" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_HALFLING_HALFLING_NIMBLENESS">
+		<description><p>You can move through the space of a creature larger than you, but can't stop there.</p></description>
+		<sheet><description>You can move through the space of a creature larger than you, but can't stop there.</description></sheet>
+	</element>
+
+	<element name="Luck" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_HALFLING_LUCK">
+		<description><p>When you roll a 1 on a d20 test, you can reroll it and must use the new roll.</p></description>
+		<sheet><description>When you roll a 1 on a d20 test, you can reroll it and must use the new roll.</description></sheet>
+	</element>
+
+	<element name="Naturally Stealthy" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_HALFLING_NATURALLY_STEALTHY">
+		<description><p>You can take the Hide action when only a creature at least one size larger than you obscures you.</p></description>
+		<sheet><description>You can take the Hide action when only a creature at least one size larger than you obscures you.</description></sheet>
+	</element>
+
+	<element name="Human" type="Race" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACE_HUMAN">
+		<description><p>Humans are the most widespread and varied of the peoples, ambitious and adaptable.</p></description>
+		<sheet display="false" />
+		<rules>
+			<select type="Racial Trait" name="Size (Human)" supports="ID_INTERNAL_RACIAL_TRAIT_SMALL|ID_INTERNAL_RACIAL_TRAIT_MEDIUM" />
+			<stat name="innate speed" value="30" bonus="base" />
+			<grant type="Language" id="ID_LANGUAGE_COMMON" />
+			<select type="Language" name="Language (Human)" supports="Standard" number="2" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_HUMAN_RESOURCEFUL" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_HUMAN_SKILLFUL" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_HUMAN_VERSATILE" />
+		</rules>
+	</element>
+
+	<element name="Small" type="Racial Trait" source="Internal" id="ID_INTERNAL_RACIAL_TRAIT_SMALL">
+		<description><p>Your size is Small.</p></description>
+		<sheet display="false" />
+		<rules>
+			<grant type="Size" id="ID_SIZE_SMALL" />
+		</rules>
+	</element>
+
+	<element name="Medium" type="Racial Trait" source="Internal" id="ID_INTERNAL_RACIAL_TRAIT_MEDIUM">
+		<description><p>Your size is Medium.</p></description>
+		<sheet display="false" />
+		<rules>
+			<grant type="Size" id="ID_SIZE_MEDIUM" />
+		</rules>
+	</element>
+
+	<element name="Resourceful" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_HUMAN_RESOURCEFUL">
+		<description><p>You gain Heroic Inspiration whenever you finish a long rest.</p></description>
+		<sheet><description>You gain Heroic Inspiration whenever you finish a long rest.</description></sheet>
+	</element>
+
+	<element name="Skillful" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_HUMAN_SKILLFUL">
+		<description><p>You gain proficiency in one skill of your choice.</p></description>
+		<sheet display="false" />
+		<rules>
+			<select type="Proficiency" name="Skill Proficiency (Skillful)" supports="Skill" />
+		</rules>
+	</element>
+
+	<element name="Versatile" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_HUMAN_VERSATILE">
+		<description><p>You gain an Origin feat of your choice.</p></description>
+		<sheet display="false" />
+		<rules>
+			<select type="Feat" name="Feat (Versatile)" supports="Origin" />
+		</rules>
+	</element>
+
+	<element name="Orc" type="Race" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACE_ORC">
+		<description><p>Orcs are tireless travellers, made to endure the wide places of the world.</p></description>
+		<sheet display="false" />
+		<rules>
+			<grant type="Size" id="ID_SIZE_MEDIUM" />
+			<stat name="innate speed" value="30" bonus="base" />
+			<grant type="Language" id="ID_LANGUAGE_COMMON" />
+			<select type="Language" name="Language (Orc)" supports="Standard" number="2" />
+			<grant type="Vision" id="ID_VISION_DARKVISION" />
+			<stat name="darkvision:range" value="120" bonus="base" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_ORC_ADRENALINE_RUSH" />
+			<grant type="Racial Trait" id="ID_WOTC_PHB24_RACIAL_TRAIT_ORC_RELENTLESS_ENDURANCE" />
+		</rules>
+	</element>
+
+	<element name="Adrenaline Rush" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_ORC_ADRENALINE_RUSH">
+		<description><p>Bonus action: take the Dash action and gain temporary hit points equal to your proficiency bonus.</p></description>
+		<sheet>
+			<description usage="{{proficiency}}/Short Rest" action="Bonus Action">Bonus action: take the Dash action and gain temporary hit points equal to your proficiency bonus.</description>
+		</sheet>
+	</element>
+
+	<element name="Relentless Endurance" type="Racial Trait" source="System Reference Document 5.2.1" id="ID_WOTC_PHB24_RACIAL_TRAIT_ORC_RELENTLESS_ENDURANCE">
+		<description><p>When you drop to 0 hit points but aren't killed outright, drop to 1 instead.</p></description>
+		<sheet>
+			<description usage="1/Long Rest">When you drop to 0 hit points but aren't killed outright, drop to 1 instead.</description>
+		</sheet>
+	</element>
+</elements>
