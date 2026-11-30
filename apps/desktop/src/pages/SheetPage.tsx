@@ -1,3 +1,4 @@
+import { LevelUpDialog } from "../components/LevelUpDialog";
 import { attackDetails, currencyValue, formatCurrency, formatModifier, formatPrice, itemName, logPlay, newPlayState, type StatPart } from "@daybreakbuilder/engine";
 import { useState, type ReactNode } from "react";
 import { getPlatform, settings } from "../platform";
@@ -18,6 +19,7 @@ export function SheetPage() {
   });
   const units = useUnits();
   const [exporting, setExporting] = useState(false);
+  const [levelingUp, setLevelingUp] = useState(false);
   const [exportError, setExportError] = useState<string | null>(null);
 
   const exportPdf = async () => {
@@ -53,6 +55,10 @@ export function SheetPage() {
         >
           ▶ Start Play Session
         </button>
+        <button onClick={() => setLevelingUp(true)} title="Add a level step by step: class, hit points, new choices">
+          ⬆ Level up
+        </button>
+        {levelingUp && <LevelUpDialog onClose={() => setLevelingUp(false)} />}
         <button disabled={exporting} onClick={exportPdf}>
           {exporting ? "Exporting…" : "Export PDF"}
         </button>

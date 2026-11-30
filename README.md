@@ -101,16 +101,21 @@ Play), with Undo, Redo, the change history and *Close*.
    mode and on a campaign's Party tab, and *Download token (PNG)* saves a 512 px token for virtual tabletops.
 4. **Equipment**: add items and equip armor, shields and weapons. AC updates automatically.
 5. **Spells**: prepare spells for each spellcasting class; slots, save DC and attack bonus are calculated for you.
-6. **Sheet**: the finished character. *Export PDF* writes a multi-page character sheet (US Letter or A4) with
+6. **Level up**: *⬆ Level up* on the Sheet or in Play mode walks through a new level: which class gains it (or a
+   multiclass, with its prerequisites checked), hit points (the average, or the die you rolled when hit points are
+   rolled), only the choices that level brings, and a before/after summary (hit points, hit dice, proficiency bonus,
+   spell slots, new features). *Cancel* changes nothing; *Level up* is one step in the history, so one *Undo* takes it
+   back.
+7. **Sheet**: the finished character. *Export PDF* writes a multi-page character sheet (US Letter or A4) with
    spellcasting, companion and background pages.
-7. **Play**: press *Start Play Session* on the sheet to use the character at the table. Track hit points (damage
+8. **Play**: press *Start Play Session* on the sheet to use the character at the table. Track hit points (damage
    comes off temporary HP first, death saves at 0), spell slots and limited-use features (click a pip to spend or get
    one back), conditions, Exhaustion (its 2024 penalties applied to initiative, speed and attacks) and Heroic
    Inspiration. *Short Rest* spends hit dice and restores Short Rest uses and Pact Magic slots; *Long Rest* restores
    everything. Dice are rolled for real: pick a weapon, enter the d20 you rolled (and the target's AC if you know it),
    then the damage dice; the app adds the bonuses and handles critical hits. Everything goes into a session log, is
    saved with the character and can be undone.
-8. **Campaigns** (for GMs): a campaign keeps the party, notes, a session log and quests together.
+9. **Campaigns** (for GMs): a campaign keeps the party, notes, a session log and quests together.
    * **Notes** are Markdown with live formatting: headings, bold, lists and checkboxes render as you type, and a line
      shows its raw Markdown only while you edit it. Type `[[` to link another note, a party character or anything in
      the loaded content: `[[Fireball]]` shows the spell when you hover it and opens it when clicked, and a link to a
