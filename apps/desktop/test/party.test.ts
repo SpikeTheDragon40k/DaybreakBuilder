@@ -6,7 +6,7 @@ import { cleanSavedEncounters, combatForEncounter, currencyInGp, formatGp, lineF
 
 const root = join(import.meta.dirname, "..", "..", "..", "content");
 
-function load(): ContentRegistry {
+function load(extraXml?: string): ContentRegistry {
   const reg = new ContentRegistry();
   const walk = (d: string) => {
     for (const n of readdirSync(d).sort()) {
@@ -17,6 +17,7 @@ function load(): ContentRegistry {
   };
   walk(join(root, "core"));
   walk(join(root, "srd"));
+  if (extraXml) reg.addXml(extraXml, "extra.xml");
   reg.finalize();
   return reg;
 }
@@ -69,6 +70,52 @@ describe("party", () => {
     expect(sum.size).toBe(0);
     expect(sum.averageLevel).toBe(0);
     expect(sum.skills).toEqual([]);
+  });
+});
+
+describe("party numbers and the 2024 rules", () => {
+  // One element from a 2024 source is enough to count as "2024 content loaded" (a bare Source element is not).
+  const REVISED = `<elements><element name="Test Feat" type="Feat" source="Test Book (2024)" id="ID_TEST24_FEAT"><supports>Origin</supports></element></elements>`;
+  const srdOnly = load();
+  const with2024 = load(REVISED);
+
+  function dwarfFighter(rules: "2014" | "2024") {
+    const s = newCharacter();
+    s.rules = rules;
+    s.abilities = { strength: 16, dexterity: 12, constitution: 15, intelligence: 8, wisdom: 12, charisma: 10 };
+    s.levels = Array(5).fill("ID_WOTC_PHB_CLASS_FIGHTER");
+    s.selections[selectionKey("ID_LEVEL_1", "Race")] = ["ID_SRD_RACE_DWARF"];
+    s.selections[selectionKey("ID_LEVEL_1/ID_SRD_RACE_DWARF", "Dwarven Subrace")] = ["ID_SUB_RACE_HILL_DWARF"];
+    s.selections[selectionKey("ID_LEVEL_1", "Background")] = ["ID_BACKGROUND_ACOLYTE"];
+    return s;
+  }
+  const con = (sheet: ReturnType<typeof buildSheet>) => sheet.abilities.find((a) => a.ability === "constitution")!.score;
+
+  it("shows the same AC and HP in the party view as on the sheet", () => {
+    for (const registry of [srdOnly, with2024]) {
+      const s = dwarfFighter("2024");
+      const sheet = buildSheet(resolveCharacter(registry, s));
+      const m = memberFromSheet("b", s, sheet);
+      expect([m.armorClass, m.maxHp, m.initiative]).toEqual([sheet.armorClass, sheet.maxHp, sheet.initiative]);
+    }
+  });
+
+  it("moves an SRD species' ability increases to the background once 2024 content is loaded", () => {
+    const before = buildSheet(resolveCharacter(srdOnly, dwarfFighter("2024")));
+    const rc = resolveCharacter(with2024, dwarfFighter("2024"));
+    const after = buildSheet(rc);
+    // The dwarf's +2 Constitution goes away: -1 Con modifier, so -5 HP at level 5.
+    expect(con(after)).toBe(con(before) - 2);
+    expect(after.maxHp).toBe(before.maxHp - 5);
+    // ...and the background now offers the 2024 ability scores to choose instead.
+    const open = rc.selections.filter((p) => !p.rule.optional && p.chosen.some((c) => c === null)).map((p) => p.rule.name);
+    expect(open).toContain("Ability Scores (2024 rules)");
+  });
+
+  it("keeps the species' increases for a character on the 2014 rules", () => {
+    const before = buildSheet(resolveCharacter(srdOnly, dwarfFighter("2014")));
+    const after = buildSheet(resolveCharacter(with2024, dwarfFighter("2014")));
+    expect([con(after), after.maxHp]).toEqual([con(before), before.maxHp]);
   });
 });
 
