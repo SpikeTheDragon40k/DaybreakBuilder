@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DaybreakBuilder: D&amp;D 5e character builder and GM toolkit</title>
-<meta name="description" content="Free, open-source D&amp;D 5e character builder and GM toolkit for Windows and Linux. Reads Aurora Builder content.">
+<meta name="description" content="Free, open-source D&amp;D 5e character builder and GM toolkit for Windows, Linux and Android tablets. Reads Aurora Builder content.">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="canonical" href="https://spikethedragon40k.github.io/DaybreakBuilder/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DaybreakBuilder: Build heroes. Run worlds.">
-<meta property="og:description" content="Free, open-source D&amp;D 5e (2014 and 2024 rules) character builder and GM toolkit for Windows and Linux. Reads Aurora Builder content.">
+<meta property="og:description" content="Free, open-source D&amp;D 5e (2014 and 2024 rules) character builder and GM toolkit for Windows, Linux and Android tablets. Reads Aurora Builder content.">
 <meta property="og:url" content="https://spikethedragon40k.github.io/DaybreakBuilder/">
 <meta property="og:image" content="https://spikethedragon40k.github.io/DaybreakBuilder/logo.png">
 <meta name="twitter:card" content="summary">
@@ -162,12 +162,12 @@ footer p { margin: 6px 0; }
     <div class="wrap">
       <img src="logo.png" alt="DaybreakBuilder logo" width="112" height="112">
       <h1>Build heroes. Run worlds.</h1>
-      <p>Free, open-source D&amp;D 5e character builder and GM toolkit for Windows and Linux. Reads Aurora content.</p>
+      <p>Free, open-source D&amp;D 5e character builder and GM toolkit for Windows, Linux and Android tablets. Reads Aurora content.</p>
       <div class="buttons">
         <a class="btn primary" href="#download">Download</a>
         <a class="btn" href="https://github.com/SpikeTheDragon40k/DaybreakBuilder">Source on GitHub</a>
       </div>
-      <div class="platforms">2014 and 2024 rules · Windows 10/11 · Linux · MIT license</div>
+      <div class="platforms">2014 and 2024 rules · Windows 10/11 · Linux · Android tablets · MIT license</div>
     </div>
   </div>
 
@@ -258,6 +258,7 @@ footer p { margin: 6px 0; }
           <tbody>
             <tr><td>Windows 10/11</td><td><code>…_x64-setup.exe</code> or <code>…_x64_en-US.msi</code> (installers), or <code>…_x64_portable.exe</code>: no install, keeps its data in a folder next to the exe, good for a USB stick.</td></tr>
             <tr><td>Linux</td><td><code>….AppImage</code> (any distribution), <code>….deb</code> (Debian, Ubuntu), <code>….rpm</code> (Fedora, openSUSE)</td></tr>
+            <tr><td>Android tablets</td><td><code>…_android.apk</code> (Android 7 or later), built for tablets: Play mode at the table, campaigns, the initiative tracker and a full-screen player view.</td></tr>
           </tbody>
         </table>
       </div>
@@ -266,6 +267,10 @@ footer p { margin: 6px 0; }
         executable before running it:</p>
       <div class="code"><pre><code>chmod +x DaybreakBuilder_*.AppImage
 ./DaybreakBuilder_*.AppImage</code></pre></div>
+      <p class="note"><strong>Automatic updates:</strong> on Android, add the GitHub repository to
+        <a href="https://obtainium.imranr.dev">Obtainium</a>; on Linux, manage the AppImage with
+        <a href="https://gearlever.mijorus.it">Gear Lever</a>. Step-by-step guides are in the
+        <a href="https://github.com/SpikeTheDragon40k/DaybreakBuilder#install-and-keep-it-updated">README</a>.</p>
     </div>
   </section>
 
@@ -319,8 +324,16 @@ footer p { margin: 6px 0; }
           <a href="https://github.com/SpikeTheDragon40k/DaybreakBuilder#writing-and-converting-content">README</a>.</p>
       </details>
       <details>
+        <summary>Is there a mobile version?</summary>
+        <p>Yes, for Android tablets (Android 7 or later): the same app with touch-sized controls, Play mode, campaigns
+          and a full-screen player view for the table. Install the APK from the releases page, or let
+          <a href="https://obtainium.imranr.dev">Obtainium</a> install and update it. Campaigns are kept inside the app
+          (no Obsidian folders) and move between devices with <em>Export…</em> and <em>Import…</em>. Phones and iPad
+          aren't supported.</p>
+      </details>
+      <details>
         <summary>macOS?</summary>
-        <p>Releases are built for Windows and Linux only; macOS isn't supported at the moment.</p>
+        <p>Releases are built for Windows, Linux and Android tablets; macOS isn't supported at the moment.</p>
       </details>
     </div>
   </section>

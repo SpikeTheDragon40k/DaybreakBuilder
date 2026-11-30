@@ -4,11 +4,13 @@ Everything DaybreakBuilder has gained, release by release, with the pull request
 The planned work is in [SUGGESTIONS.md](SUGGESTIONS.md); the content changes made in the separate content repository
 are at the end.
 
-## Unreleased
+## 2.5.1
 
-- **Multiclass spellcasting grant**: the built-in rules define `ID_INTERNAL_GRANTS_MULTICLASS_SPELLCASTING`, which
+- **Multiclass spellcasting grant** (#66): the built-in rules define `ID_INTERNAL_GRANTS_MULTICLASS_SPELLCASTING`, which
   Aurora has built in. The 2024 content appends the "has level N spell slots" markers to it, so the Content page no
   longer warns "append target not found", and multiclass casters get the markers for their combined caster level.
+- **Android on the website and in the README**: the Android tablet APK in the download tables and an FAQ entry, plus
+  guides for automatic updates with Obtainium (Android) and Gear Lever (Linux AppImage).
 
 ## 2.5.0 (2026-11-30): Android tablets
 
