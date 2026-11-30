@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { buildSheet, ContentRegistry, importAuroraCharacter, resolveCharacter, selectionKey } from "../src/index.js";
+import { buildSheet, ContentRegistry, exportAuroraCharacter, importAuroraCharacter, resolveCharacter, selectionKey } from "../src/index.js";
 import { auroraLegacyDir, coreDir, hasAuroraLegacy, loadDirs } from "./helpers.js";
 
 // Shape of a character file written by Aurora (trimmed to what the importer reads).
@@ -63,6 +63,15 @@ describe.skipIf(!hasAuroraLegacy)("Aurora .dnd5e import", () => {
     expect(state.inventory[0]).toMatchObject({ id: "ID_WOTC_ARMOR_HEAVY_CHAIN_MAIL", equipped: "armor" });
     expect(state.inventory[1]).toMatchObject({ quantity: 5, notes: "Trail food" });
     expect(warnings.some((w) => w.includes("Rations"))).toBe(true);
+  });
+
+  it("gives the same character after import → export → import", () => {
+    const first = importAuroraCharacter(DND5E, registry).state;
+    const again = importAuroraCharacter(exportAuroraCharacter(resolveCharacter(registry, first)), registry).state;
+    const strip = (s: typeof first) => ({ ...s, inventory: s.inventory.filter((i) => registry.get(i.id)).map(({ uid: _, ...i }) => i) });
+    expect(strip(again)).toEqual(strip(first));
+    const sheet = (s: typeof first) => buildSheet(resolveCharacter(registry, s));
+    expect([sheet(again).armorClass, sheet(again).maxHp]).toEqual([sheet(first).armorClass, sheet(first).maxHp]);
   });
 
   it("resolves the imported character", () => {
