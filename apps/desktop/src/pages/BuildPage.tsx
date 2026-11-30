@@ -8,7 +8,9 @@ import { DetailsPanel } from "./build/DetailsPanel";
 import { LevelPanel } from "./build/LevelPanel";
 
 export function BuildPage() {
-  const { character, sheet, update } = useCharacter();
+  const { character, sheet, update, resolved } = useCharacter();
+  // Choices the 2024 rules add to an older background (content/core/background-ability-scores.xml).
+  const open2024 = resolved.selections.some((p) => /\(2024 rules\)$/.test(p.rule.name) && p.chosen.some((c) => c === null));
   const gold = currencyValue(character.state.currency);
   return (
     <div className="build-page">
@@ -38,6 +40,13 @@ export function BuildPage() {
           ))}
           {sheet.warnings.length > 8 && <li className="muted">…and {sheet.warnings.length - 8} more</li>}
         </ul>
+      )}
+      {open2024 && (
+        <div className="callout">
+          <strong>New choices from the 2024 rules.</strong> Under the 2024 rules your background gives your ability score
+          increases and an Origin feat, and your species no longer does. Make the choices marked “(2024 rules)” below to get
+          your ability scores back up. To keep the 2014 rules instead, switch this character to <em>2014 rules</em> in Choices.
+        </div>
       )}
       {character.state.levels[0] && <StartingWealthCard onBuildPage />}
       <div className="build-columns">
