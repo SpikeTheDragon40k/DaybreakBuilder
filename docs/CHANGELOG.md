@@ -4,6 +4,12 @@ Everything DaybreakBuilder has gained, release by release, with the pull request
 The planned work is in [SUGGESTIONS.md](SUGGESTIONS.md); the content changes made in the separate content repository
 are at the end.
 
+## Unreleased
+
+- **Multiclass spellcasting grant**: the built-in rules define `ID_INTERNAL_GRANTS_MULTICLASS_SPELLCASTING`, which
+  Aurora has built in. The 2024 content appends the "has level N spell slots" markers to it, so the Content page no
+  longer warns "append target not found", and multiclass casters get the markers for their combined caster level.
+
 ## 2.5.0 (2026-11-30): Android tablets
 
 - **Android tablet app** (#61 plan, #63): the same app built for Android with Tauri 2. Tablet UI (touch targets, tap

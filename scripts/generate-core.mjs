@@ -82,6 +82,7 @@ for (let lv = 1; lv <= 20; lv++) {
       "ID_INTERNAL_GRANTS_ARMOR_CLASS_BASE",
       "ID_INTERNAL_GRANTS_ARMOR_CLASS_DEXTERITY_MODIFIER",
       "ID_INTERNAL_GRANTS_HP_CONSTITUTION_MODIFIER",
+      "ID_INTERNAL_GRANTS_MULTICLASS_SPELLCASTING",
     ]) rules.push(grant({ type: "Grants", id: g }));
     rules.push(select({ type: "Race", name: "Race" }));
     rules.push(select({ type: "Class", name: "Class" }));
@@ -205,6 +206,9 @@ const simpleGrants = [
   ["Capacity Doubled", "ID_INTERNAL_GRANTS_WEIGHT_CAPACITY_DOUBLED"],
   ["Capacity Counts As Larger Size", "ID_INTERNAL_GRANTS_WEIGHT_CAPACITY_COUNTS_AS_LARGER"],
   ["Multiclassing Unlocker", "ID_INTERNAL_GRANTS_MULTICLASS_UNLOCKER"],
+  // Built into Aurora rather than defined in content: content appends grants to it that depend on the combined
+  // multiclass spellcaster level (e.g. the 2024 "has level N spell slots" markers). Every character gets it.
+  ["Multiclass Spellcasting", "ID_INTERNAL_GRANTS_MULTICLASS_SPELLCASTING"],
 ];
 const internal = simpleGrants.map(([name, id]) => element({ name, type: "Grants", id, source: "Internal" }));
 internal.push(

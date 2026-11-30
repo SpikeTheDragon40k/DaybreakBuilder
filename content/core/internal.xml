@@ -61,6 +61,9 @@
 	<element name="Multiclassing Unlocker" type="Grants" source="Internal" id="ID_INTERNAL_GRANTS_MULTICLASS_UNLOCKER">
 	</element>
 
+	<element name="Multiclass Spellcasting" type="Grants" source="Internal" id="ID_INTERNAL_GRANTS_MULTICLASS_SPELLCASTING">
+	</element>
+
 	<element name="Stealth Disadvantage" type="Grants" source="Internal" id="ID_INTERNAL_GRANTS_STEALTH_DISADVANTAGE">
 		<requirements>!ID_INTERNAL_GRANTS_IGNORE_STEALTH_DISADVANTAGE</requirements>
 	</element>
