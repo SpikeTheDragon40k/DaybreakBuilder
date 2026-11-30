@@ -40,11 +40,12 @@ import { useCampaignImages, type CampaignImages } from "../state/useCampaignImag
 import { NoteGraph } from "../components/NoteGraph";
 import { CampaignTables } from "./CampaignTables";
 import { CampaignMaps } from "./CampaignMaps";
+import { CampaignCalendar } from "./CampaignCalendar";
 import { newEncounter } from "../state/party";
 import { useUnits } from "../units";
 import { CampaignParty, usePartyMembers } from "./CampaignParty";
 
-type Tab = "notes" | "sessions" | "quests" | "tables" | "graph" | "maps" | "party";
+type Tab = "notes" | "sessions" | "quests" | "tables" | "graph" | "maps" | "calendar" | "party";
 
 const OPEN_KEY = "openCampaign";
 
@@ -238,7 +239,7 @@ function CampaignWorkspace({ store, campaign, onForget, onRenamed }: { store: Ca
   const party = useMemo(() => (open ? campaignParty(campaign.id, open.meta) : null), [open?.meta, campaign.id]);
   const { members, states } = usePartyMembers(party);
   const [tab, setTab] = useState<Tab>("notes");
-  const [selected, setSelected] = useState<Record<Tab, string | null>>({ notes: null, sessions: null, quests: null, tables: null, graph: null, maps: null, party: null });
+  const [selected, setSelected] = useState<Record<Tab, string | null>>({ notes: null, sessions: null, quests: null, tables: null, graph: null, maps: null, calendar: null, party: null });
   const [justCreated, setJustCreated] = useState<string | null>(null);
   const [popup, setPopup] = useState<Target | null>(null);
   const [message, setMessage] = useState<string | null>(null);
@@ -488,6 +489,7 @@ function CampaignWorkspace({ store, campaign, onForget, onRenamed }: { store: Ca
             ["tables", "Tables"],
             ["graph", "Graph"],
             ["maps", `Maps (${images.paths.length})`],
+            ["calendar", "Calendar"],
             ["party", `Party (${open.meta.party.memberIds.length})`],
           ] as [Tab, string][]
         ).map(([t, label]) => (
@@ -499,6 +501,16 @@ function CampaignWorkspace({ store, campaign, onForget, onRenamed }: { store: Ca
 
       {tab === "party" && party ? (
         <CampaignParty party={party} onChange={(p) => open.updateMeta((m) => withParty(m, p))} />
+      ) : tab === "calendar" ? (
+        <CampaignCalendar
+          settings={open.meta.calendar}
+          notes={linkable}
+          onChange={(calendar) => open.updateMeta((m) => ({ ...m, calendar }))}
+          onOpen={(path) => {
+            const n = notes.find((x) => x.path === path);
+            if (n) show(n);
+          }}
+        />
       ) : tab === "maps" ? (
         <CampaignMaps images={images} maps={open.meta.maps ?? {}} onChange={(maps) => open.updateMeta((m) => ({ ...m, maps }))} />
       ) : tab === "graph" ? (

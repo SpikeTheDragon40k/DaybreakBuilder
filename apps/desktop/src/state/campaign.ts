@@ -2,6 +2,7 @@ import { cleanTreasury, type Combat, type PartyTreasury } from "@daybreakbuilder
 import { isTauri, settings, type StoredFile } from "../platform";
 import { idbAll, idbDelete, idbGet, idbPut } from "../platform/idb";
 import { cleanMaps, type MapFog } from "./maps";
+import type { CalendarSettings } from "../pages/CampaignCalendar";
 import { cleanSavedEncounters, newEncounter, type Party, type PartyEncounter, type SavedEncounter } from "./party";
 
 /** A campaign in the list: a folder on disk (desktop) or a record in browser storage. */
@@ -22,6 +23,8 @@ export interface CampaignMeta {
   party: { memberIds: string[]; encounter?: PartyEncounter; combat?: Combat; savedEncounters?: SavedEncounter[]; treasury?: PartyTreasury };
   /** Fog of war per campaign image (path → revealed areas). */
   maps?: Record<string, MapFog>;
+  /** The in-game calendar and today's date in the game. */
+  calendar?: CalendarSettings;
   createdAt: string;
   updatedAt: string;
 }
@@ -44,6 +47,7 @@ export function parseCampaignMeta(text: string | undefined, fallbackName: string
   return {
     ...base,
     ...(raw.maps ? { maps: cleanMaps(raw.maps) } : {}),
+    ...(raw.calendar ? { calendar: cleanCalendar(raw.calendar) } : {}),
     createdAt: typeof raw.createdAt === "string" ? raw.createdAt : base.createdAt,
     updatedAt: typeof raw.updatedAt === "string" ? raw.updatedAt : base.updatedAt,
     party: {
@@ -54,6 +58,13 @@ export function parseCampaignMeta(text: string | undefined, fallbackName: string
       ...(party.treasury ? { treasury: cleanTreasury(party.treasury) } : {}),
     },
   };
+}
+
+/** Calendar settings read from a file: an unknown kind falls back to Harptos, text fields to nothing. */
+export function cleanCalendar(raw: unknown): CalendarSettings {
+  const c = (raw && typeof raw === "object" ? raw : {}) as Partial<CalendarSettings>;
+  const kind = c.kind === "gregorian" || c.kind === "custom" ? c.kind : "harptos";
+  return { kind, ...(typeof c.custom === "string" ? { custom: c.custom } : {}), ...(typeof c.current === "string" ? { current: c.current } : {}) };
 }
 
 export function serializeCampaignMeta(meta: CampaignMeta): string {

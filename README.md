@@ -134,6 +134,12 @@ Play), with Undo, Redo, the change history and *Close*.
      shops, coin treasure by CR, and encounters from the loaded monsters sized to the party (one click puts them in
      the encounter planner). Results can be saved as notes.
    * **Graph**: every note and the links between them; click a note to open it.
+   * **Calendar**: the campaign's in-game calendar (Harptos, Gregorian, or your own months as `Name: days` lines, with
+     festival days), today's date in the game, and *+1 day*, *+7 days*, *+30 days* or *Advance* by any number to move
+     time on. A timeline lists the notes with an in-game date: sessions (their in-game date), any note with
+     `in_game_date` in its front matter (and `in_game_end` for a span such as downtime), and quests with a `deadline`;
+     click one to open it. Harptos counts Midwinter, Greengrass, Midsummer, Highharvestide, the Feast of the Moon and
+     Shieldmeet every fourth year.
    * **Maps**: the campaign's images as maps and handouts. Turn on *Fog of war* and drag over the map to reveal an
      area (*Undo reveal*, *Reveal all*, *Reset*); *Show to players* puts it in the player window, which shows only the
      revealed parts and follows your changes; *Back to the turn order* returns it to the initiative. The revealed
