@@ -1,7 +1,30 @@
-import { hiddenByRules, hitDieSize, maxLevel, meetsRequirements, selectionOptions } from "@daybreakbuilder/engine";
+import { hiddenByRules, hitDieSize, maxLevel, meetsRequirements, selectionOptions, type CharacterState, type ContentRegistry, type ResolvedCharacter } from "@daybreakbuilder/engine";
 import { useMemo, useState } from "react";
 import { Picker } from "../../components/Picker";
 import { useCharacter } from "../../state/app";
+
+/** Classes the character could multiclass into, with why one isn't available. */
+export function multiclassChoices(registry: ContentRegistry, resolved: ResolvedCharacter, state: CharacterState) {
+  const takenClasses = [...new Set(state.levels.filter(Boolean))];
+  // Another edition's version of a class the character already has isn't a multiclass option.
+  const takenNames = new Set(takenClasses.map((id) => registry.get(id)?.name.toLowerCase()));
+  return registry
+    .ofType("Class")
+    .filter((c) => !takenClasses.includes(c.id) && !takenNames.has(c.name.toLowerCase()) && !hiddenByRules(registry, state, c))
+    .map((c) => {
+      const mc = registry.multiclassOf(c.id);
+      // Both the new class's and the current classes' prerequisites must be met.
+      const ok =
+        !!mc &&
+        meetsRequirements(resolved, mc.requirements) &&
+        takenClasses.every((t) => meetsRequirements(resolved, registry.multiclassOf(t)?.requirements));
+      return {
+        element: c,
+        available: ok,
+        reason: !mc ? "Cannot be multiclassed" : ok ? undefined : `Requires ${mc.prerequisite ?? "prerequisites"}`,
+      };
+    });
+}
 
 export function LevelPanel() {
   const { character, resolved, content, update } = useCharacter();
@@ -16,24 +39,7 @@ export function LevelPanel() {
   const classOptions = useMemo(() => (classPoint ? selectionOptions(resolved, classPoint) : []), [resolved, classPoint]);
 
   const takenClasses = [...new Set(levels.filter(Boolean))];
-  const multiclassOptions = useMemo(() => {
-    return registry
-      .ofType("Class")
-      .filter((c) => !takenClasses.includes(c.id) && !hiddenByRules(registry, character.state, c))
-      .map((c) => {
-        const mc = registry.multiclassOf(c.id);
-        // Both the new class's and the current classes' prerequisites must be met.
-        const ok =
-          !!mc &&
-          meetsRequirements(resolved, mc.requirements) &&
-          takenClasses.every((t) => meetsRequirements(resolved, registry.multiclassOf(t)?.requirements));
-        return {
-          element: c,
-          available: ok,
-          reason: !mc ? "Cannot be multiclassed" : ok ? undefined : `Requires ${mc.prerequisite ?? "prerequisites"}`,
-        };
-      });
-  }, [registry, resolved, takenClasses.join(","), character.state.rules]);
+  const multiclassOptions = useMemo(() => multiclassChoices(registry, resolved, character.state), [registry, resolved, takenClasses.join(","), character.state.rules]);
 
   const setMainClass = (id: string | null) => {
     update((d) => {

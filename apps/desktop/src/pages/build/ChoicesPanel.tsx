@@ -156,7 +156,7 @@ function PreparedSpellsRow({ caster }: { caster: string }) {
   );
 }
 
-function SelectionRow({ point }: { point: SelectionPoint }) {
+export function SelectionRow({ point }: { point: SelectionPoint }) {
   const { resolved, content, update } = useCharacter();
   const [slot, setSlot] = useState<number | null>(null);
   const units = useUnits();

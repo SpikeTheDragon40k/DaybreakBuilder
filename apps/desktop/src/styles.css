@@ -2701,3 +2701,45 @@ button.swatch.on {
   margin-top: 0.5rem;
   gap: 0.4rem;
 }
+
+/* Level-up dialog */
+.modal.levelup {
+  width: min(640px, calc(100vw - 32px));
+}
+.levelup-body {
+  padding: 0.8rem 1rem;
+  max-height: 65vh;
+  overflow-y: auto;
+}
+.levelup-classes {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.levelup-classes legend {
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+.radio-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+.levelup-choices {
+  display: grid;
+  gap: 0.4rem;
+}
+.levelup-diff th {
+  text-align: left;
+  font-weight: 500;
+  padding-right: 1rem;
+}
+.levelup-diff td {
+  padding: 0.15rem 0.4rem;
+}
+.levelup-features {
+  margin: 0.3rem 0 0;
+  padding-left: 1.1rem;
+}

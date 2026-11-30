@@ -1,3 +1,4 @@
+import { LevelUpDialog } from "../components/LevelUpDialog";
 import { useGlossaryText } from "../components/glossary";
 import {
   CONDITIONS,
@@ -303,12 +304,17 @@ function RestButtons({
   setPlay: (fn: (p: PlayState) => PlayState) => void;
 }) {
   const [resting, setResting] = useState(false);
+  const [levelingUp, setLevelingUp] = useState(false);
   const [rolls, setRolls] = useState<Record<string, string>>({});
   return (
     <>
       <button onClick={() => setResting((v) => !v)} aria-expanded={resting}>
         Short Rest
       </button>
+      <button onClick={() => setLevelingUp(true)} title="Add a level step by step: class, hit points, new choices">
+        ⬆ Level up
+      </button>
+      {levelingUp && <LevelUpDialog onClose={() => setLevelingUp(false)} />}
       <button
         onClick={() => {
           if (confirm("Take a Long Rest? Hit points, spell slots and feature uses come back, and Exhaustion drops by 1.")) setPlay((p) => longRest(p, res, rules));
