@@ -97,6 +97,36 @@ export function spendCurrency(c: Currency, cp: number): Currency | null {
 }
 
 /**
+ * Share a purse between people. `shares` are weights (1 a full share, 0.5 a
+ * half share). "coins" divides each pile of coins as it is; "value" divides the
+ * total value and pays each share in gp, sp and cp. What doesn't divide is the
+ * remainder: the shares plus the remainder always add up to the total.
+ */
+export function splitCurrency(total: Currency, shares: number[], mode: "coins" | "value"): { shares: Currency[]; remainder: Currency } {
+  const weight = shares.reduce((a, w) => a + Math.max(0, w), 0);
+  if (!shares.length || weight <= 0) return { shares: shares.map(() => emptyCurrency()), remainder: { ...total } };
+  const part = (n: number, w: number) => Math.floor((n * Math.max(0, w)) / weight);
+  if (mode === "value") {
+    const value = currencyValue(total);
+    const out = shares.map((w) => makeChange(part(value, w)));
+    const paid = out.reduce((a, c) => a + currencyValue(c), 0);
+    return { shares: out, remainder: makeChange(value - paid) };
+  }
+  const out = shares.map(() => emptyCurrency());
+  const remainder = emptyCurrency();
+  for (const coin of COINS) {
+    const n = total[coin] || 0;
+    let given = 0;
+    shares.forEach((w, i) => {
+      out[i][coin] = part(n, w);
+      given += out[i][coin];
+    });
+    remainder[coin] = n - given;
+  }
+  return { shares: out, remainder };
+}
+
+/**
  * Exchange copper, silver and electrum up into gold (keeping the same total
  * value); platinum is left as it is.
  */

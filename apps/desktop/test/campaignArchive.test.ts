@@ -54,3 +54,21 @@ describe("campaign archives", () => {
     expect(archiveFileName('Act 1: "Start"')).toBe("Act 1 Start.zip");
   });
 });
+
+describe("party treasury in campaign files", () => {
+  it("loads old campaigns without one and round-trips one through save and export", async () => {
+    const { parseCampaignMeta } = await import("../src/state/campaign");
+    const { depositCoins, emptyTreasury, addLoot } = await import("@daybreakbuilder/engine");
+    const old = parseCampaignMeta(JSON.stringify({ name: "Old", party: { memberIds: [] } }), "x");
+    expect(old.party.treasury).toBeUndefined();
+
+    const meta = newCampaignMeta("Rich");
+    let t = depositCoins(emptyTreasury(), { cp: 0, sp: 0, ep: 0, gp: 120, pp: 3 }, { id: "a", at: "2026-12-01T00:00:00Z" });
+    t = addLoot(t, { uid: "u1", id: "ID_TEST_RING", quantity: 1, unidentified: true }, { id: "b", at: "2026-12-01T00:00:00Z", session: "Session 2" });
+    meta.party.treasury = t;
+    const data = buildCampaignArchive({ name: meta.name, files: [{ path: CAMPAIGN_FILE, content: serializeCampaignMeta(meta) }], images: [], characters: [] }, "2.1.0");
+    const back = readCampaignArchive(data, "x");
+    const loaded = parseCampaignMeta(back.files.find((f) => f.path === CAMPAIGN_FILE)!.content, "x");
+    expect(loaded.party.treasury).toEqual(t);
+  });
+});

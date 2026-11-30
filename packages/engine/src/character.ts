@@ -15,6 +15,8 @@ export interface InventoryItem {
   quantity: number;
   equipped?: EquipSlot;
   attuned?: boolean;
+  /** Found but not identified yet: players see a generic name and can't attune it. Its bonuses still apply. */
+  unidentified?: boolean;
   /** Optional custom name / notes. */
   name?: string;
   notes?: string;

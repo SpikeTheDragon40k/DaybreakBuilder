@@ -2702,6 +2702,40 @@ button.swatch.on {
   gap: 0.4rem;
 }
 
+/* Party treasury */
+.treasury h3 {
+  margin: 0.8rem 0 0.3rem;
+}
+.treasury-coins {
+  gap: 0.4rem;
+  align-items: center;
+}
+.coin-input {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.coin-input input {
+  width: 4.5rem;
+}
+.split-member {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-right: 0.6rem;
+}
+.treasury-items li {
+  padding: 0.25rem 0;
+  border-bottom: 1px solid var(--border);
+  align-items: center;
+}
+.treasury-ledger {
+  margin-top: 0.8rem;
+}
+.treasury-ledger li {
+  gap: 0.6rem;
+  padding: 0.15rem 0;
+
 /* Level-up dialog */
 .modal.levelup {
   width: min(640px, calc(100vw - 32px));

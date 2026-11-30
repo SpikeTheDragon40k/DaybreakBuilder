@@ -24,4 +24,5 @@ export * from "./notes.js";
 export * from "./tables.js";
 export * from "./generators.js";
 export * from "./compendium.js";
+export * from "./treasury.js";
 export * from "./levelup.js";

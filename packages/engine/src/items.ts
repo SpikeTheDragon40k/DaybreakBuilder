@@ -105,6 +105,22 @@ export function itemName(registry: ContentRegistry, item: Pick<InventoryItem, "i
   return item.name || itemElement(registry, item)?.name || item.id;
 }
 
+/**
+ * The name to show: for an unidentified item, players get a generic one from
+ * its type ("Unidentified ring", "Unidentified potion"); the GM sees the real name.
+ */
+export function displayName(registry: ContentRegistry, item: Pick<InventoryItem, "id" | "base" | "name" | "unidentified">, opts: { gm?: boolean } = {}): string {
+  if (!item.unidentified || opts.gm) return itemName(registry, item);
+  const el = itemElement(registry, item);
+  const kind = (el && (getSetter(el, "type") || (el.type === "Weapon" ? "weapon" : el.type === "Armor" ? "armor" : ""))) || "item";
+  return `Unidentified ${kind.toLowerCase()}`;
+}
+
+/** Whether an item can be attuned right now: not while it is unidentified. */
+export function canAttune(item: Pick<InventoryItem, "unidentified">): boolean {
+  return !item.unidentified;
+}
+
 const ARMOR_GROUP = /^id_internal_armor_group_(light|medium|heavy|shield)$/;
 
 /**
