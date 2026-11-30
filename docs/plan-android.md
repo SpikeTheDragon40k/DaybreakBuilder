@@ -1,0 +1,71 @@
+# DaybreakBuilder for Android tablets: plan
+
+A tablet app for players and GMs at the table, built from the same project with Tauri 2's Android support (APK/AAB).
+Phones are out of scope: on a tablet the current interface mostly fits, so the work is touch, a few layout breakpoints
+and the platform differences. Each phase ships on its own branch and pull request, as `CONTRIBUTING.md` asks.
+
+## What carries over unchanged
+
+- **Rules engine** (`packages/engine`): pure TypeScript, no platform dependencies. Building, the sheet, Play mode,
+  encounters, the initiative tracker, the treasury, the calendar, Aurora import and export.
+- **Storage:** characters, content packs and settings live in IndexedDB and localStorage, which the Android WebView has.
+- **Campaigns:** `browserStore` in `apps/desktop/src/state/campaign.ts` keeps each campaign in IndexedDB with no file
+  system; Android uses it (as the browser build does today).
+- **Content downloads:** the Tauri HTTP plugin supports Android.
+- **PDF export and campaign zips:** `pdf-lib` and `fflate` are plain JavaScript.
+
+## What changes for tablets
+
+- **Layout.** Landscape tablets are about 1000–1400 CSS px wide: enough for today's layout. Portrait (about 800 px)
+  needs the two-column pages (Build, Equipment, campaigns, notes) to stack below a breakpoint, and the 900 px minimum
+  window width in `tauri.conf.json` doesn't apply on Android.
+- **Touch targets.** Buttons, chips, pips and the tracker's small controls (Dmg, Heal, Conc., Hidden, Legendary) at
+  44 px or more.
+- **No hover.** Link hover cards in notes (`MarkdownEditor`), glossary tooltips (`useGlossaryText`, shown as `title`
+  today) and the Equipment page's preview-on-hover become tap or long-press.
+- **Number entry.** `inputmode="numeric"` on HP, initiative, dice results and coin inputs so the numeric keypad opens.
+- **Saving files.** PDF, `.dnd5e`, campaign zip and character JSON go through the Android share sheet (Drive, mail, a
+  player's device) instead of a save dialog; `Platform.saveTextFile` / `saveBinaryFile` in
+  `apps/desktop/src/platform/index.ts` get an Android path.
+- **Images in notes.** No drag and drop: *Insert image…* (already there) with the photo picker or camera.
+- **Fog of war:** already pointer events (`components/MapView.tsx`), so a finger works.
+
+## What doesn't come to Android
+
+- **Campaign folders**, Obsidian vaults, *Open folder…* and *Show folder*: Android's scoped storage makes arbitrary
+  folders impractical. Campaigns stay in the app; zip export and import moves them between devices.
+- **The custom content folder** (`Documents/DaybreakBuilder/custom` + *Rescan*): *Import XML files…* covers it.
+- **Portable mode** and the Windows/Linux-only Rust commands (`reveal_folder`, the campaign folder commands): hidden or
+  not compiled for Android.
+
+## How players and GMs use it
+
+- **Player:** Play mode on the tablet at the table: hit points, slots, conditions and rests with large controls, dice
+  results entered on the keypad. Close to tablet-ready already; mostly touch targets.
+- **GM:** a campaign in landscape: notes, the initiative tracker and the party side by side.
+- **Player screen:** Android has no second windows, so the desktop's *Player view* becomes a full-screen *Player
+  screen* mode. On one tablet the GM toggles between their view and the player screen. With two tablets, the player
+  tablet needs the GM's live data; the app has no sync, so the simplest option is the GM tablet serving the player
+  view on the local Wi-Fi for the second tablet's browser. That is the only genuinely new piece and is decided in
+  phase 3.
+
+## Phases
+
+1. **Proof of concept** (small): `npx tauri android init`, run on a tablet with `browserStore` campaigns, list what
+   breaks. Measure parsing a large content index (about 6500 elements) and check what Tauri's dialog plugin and a
+   share plugin can do on Android.
+2. **Tablet UI** (medium): touch targets, tap instead of hover, numeric keypads, the portrait breakpoint, the share
+   sheet, the folder features hidden on Android. Checked on a real tablet in both orientations.
+3. **Player screen** (medium–large): the full-screen mode on one tablet; then, if wanted, the second tablet over local
+   Wi-Fi.
+4. **Release** (small–medium): a CI job with the Android SDK, NDK and Java that builds and signs the APK (signing key
+   as a GitHub secret) and attaches it to the GitHub release. F-Droid or the Play Store later, if wanted.
+
+Phases 1, 2 and 4 alone give a usable tablet app for players and GMs.
+
+## Open questions
+
+- Content index parsing speed and memory on a mid-range tablet (phase 1 decides whether it needs work).
+- Which share/file plugin to use on Android (Tauri's official plugins first; no new dependency without asking).
+- Whether two-tablet play (phase 3) is worth a local server, or a one-tablet toggle is enough.
+- Distribution: GitHub Releases only, or also F-Droid / the Play Store (a developer account and review).
