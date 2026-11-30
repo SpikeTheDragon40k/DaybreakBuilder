@@ -2735,6 +2735,7 @@ button.swatch.on {
 .treasury-ledger li {
   gap: 0.6rem;
   padding: 0.15rem 0;
+}
 
 /* Level-up dialog */
 .modal.levelup {
@@ -2776,6 +2777,7 @@ button.swatch.on {
 .levelup-features {
   margin: 0.3rem 0 0;
   padding-left: 1.1rem;
+}
 
 /* Player view (second window) */
 .player-view {
