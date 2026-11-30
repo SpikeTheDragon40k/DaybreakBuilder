@@ -1,3 +1,4 @@
+import { useGlossaryText } from "./glossary";
 import type { ContentRegistry, ElementDef } from "@daybreakbuilder/engine";
 import { armorKind, getSetter, getSetters, needsAttunement } from "@daybreakbuilder/engine";
 import type { ReactNode } from "react";
@@ -68,6 +69,7 @@ export function ItemDetail({
   /** Buttons shown under the title (e.g. "Add to inventory"). */
   actions?: ReactNode;
 }) {
+  const glossary = useGlossaryText();
   const units = useUnits();
   const rarity = getSetter(element, "rarity")?.trim().toLowerCase();
   const rarityClass = rarity && RARITIES.includes(rarity) ? `rarity-${rarity.replace(" ", "-")}` : "";
@@ -108,7 +110,9 @@ export function ItemDetail({
       {(props.length > 0 || attune) && (
         <ul className="chips">
           {props.map((p) => (
-            <li key={p}>{units.text(p)}</li>
+            <li key={p} title={glossary(p)}>
+              {units.text(p)}
+            </li>
           ))}
           {attune && (
             <li className="chip-accent">

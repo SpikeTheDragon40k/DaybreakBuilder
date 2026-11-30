@@ -2697,3 +2697,7 @@ button.swatch.on {
   min-width: 0;
   flex: 1 1 0;
 }
+.compendium-filters {
+  margin-top: 0.5rem;
+  gap: 0.4rem;
+}

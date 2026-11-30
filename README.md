@@ -24,13 +24,14 @@ from-scratch reimplementation of the rules engine, with a modern UI:
 * has a Play mode for using a character at the table (hit points, slots, rests, conditions, attacks);
 * gives GMs campaigns with linked Markdown notes (Obsidian-compatible), sessions, quests, random tables and
   generators, an encounter planner and an initiative tracker;
-* includes a searchable compendium of everything loaded;
+* includes a searchable compendium of everything loaded, with filters for spells, magic items and creatures, and a
+  rules glossary (conditions, weapon properties) shown where the terms appear;
 * runs as a native desktop app (Tauri) on Linux and Windows. The UI also runs in a plain browser for development.
 
 > **About content.** The app ships with the rules plumbing (`content/core`) and the
 > [System Reference Document 5.1](https://dnd.wizards.com/resources/systems-reference-document) (`content/srd`), which
 > is licensed under [CC-BY-4.0](https://creativecommons.org/licenses/by/4.0/): nine races, the twelve classes with one
-> subclass each, the Acolyte background, equipment and 315 spells, so it works out of the box. It does not ship any other
+> subclass each, the Acolyte background, equipment, 315 spells and condensed rules for the conditions and weapon properties, so it works out of the box. It does not ship any other
 > copyrighted game content. Load content you own or that is openly licensed, from an index URL or your own XML files.
 > SRD element ids match the community content, so characters stay valid when you add more sources.
 
@@ -156,6 +157,12 @@ Play), with Undo, Redo, the change history and *Close*.
    Parties made with earlier versions become campaigns automatically.
 
 Characters autosave locally. Use *Export* to get a portable `.json` file.
+
+**Compendium:** search everything loaded by name, or pick a type. Spells filter by level range, school, class, ritual
+and concentration; magic items by rarity, category and attunement; creatures by challenge rating. The last filter per
+type is remembered. **Glossary:** hover a condition in Play mode or the initiative tracker, or a weapon property on an
+item, to read its rules. Conditions and the SRD weapon properties come with the app; loaded content with the same name
+(for example 2024 rules) takes over for characters on those rules.
 
 **Units:** *Settings* (top right) → *Meters, kilograms* shows distances and weights in meters and kilograms everywhere
 (sheet, descriptions, compendium, PDF export). It uses the convention of the game's metric editions, which keeps the

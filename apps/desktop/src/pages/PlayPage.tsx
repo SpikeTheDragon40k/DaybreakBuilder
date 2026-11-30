@@ -1,3 +1,4 @@
+import { useGlossaryText } from "../components/glossary";
 import {
   CONDITIONS,
   currentHp,
@@ -371,6 +372,7 @@ function RestButtons({
 }
 
 function Conditions({ play, rules, toggle }: { play: PlayState; rules: RulesEdition; toggle: (text: string, fn: (p: PlayState) => PlayState) => void }) {
+  const glossary = useGlossaryText();
   const setExhaustion = (level: number) =>
     toggle(level === 0 ? "No longer exhausted." : `Exhaustion level ${level}.`, (p) => ({ ...p, exhaustion: level }));
   return (
@@ -384,6 +386,7 @@ function Conditions({ play, rules, toggle }: { play: PlayState; rules: RulesEdit
               key={c}
               className={`chip ${on ? "on" : ""}`}
               aria-pressed={on}
+              title={glossary(c)}
               onClick={() =>
                 toggle(on ? `No longer ${c.toLowerCase()}.` : `${c}.`, (p) => ({
                   ...p,
