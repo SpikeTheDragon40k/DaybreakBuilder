@@ -2776,4 +2776,83 @@ button.swatch.on {
 .levelup-features {
   margin: 0.3rem 0 0;
   padding-left: 1.1rem;
+
+/* Player view (second window) */
+.player-view {
+  min-height: 100vh;
+  padding: 24px;
+  background: var(--bg);
+  color: var(--text);
+  font-size: 1.3rem;
+}
+.player-view.empty {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+.player-view header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+.player-view h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+.player-view ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+.player-view li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.player-view li.current {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+.player-view li.down {
+  opacity: 0.5;
+}
+.pv-token {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 3px solid var(--muted);
+  font-weight: 700;
+  flex: none;
+}
+.pv-name {
+  flex: 1;
+  font-weight: 600;
+}
+.pv-conditions {
+  color: var(--muted);
+  font-size: 1rem;
+}
+.pv-status.bloodied {
+  color: var(--warn);
+}
+.pv-status.down {
+  color: var(--error);
+}
+.pv-status.healthy {
+  color: var(--ok);
+}
+.init-fixed {
+  display: inline-block;
+  width: 3.2rem;
+  text-align: center;
+  font-weight: 700;
 }

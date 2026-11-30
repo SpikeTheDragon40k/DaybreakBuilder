@@ -1,5 +1,7 @@
 import { useGlossaryText } from "../components/glossary";
 import {
+  addLairActions,
+  playerView,
   addMonsters,
   concentrationDc,
   CONDITIONS,
@@ -24,7 +26,9 @@ import {
   type ContentRegistry,
   type PlayState,
 } from "@daybreakbuilder/engine";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import { settings } from "../platform";
+import { openPlayerWindow, publishPlayerView } from "../state/playerView";
 import { ElementDetail } from "../components/ElementDetail";
 import { Portrait } from "../components/Portrait";
 import { DEFAULT_TOKEN_COLOR } from "../portraits";
@@ -46,6 +50,19 @@ const numberOrUndefined = (s: string) => (s.trim() === "" || !Number.isFinite(Nu
 export function inCombat(combat: Combat, name: string): boolean {
   const n = name.trim().toLowerCase();
   return combat.combatants.some((c) => c.kind === "monster" && (c.name.toLowerCase() === n || c.name.toLowerCase().startsWith(`${n} `)));
+}
+
+/** A monster's token text: its letter when there are several ("Goblin B" → B), else its initials. */
+function monsterLabel(name: string): string {
+  return (
+    / ([A-Z]{1,2})$/.exec(name)?.[1] ??
+    name
+      .split(/\s+/)
+      .filter(Boolean)
+      .slice(0, 2)
+      .map((w) => w[0].toUpperCase())
+      .join("")
+  );
 }
 
 /** Run an encounter: turn order, rounds, hit points, conditions with durations, concentration. */
@@ -86,7 +103,23 @@ export function InitiativeTracker({ party, members, registry, playOf, updatePlay
     setCombat(next);
   };
 
-  const missingInitiative = combat.combatants.filter((x) => x.initiative === null && !x.defeated);
+  const missingInitiative = combat.combatants.filter((x) => x.initiative === null && !x.defeated && x.kind !== "lair");
+  const [showHp, setShowHp] = useState(() => settings.get("playerViewShowHp", false));
+
+  // Keep the players' window (if open) in step with the tracker.
+  useEffect(() => {
+    const hpOf = (characterId: string) => {
+      const m = members.find((x) => x.id === characterId);
+      const p = playOf(characterId);
+      return m ? { current: currentHp(p ?? ({ hp: null } as PlayState), m.maxHp), max: m.maxHp } : undefined;
+    };
+    const tokens: Record<string, { label: string; color: string; portrait?: string }> = {};
+    for (const c of combat.combatants) {
+      const m = member(c);
+      tokens[c.id] = m ? { label: m.name[0]?.toUpperCase() ?? "?", color: m.tokenColor ?? DEFAULT_TOKEN_COLOR, portrait: m.portrait || undefined } : { label: monsterLabel(c.name), color: "var(--muted)" };
+    }
+    publishPlayerView({ title: party.name || "Encounter", view: playerView(combat, { showCharacterHp: showHp, characterHp: hpOf }), tokens });
+  }, [combat, members, showHp, party.name]);
   const statElement = statBlock && registry ? registry.get(statBlock) : undefined;
 
   return (
@@ -103,8 +136,21 @@ export function InitiativeTracker({ party, members, registry, playOf, updatePlay
         <button className="primary" disabled={!order.some((x) => x.initiative !== null && !x.defeated)} onClick={() => advance(nextTurn)}>
           {combat.round === 0 ? "Start encounter" : "Next turn ▶"}
         </button>
-        <button
-          className="ghost danger"
+        <button onClick={() => void openPlayerWindow()} title="A second window for the players' screen: turn order and how hurt the monsters look, no numbers">
+          Player view
+        </button>
+        <label className="check small" title="Show characters' hit points in the player view">
+          <input
+            type="checkbox"
+            checked={showHp}
+            onChange={(e) => {
+              setShowHp(e.target.checked);
+              settings.set("playerViewShowHp", e.target.checked);
+            }}
+          />
+          Character HP
+        </label>
+        <button className="ghost danger"
           disabled={!combat.combatants.length}
           onClick={() => confirm("End the encounter and clear the tracker? Characters keep their hit points.") && setCombat(newCombat())}
         >
@@ -119,6 +165,8 @@ export function InitiativeTracker({ party, members, registry, playOf, updatePlay
         onAddParty={addParty}
         onAddPlanned={addPlanned}
         onAdd={(t, count) => setCombat(addMonsters(combat, t, count, newId))}
+        hasLair={combat.combatants.some((x) => x.kind === "lair")}
+        onAddLair={() => setCombat(addLairActions(combat, newId()))}
       />
 
       {missingInitiative.length > 0 && (
@@ -144,7 +192,23 @@ export function InitiativeTracker({ party, members, registry, playOf, updatePlay
         <p className="muted">Add the party and some monsters, enter everyone's initiative, then start the encounter.</p>
       ) : (
         <ol className="initiative-list">
-          {order.map((c) => (
+          {order.map((c) =>
+            c.kind === "lair" ? (
+              <li key={c.id} className={`combatant lair ${c.id === combat.turnId ? "active" : ""}`}>
+                <div className="combatant-main">
+                  <span className="init-fixed" title="Lair actions happen on initiative 20, after anyone else on 20">
+                    20
+                  </span>
+                  <span className="monster-badge" aria-hidden>
+                    ★
+                  </span>
+                  <strong className="grow">Lair actions</strong>
+                  <button className="ghost small" aria-label="Remove lair actions" onClick={() => setCombat({ ...combat, combatants: combat.combatants.filter((x) => x.id !== c.id) })}>
+                    ✕
+                  </button>
+                </div>
+              </li>
+            ) : (
             <CombatantRow
               key={c.id}
               c={c}
@@ -157,7 +221,8 @@ export function InitiativeTracker({ party, members, registry, playOf, updatePlay
               setCombat={setCombat}
               updatePlay={updatePlay}
             />
-          ))}
+            ),
+          )}
         </ol>
       )}
 
@@ -196,6 +261,8 @@ function AddCombatants({
   onAddParty,
   onAddPlanned,
   onAdd,
+  hasLair,
+  onAddLair,
 }: {
   templates: ReturnType<typeof monsterTemplates>;
   hasPartyToAdd: boolean;
@@ -203,6 +270,8 @@ function AddCombatants({
   onAddParty: () => void;
   onAddPlanned: () => void;
   onAdd: (t: { name: string; ac: number; hp: number; initiativeBonus: number; elementId?: string }, count: number) => void;
+  hasLair: boolean;
+  onAddLair: () => void;
 }) {
   const [name, setName] = useState("");
   const [count, setCount] = useState("1");
@@ -228,6 +297,9 @@ function AddCombatants({
         </button>
         <button disabled={!hasPlanned} onClick={onAddPlanned} title="The monsters of the encounter planned in the Overview">
           Add planned monsters
+        </button>
+        <button disabled={hasLair} onClick={onAddLair} title="A turn for the lair on initiative 20 (losing ties)">
+          Add lair actions
         </button>
       </div>
       <div className="row wrap initiative-monster">
@@ -387,13 +459,7 @@ function CombatantRow({
           <Portrait src={member.portrait} name={member.name} size={36} ring={member.tokenColor ?? DEFAULT_TOKEN_COLOR} />
         ) : (
           <span className="monster-badge" aria-hidden>
-            {/ ([A-Z]{1,2})$/.exec(c.name)?.[1] ??
-              c.name
-                .split(/\s+/)
-                .filter(Boolean)
-                .slice(0, 2)
-                .map((w) => w[0].toUpperCase())
-                .join("")}
+            {monsterLabel(c.name)}
           </span>
         )}
         <div className="combatant-name">
@@ -449,6 +515,12 @@ function CombatantRow({
           <input type="checkbox" checked={c.concentrating} onChange={(e) => set((x) => ({ ...x, concentrating: e.target.checked }))} />
           Conc.
         </label>
+        {c.kind === "monster" && (
+          <label className="check small" title="Keep it off the player view until it's revealed">
+            <input type="checkbox" checked={!!c.hidden} onChange={(e) => set((x) => ({ ...x, hidden: e.target.checked || undefined }))} />
+            Hidden
+          </label>
+        )}
         {c.kind === "monster" && (
           <label className="check small" title="Out of the fight (skipped in the turn order)">
             <input type="checkbox" checked={c.defeated} onChange={(e) => set((x) => ({ ...x, defeated: e.target.checked }))} />

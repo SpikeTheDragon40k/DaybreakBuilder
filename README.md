@@ -158,6 +158,11 @@ Play), with Undo, Redo, the change history and *Close*.
      members left out; what doesn't divide stays in the purse. A ledger records every change, with the session it
      belongs to; deposits, withdrawals, finds and identifications can be undone. Players see an unidentified item as
      "Unidentified ring" (on the sheet and the PDF too) and can't attune to it until it's identified.
+     *Add lair actions* gives the lair a turn on initiative 20 (after anyone else on 20). **Player view** opens a second
+     window for the players' screen (a second desktop window, or a browser popup): the turn order, the round and whose
+     turn it is, with monsters shown as *Healthy*, *Bloodied* (half hit points or less) or *Down*, never their numbers.
+     Tick *Hidden* on a monster to keep it off that screen until it's revealed, and *Character HP* to show the
+     characters' hit points there. It follows the tracker as you play.
 
    In the desktop app each campaign is a **folder of Markdown files** (in `Documents/DaybreakBuilder/Campaigns`, or
    in the portable data folder): `Notes/`, `Sessions/` and `Quests/` hold one `.md` file per note, with the type,
