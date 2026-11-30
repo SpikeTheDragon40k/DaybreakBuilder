@@ -101,6 +101,16 @@ Phases run in this order; the release CI phase comes last, after the player scre
   now also calls listeners in the same page (a BroadcastChannel never delivers to its sender).
 - Two tablets over local Wi-Fi is not built: the one-tablet toggle comes first; add the server only if it's missed.
 
+## Phase 4 notes
+
+- `release.yml` has an Android job: Java 17, the SDK and NDK 27.2, a signed universal APK attached to the release as
+  `DaybreakBuilder_X.Y.Z_android.apk` (and covered by SHA256SUMS.txt).
+- Signing uses three repository secrets: `ANDROID_KEY_BASE64` (a `.jks` keystore, base64), `ANDROID_KEY_ALIAS`
+  and `ANDROID_KEY_PASSWORD` (store and key share it). Without them the release fails. Keep the keystore safe:
+  Android only installs updates signed with the same key.
+- `gen/android/app/build.gradle.kts` signs release builds when `keystore.properties` exists (gitignored); local
+  release builds without it stay unsigned.
+
 ## Open questions
 
 - Content index parsing speed and memory on a mid-range tablet (phase 1 decides whether it needs work).

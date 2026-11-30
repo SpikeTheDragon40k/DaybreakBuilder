@@ -8,7 +8,8 @@ name: Release
 # Either way: tests run, a draft GitHub release is created with generated notes, Linux
 # (.deb, .rpm, .AppImage) and Windows (.msi, .exe) installers plus a portable Windows .exe
 # (no install, data kept next to it) are built and attached together with SHA256SUMS.txt,
-# and the release is published.
+# and the release is published. The Android tablet APK is signed with the ANDROID_KEY_BASE64
+# (a base64 .jks keystore), ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD secrets.
 
 on:
   workflow_dispatch:
@@ -166,9 +167,65 @@ jobs:
             "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID/assets?name=$name" \
             --input "$name" --jq .browser_download_url
 
+  android:
+    name: Build (Android)
+    needs: prepare
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: ${{ needs.prepare.outputs.tag }}
+      - uses: actions/setup-node@v5
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+          cache: npm
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: android-actions/setup-android@v3
+      - name: Install the NDK
+        run: |
+          sdkmanager --install "ndk;27.2.12479018"
+          echo "NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: apps/desktop/src-tauri
+      - run: npm ci
+      - name: Write the signing key
+        env:
+          ANDROID_KEY_BASE64: ${{ secrets.ANDROID_KEY_BASE64 }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$ANDROID_KEY_BASE64" ]; then
+            echo "::error::Set the ANDROID_KEY_BASE64, ANDROID_KEY_ALIAS and ANDROID_KEY_PASSWORD secrets"
+            exit 1
+          fi
+          echo "$ANDROID_KEY_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+          printf 'storeFile=%s\nkeyAlias=%s\npassword=%s\n' "$RUNNER_TEMP/release.jks" "$ANDROID_KEY_ALIAS" "$ANDROID_KEY_PASSWORD" \
+            > apps/desktop/src-tauri/gen/android/keystore.properties
+      - name: Build the APK
+        working-directory: apps/desktop
+        run: npx tauri android build --apk
+      - name: Attach the APK to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_ID: ${{ needs.prepare.outputs.release_id }}
+          TAG: ${{ needs.prepare.outputs.tag }}
+        run: |
+          name="DaybreakBuilder_${TAG#v}_android.apk"
+          cp apps/desktop/src-tauri/gen/android/app/build/outputs/apk/universal/release/app-universal-release.apk "$name"
+          gh api -X POST -H "Content-Type: application/vnd.android.package-archive" \
+            "https://uploads.github.com/repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID/assets?name=$name" \
+            --input "$name" --jq .browser_download_url
+
   publish:
     name: Checksums and publish
-    needs: [prepare, build]
+    needs: [prepare, build, android]
     runs-on: ubuntu-latest
     steps:
       - name: Add SHA256SUMS.txt and publish the release
@@ -190,7 +247,7 @@ jobs:
 
   cleanup:
     name: Delete draft on failure
-    needs: [prepare, build, publish]
+    needs: [prepare, build, android, publish]
     if: failure() && needs.prepare.outputs.release_id != ''
     runs-on: ubuntu-latest
     steps:
