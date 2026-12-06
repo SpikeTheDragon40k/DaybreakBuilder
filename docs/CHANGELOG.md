@@ -9,6 +9,9 @@ are at the end.
 - **No more duplicate picks** in multi-slot choices: "choose three tools" (or skills, instruments, cantrips…) no longer
   lets the same option fill two slots; what another slot holds shows as *Already chosen*. Elements marked
   `allow duplicate` (repeatable feats) still can. Reported by Dario.
+- **Backgrounds by ability score**: the background picker and the Compendium filter 2024 backgrounds by the ability
+  score they raise (*Raises Intelligence*), and the picker shows each background's three abilities. Suggested by
+  Dario.
 
 ## 2.5.1
 

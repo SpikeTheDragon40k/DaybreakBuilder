@@ -1,4 +1,4 @@
-import { featCategory, FEAT_CATEGORIES, type ContentRegistry, type ElementDef, type SelectionOption } from "@daybreakbuilder/engine";
+import { ABILITIES, backgroundAbilities, featCategory, FEAT_CATEGORIES, type Ability, type ContentRegistry, type ElementDef, type SelectionOption } from "@daybreakbuilder/engine";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ElementDetail } from "./ElementDetail";
 
@@ -30,6 +30,10 @@ export function Picker({ title, options, current, registry, onPick, onClose, all
   const [source, setSource] = useState("");
   const categories = useMemo(() => FEAT_CATEGORIES.filter((c) => options.some((o) => featCategory(o.element) === c)), [options]);
   const [category, setCategory] = useState("");
+  // Backgrounds (2024 rules) list the ability scores they increase: filter by one.
+  const abilitiesOf = useMemo(() => new Map(options.map((o) => [o.element.id, o.element.type === "Background" ? backgroundAbilities(o.element) : []])), [options]);
+  const abilities = useMemo(() => ABILITIES.filter((a) => [...abilitiesOf.values()].some((l) => l.includes(a))), [abilitiesOf]);
+  const [ability, setAbility] = useState<Ability | "">("");
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -37,9 +41,10 @@ export function Picker({ title, options, current, registry, onPick, onClose, all
       .filter((o) => showUnavailable || o.available || o.element.id === current)
       .filter((o) => !source || o.element.source === source)
       .filter((o) => !category || featCategory(o.element) === category)
+      .filter((o) => !ability || abilitiesOf.get(o.element.id)?.includes(ability))
       .filter((o) => !q || o.element.name.toLowerCase().includes(q))
       .sort((a, b) => Number(b.available) - Number(a.available) || a.element.name.localeCompare(b.element.name));
-  }, [options, query, showUnavailable, source, category, current]);
+  }, [options, query, showUnavailable, source, category, ability, abilitiesOf, current]);
 
   const unavailableCount = options.filter((o) => !o.available).length;
 
@@ -74,6 +79,16 @@ export function Picker({ title, options, current, registry, onPick, onClose, all
               ))}
             </select>
           )}
+          {abilities.length > 0 && (
+            <select value={ability} onChange={(e) => setAbility(e.target.value as Ability | "")} aria-label="Ability score">
+              <option value="">Any ability score</option>
+              {abilities.map((a) => (
+                <option key={a} value={a}>
+                  Raises {cap(a)}
+                </option>
+              ))}
+            </select>
+          )}
           {unavailableCount > 0 && (
             <label className="check">
               <input type="checkbox" checked={showUnavailable} onChange={(e) => setShowUnavailable(e.target.checked)} />
@@ -93,7 +108,9 @@ export function Picker({ title, options, current, registry, onPick, onClose, all
                 onDoubleClick={() => o.available && onPick(o.element.id)}
               >
                 <span className="name">{o.element.name}</span>
-                <span className="muted small">{o.reason ?? [featCategory(o.element), o.element.source].filter(Boolean).join(" · ")}</span>
+                <span className="muted small">
+                  {o.reason ?? [featCategory(o.element), abilityList(abilitiesOf.get(o.element.id)), o.element.source].filter(Boolean).join(" · ")}
+                </span>
               </li>
             ))}
           </ul>
@@ -120,4 +137,11 @@ export function Picker({ title, options, current, registry, onPick, onClose, all
       </div>
     </div>
   );
+}
+
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
+
+/** "Int, Wis, Cha" for a background's ability scores. */
+function abilityList(list: Ability[] | undefined): string {
+  return list?.length ? list.map((a) => cap(a.slice(0, 3))).join(", ") : "";
 }

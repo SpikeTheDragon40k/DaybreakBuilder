@@ -125,6 +125,8 @@ Play), with Undo, Redo, the change history and *Close*.
    you can also drop XML files into `Documents/DaybreakBuilder/custom` (like Aurora's custom folder) and press *Rescan*.
 2. **Characters** → *New character* (or *Import…* an Aurora `.dnd5e` file).
 3. **Build**: choose class and levels, ability scores, and work through the choices. Red dots mark open choices.
+   The choice lists can be searched and filtered by source; the background list also by the ability score a 2024
+   background raises (*Raises Intelligence*), and each background shows its three abilities.
    Click the portrait square next to the name to pick a portrait from the built-in gallery or from an image file;
    for an image, drag and zoom to choose the square to keep (*Adjust crop…* changes it later). The portrait is saved
    inside the character and shows on the character list, the sheet and the PDF; portraits in imported Aurora files
@@ -217,7 +219,8 @@ Characters autosave locally. Use *Export* to get a portable `.json` file, or *Au
 character file (`.dnd5e`) that Aurora, and DaybreakBuilder's own *Import…*, can open.
 
 **Compendium:** search everything loaded by name, or pick a type. Spells filter by level range, school, class, ritual
-and concentration; magic items by rarity, category and attunement; creatures by challenge rating. The last filter per
+and concentration; magic items by rarity, category and attunement; creatures by challenge rating; backgrounds by the
+ability score they raise. The last filter per
 type is remembered. **Glossary:** hover a condition in Play mode or the initiative tracker, or a weapon property on an
 item, to read its rules, when the loaded content defines them (as rules or weapon properties). With both a 2014 and
 a 2024 version loaded, the one for the character's rules is shown.
