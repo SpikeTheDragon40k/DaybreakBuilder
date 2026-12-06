@@ -6,6 +6,7 @@ import {
   damageRoll,
   damageTotal,
   exhaustionPenalty,
+  featureTiming,
   gainTempHp,
   heal,
   hitDiceLeft,
@@ -14,6 +15,7 @@ import {
   newCharacter,
   newPlayState,
   playResources,
+  playSpells,
   resolveAttack,
   resolveCharacter,
   selectionKey,
@@ -176,5 +178,54 @@ describe("play mode", () => {
     expect(loaded.play).toMatchObject({ hp: 7, tempHp: 0, conditions: [] });
     expect(loadCharacterJson(JSON.parse(JSON.stringify(newCharacter()))).play).toBeUndefined();
     expect(loadCharacterJson({ ...s, play: { hp: 4, exhaustion: 9 } }).play).toMatchObject({ hp: 4, exhaustion: 6, log: [] });
+  });
+});
+
+describe("play reference", () => {
+  it("sorts features by when they're used", () => {
+    expect(featureTiming("Bonus Action")).toBe("bonus");
+    expect(featureTiming("Reaction")).toBe("reaction");
+    expect(featureTiming("Action")).toBe("action");
+    expect(featureTiming("Attack Action")).toBe("action");
+    expect(featureTiming("Attack")).toBe("action");
+    expect(featureTiming("Search")).toBe("other");
+    expect(featureTiming(undefined)).toBe("other");
+  });
+
+  const row = (name: string, dc: number, spells: [string, number, boolean, boolean?][]) => ({
+    name,
+    dc,
+    attack: dc - 8,
+    spells: spells.map(([id, level, prepared, alwaysPrepared]) => ({ id, name: id.replace("ID_", ""), level, prepared, alwaysPrepared: alwaysPrepared ?? false })),
+  });
+
+  it("lists cantrips and prepared spells by level", () => {
+    const levels = playSpells({
+      spellcasting: [
+        row("Wizard", 14, [
+          ["ID_SHIELD", 1, true],
+          ["ID_FIRE_BOLT", 0, true, true],
+          ["ID_SLEEP", 1, false],
+          ["ID_MISTY_STEP", 2, true],
+          ["ID_DETECT_MAGIC", 1, true],
+        ]),
+      ],
+    } as never);
+    expect(levels.map((l) => [l.level, l.spells.map((s) => s.name)])).toEqual([
+      [0, ["FIRE_BOLT"]],
+      [1, ["DETECT_MAGIC", "SHIELD"]],
+      [2, ["MISTY_STEP"]],
+    ]);
+    expect(levels[1].spells[0]).toMatchObject({ className: "Wizard", dc: 14, attack: 6 });
+  });
+
+  it("keeps each class's copy of a shared spell, with its own DC", () => {
+    const levels = playSpells({
+      spellcasting: [row("Cleric", 13, [["ID_DETECT_MAGIC", 1, true]]), row("Wizard", 15, [["ID_DETECT_MAGIC", 1, true], ["ID_DETECT_MAGIC", 1, true]])],
+    } as never);
+    expect(levels[0].spells.map((s) => [s.className, s.dc])).toEqual([
+      ["Cleric", 13],
+      ["Wizard", 15],
+    ]);
   });
 });

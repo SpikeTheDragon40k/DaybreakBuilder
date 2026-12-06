@@ -147,7 +147,10 @@ Play), with Undo, Redo, the change history and *Close*.
    Inspiration. *Short Rest* spends hit dice and restores Short Rest uses and Pact Magic slots; *Long Rest* restores
    everything. Dice are rolled for real: pick a weapon, enter the d20 you rolled (and the target's AC if you know it),
    then the damage dice; the app adds the bonuses and handles critical hits. Everything goes into a session log, is
-   saved with the character and can be undone.
+   saved with the character and can be undone. The character's reference is on the same page, so you don't need the
+   Sheet at the table: ability scores and saving throws, all skills with passive scores (Exhaustion's 2024 penalty
+   included), and *Features & spells*: features searchable and filtered by action, bonus action or reaction, and the
+   prepared spells by level, each one opening its full description. Each section folds away and stays folded.
 9. **Campaigns** (for GMs): a campaign keeps the party, notes, a session log and quests together.
    * **Notes** are Markdown with live formatting: headings, bold, lists and checkboxes render as you type, and a line
      shows its raw Markdown only while you edit it. Type `[[` to link another note, a party character or anything in

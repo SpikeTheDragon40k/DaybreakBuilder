@@ -328,3 +328,59 @@ export function damageTotal(attack: AttackRow, rolled: number, opts: { versatile
   const { dice, bonus } = damageRoll(attack, opts);
   return Math.max(0, (dice ? rolled : 0) + bonus);
 }
+
+// ---------------------------------------------------------------------------
+// Reference at the table: features by when they're used, spells by level
+
+export type FeatureTiming = "action" | "bonus" | "reaction" | "other";
+
+/**
+ * When a feature is used, from its sheet `action` text. Content writes "Action",
+ * "Bonus Action", "Reaction", "Attack", "Attack Action" and a few one-offs.
+ */
+export function featureTiming(action?: string): FeatureTiming {
+  const a = (action ?? "").toLowerCase();
+  if (!a) return "other";
+  if (a.includes("bonus")) return "bonus";
+  if (a.includes("reaction")) return "reaction";
+  if (/\b(action|attack)\b/.test(a)) return "action";
+  return "other";
+}
+
+export interface PlaySpell {
+  id: string;
+  name: string;
+  /** Spellcasting class (the sheet row's name). */
+  className: string;
+  dc: number;
+  attack: number;
+  alwaysPrepared: boolean;
+}
+
+export interface PlaySpellLevel {
+  /** 0 = cantrips. */
+  level: number;
+  spells: PlaySpell[];
+}
+
+/**
+ * The spells a character can cast right now: cantrips and prepared (or known,
+ * or always prepared) spells of every spellcasting class, grouped by level and
+ * sorted by name. A spell two classes both have is listed once per class, since
+ * the DC and attack bonus can differ.
+ */
+export function playSpells(sheet: Pick<CharacterSheet, "spellcasting">): PlaySpellLevel[] {
+  const byLevel = new Map<number, PlaySpell[]>();
+  for (const row of sheet.spellcasting) {
+    for (const sp of row.spells) {
+      if (!sp.prepared) continue;
+      const list = byLevel.get(sp.level) ?? [];
+      if (list.some((x) => x.id === sp.id && x.className === row.name)) continue;
+      list.push({ id: sp.id, name: sp.name, className: row.name, dc: row.dc, attack: row.attack, alwaysPrepared: sp.alwaysPrepared });
+      byLevel.set(sp.level, list);
+    }
+  }
+  return [...byLevel.entries()]
+    .sort((a, b) => a[0] - b[0])
+    .map(([level, spells]) => ({ level, spells: spells.sort((a, b) => a.name.localeCompare(b.name) || a.className.localeCompare(b.className)) }));
+}
