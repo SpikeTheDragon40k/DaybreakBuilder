@@ -4,9 +4,9 @@ Everything DaybreakBuilder has gained, release by release, with the pull request
 The planned work is in [SUGGESTIONS.md](SUGGESTIONS.md); the content changes made in the separate content repository
 are at the end.
 
-## Unreleased
+## 2.5.3
 
-- **Play mode reference**: ability scores and saving throws, all skills with passive scores, and a *Features & spells*
+- **Play mode reference** (#72): ability scores and saving throws, all skills with passive scores, and a *Features & spells*
   box (features searchable and filtered by action, bonus action or reaction; prepared spells by level with their full
   description) right on the Play page, so the Sheet isn't needed at the table. The 2024 Exhaustion penalty is included
   in saves and skills, and every new section can be folded away.
