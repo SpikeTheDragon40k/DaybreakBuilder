@@ -1,0 +1,91 @@
+name: itch.io
+
+# Uploads a published GitHub release's downloads to the itch.io page with butler.
+# Runs after a successful Release, or by hand: Actions → itch.io → Run workflow (tag, e.g. v2.5.3).
+#
+# Setup (once): an itch.io API key (itch.io → Settings → API keys) as the repository secret
+# BUTLER_API_KEY, and the page as the repository variable ITCH_TARGET ("username/daybreakbuilder",
+# from https://username.itch.io/daybreakbuilder). Without them the job only says what's missing.
+
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to upload, e.g. v2.5.3 (empty = latest release)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: itch
+  cancel-in-progress: false
+
+jobs:
+  upload:
+    name: Upload to itch.io
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BUTLER_API_KEY: ${{ secrets.BUTLER_API_KEY }}
+      ITCH_TARGET: ${{ vars.ITCH_TARGET }}
+    steps:
+      - name: Check the setup
+        id: setup
+        run: |
+          if [ -z "$BUTLER_API_KEY" ] || [ -z "$ITCH_TARGET" ]; then
+            echo "::warning::Skipping itch.io: set the BUTLER_API_KEY secret and the ITCH_TARGET variable (username/daybreakbuilder)."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Find the release
+        if: steps.setup.outputs.ready == 'true'
+        id: release
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+          RUN_BRANCH: ${{ github.event.workflow_run.head_branch }}
+        run: |
+          tag="$INPUT_TAG"
+          if [ -z "$tag" ] && [[ "$RUN_BRANCH" =~ ^v[0-9]+\.[0-9]+\.[0-9]+ ]]; then tag="$RUN_BRANCH"; fi
+          if [ -z "$tag" ]; then tag=$(gh release view --repo "$GITHUB_REPOSITORY" --json tagName --jq .tagName); fi
+          echo "Uploading $tag"
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=${tag#v}" >> "$GITHUB_OUTPUT"
+
+      - name: Download the release files
+        if: steps.setup.outputs.ready == 'true'
+        env:
+          TAG: ${{ steps.release.outputs.tag }}
+        run: |
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --dir dist \
+            --pattern '*_x64-setup.exe' --pattern '*_x64_portable.exe' \
+            --pattern '*_amd64.AppImage' --pattern '*_android.apk'
+          ls -l dist
+
+      - name: Install butler
+        if: steps.setup.outputs.ready == 'true'
+        run: |
+          curl -sSfL -o butler.zip https://broth.itch.zone/butler/linux-amd64/LATEST/archive/default
+          unzip -q butler.zip -d butler
+          chmod +x butler/butler
+          echo "$PWD/butler" >> "$GITHUB_PATH"
+          ./butler/butler -V
+
+      - name: Push to itch.io
+        if: steps.setup.outputs.ready == 'true'
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          # One channel per download; itch.io tags the platform from the channel name.
+          push() { butler push "$1" "$ITCH_TARGET:$2" --userversion "$VERSION"; }
+          push dist/*_x64-setup.exe windows-installer
+          push dist/*_x64_portable.exe windows-portable
+          push dist/*_amd64.AppImage linux
+          push dist/*_android.apk android

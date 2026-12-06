@@ -57,7 +57,8 @@ generators, the party overview, encounter planner, initiative tracker with a pla
 
 `node scripts/version.mjs X.Y.Z` (sets every version file; beta versions are numeric, `2.1.0-3`, because MSI rejects
 `-beta.N`), merge to `main`, then push the tag `vX.Y.Z`: the Release workflow builds deb, rpm, AppImage, msi, setup
-and portable exe and the Android APK, with checksums. `windows-portable.yml` rebuilds only the portable exe by hand.
+and portable exe and the Android APK, with checksums. `windows-portable.yml` rebuilds only the portable exe by hand. After a successful Release, `itch.yml` uploads
+the downloads to itch.io with butler (secret `BUTLER_API_KEY`, variable `ITCH_TARGET`; can be run by hand for a tag).
 The owner builds on Arch Linux too (README *Releasing* has the packages and `NO_STRIP=true` for the AppImage).
 
 ## Decisions
