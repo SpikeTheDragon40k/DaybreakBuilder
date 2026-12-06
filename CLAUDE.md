@@ -69,4 +69,9 @@ The owner builds on Arch Linux too (README *Releasing* has the packages and `NO_
   calendar). Browser and Android keep campaigns in IndexedDB.
 - Monsters in the tracker are lettered *Goblin A, B, C* to match minis at the table.
 - Metric units keep the 5-foot grid (5 ft = 1.5 m, 1 lb = 0.5 kg); content stays in feet.
+- **Windows builds: GitHub releases only, unsigned** (decided 2026-12). No code-signing certificate (Azure Artifact
+  Signing is closed to individuals outside the US/Canada; SignPath and paid certificates were declined), and no
+  Microsoft Store, winget, Scoop or Chocolatey for now. SmartScreen's warning stays; the README and site explain
+  *More info → Run anyway*. Don't propose these again unless the owner asks; revisit once the project is better known
+  (about 100 stars or hundreds of Windows downloads per release). Research notes: `docs/SUGGESTIONS.md`, *Not planned*.
 - The owner talks to Claude in English and Italian; answers in English with plain words, short summaries.

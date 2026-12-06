@@ -60,3 +60,18 @@ Follow-ups from the navigation review (1.3.5):
 ## Not planned
 
 - **Dice roller:** players roll real dice; Play mode only asks for the result.
+- **Windows code signing and other Windows channels (for now):** Windows builds stay on GitHub releases, unsigned, so
+  SmartScreen shows *Windows protected your PC* until users choose *More info → Run anyway*. Revisit when the project
+  is better known (about 100 GitHub stars, or hundreds of Windows downloads per release). What was found (2026-12):
+  * Azure Artifact Signing (from $9.99/month) only accepts individual developers in the US or Canada.
+  * SignPath Foundation signs open-source projects for free, but the publisher shown is "SignPath Foundation", the
+    project needs some reputation, and each release needs manual approval.
+  * Certum's Open Source certificate is about €49/year in the owner's name; signing it from GitHub Actions is
+    unofficial.
+  * No certificate (OV or EV) removes the warning on day one: SmartScreen reputation builds over weeks and hundreds of
+    installs.
+  * Free channels that skip the warning: winget and Scoop (unsigned packages accepted; Scoop's official Extras
+    bucket wants about 100 stars), and the Microsoft Store (free individual account; Microsoft signs MSIX packages, but
+    Tauri builds only MSI/EXE).
+  * If signing is added later, it plugs into `bundle.windows.signCommand` in `tauri.conf.json`; the portable exe needs
+    its own signing step because Tauri restores the unsigned exe after bundling.
