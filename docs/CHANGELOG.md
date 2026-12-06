@@ -4,6 +4,12 @@ Everything DaybreakBuilder has gained, release by release, with the pull request
 The planned work is in [SUGGESTIONS.md](SUGGESTIONS.md); the content changes made in the separate content repository
 are at the end.
 
+## Unreleased
+
+- **No more duplicate picks** in multi-slot choices: "choose three tools" (or skills, instruments, cantrips…) no longer
+  lets the same option fill two slots; what another slot holds shows as *Already chosen*. Elements marked
+  `allow duplicate` (repeatable feats) still can. Reported by Dario.
+
 ## 2.5.1
 
 - **Multiclass spellcasting grant** (#66): the built-in rules define `ID_INTERNAL_GRANTS_MULTICLASS_SPELLCASTING`, which
