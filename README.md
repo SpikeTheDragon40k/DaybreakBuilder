@@ -300,6 +300,12 @@ GitHub Actions runs two workflows on their own:
 *Windows portable build* (`.github/workflows/windows-portable.yml`) is still there for rebuilding only the portable exe
 by hand.
 
+* **itch.io** (`.github/workflows/itch.yml`): after a successful *Release* it uploads the Windows setup and portable
+  exe, the AppImage and the APK to the itch.io page with butler, one channel each (`windows-installer`,
+  `windows-portable`, `linux`, `android`). It needs the repository secret `BUTLER_API_KEY` (itch.io → Settings → API
+  keys) and the repository variable `ITCH_TARGET` (`username/daybreakbuilder`); without them it only warns. To upload
+  an existing release: Actions → *itch.io* → *Run workflow* with the tag.
+
 To release:
 
 1. `node scripts/version.mjs X.Y.Z` (sets every version file; `node scripts/version.mjs` alone prints the version and
