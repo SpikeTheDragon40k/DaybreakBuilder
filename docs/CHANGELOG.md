@@ -4,12 +4,12 @@ Everything DaybreakBuilder has gained, release by release, with the pull request
 The planned work is in [SUGGESTIONS.md](SUGGESTIONS.md); the content changes made in the separate content repository
 are at the end.
 
-## Unreleased
+## 2.5.2
 
-- **No more duplicate picks** in multi-slot choices: "choose three tools" (or skills, instruments, cantrips…) no longer
+- **No more duplicate picks** (#68) in multi-slot choices: "choose three tools" (or skills, instruments, cantrips…) no longer
   lets the same option fill two slots; what another slot holds shows as *Already chosen*. Elements marked
   `allow duplicate` (repeatable feats) still can. Reported by Dario.
-- **Backgrounds by ability score**: the background picker and the Compendium filter 2024 backgrounds by the ability
+- **Backgrounds by ability score** (#69): the background picker and the Compendium filter 2024 backgrounds by the ability
   score they raise (*Raises Intelligence*), and the picker shows each background's three abilities. Suggested by
   Dario.
 
