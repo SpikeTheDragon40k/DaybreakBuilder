@@ -162,7 +162,7 @@ export function SelectionRow({ point }: { point: SelectionPoint }) {
   const units = useUnits();
   const rule = point.rule;
   const options = useMemo(
-    () => (slot !== null ? distinctOptions(selectionOptions(resolved, point), point, point.chosen[slot]) : []),
+    () => (slot !== null ? distinctOptions(selectionOptions(resolved, point, slot), point, point.chosen[slot]) : []),
     [slot, resolved, point],
   );
   const missing = point.chosen.filter((c) => c === null).length;

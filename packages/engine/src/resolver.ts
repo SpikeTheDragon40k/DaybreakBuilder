@@ -655,8 +655,13 @@ export interface SelectionOption {
   reason?: string;
 }
 
-/** Candidates for a select rule, with availability. */
-export function selectionOptions(rc: ResolvedCharacter, point: SelectionPoint): SelectionOption[] {
+/**
+ * Candidates for a select rule, with availability. With `slot`, the options for
+ * that one slot of a multi-pick choice ("choose three tools"): what another slot
+ * of the same choice already holds counts as taken, so the same thing can't fill
+ * two slots (unless the element allows duplicates).
+ */
+export function selectionOptions(rc: ResolvedCharacter, point: SelectionPoint, slot?: number): SelectionOption[] {
   const { registry } = rc;
   const rule = point.rule;
   if (rule.type === "List") return [];
@@ -665,6 +670,8 @@ export function selectionOptions(rc: ResolvedCharacter, point: SelectionPoint): 
   const has = (id: string) => (rc.ids.get(id) ?? 0) > 0;
   const gainedAt = levelWhenGained(rc, point);
   const out: SelectionOption[] = [];
+  // Picks that belong to the slot being filled: the whole choice, or just the one slot.
+  const mine = slot === undefined ? point.chosen : [point.chosen[slot] ?? null];
   // A 2014 element already on the character (such as a 2014 Elf) keeps its own 2014 options,
   // and a select that lists its options by id offers exactly those.
   let legacyOwner = rule.supports !== undefined && isIdRange(rule.supports);
@@ -694,7 +701,7 @@ export function selectionOptions(rc: ResolvedCharacter, point: SelectionPoint): 
         reason = el.prerequisite ? `Requires ${el.prerequisite}` : "Requirements not met";
       }
     }
-    if (available && !allowsDuplicate(el) && has(el.id) && !point.chosen.includes(el.id)) {
+    if (available && !allowsDuplicate(el) && has(el.id) && !mine.includes(el.id)) {
       available = false;
       reason = "Already chosen";
     }
