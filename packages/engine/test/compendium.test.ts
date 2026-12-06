@@ -1,5 +1,5 @@
 import { beforeAll, describe, expect, it } from "vitest";
-import { compendiumFacets, ContentRegistry, facetValues, filterElements, glossaryEntry, matchesFilter } from "../src/index.js";
+import { backgroundAbilities, compendiumFacets, ContentRegistry, facetValues, filterElements, glossaryEntry, matchesFilter } from "../src/index.js";
 import { coreDir, loadDirs, srdDir } from "./helpers.js";
 
 const FIXTURE = `<elements>
@@ -86,5 +86,37 @@ describe("glossary", () => {
     const registry = load(FIXTURE);
     expect(glossaryEntry(registry, "Grappled", "2024")?.id).toBe("ID_TEST24_GRAPPLED");
     expect(glossaryEntry(registry, "Grappled", "2014")?.id).toBe("ID_TEST14_GRAPPLED");
+  });
+});
+
+describe("background ability scores", () => {
+  const xml = `<elements>
+<element name="Sage" type="Background" source="Test 2024" id="ID_TEST_BACKGROUND_SAGE"><rules>
+  <grant type="Ability Score Improvement" id="ID_INTERNAL_ABILITY_SCORE_IMPROVEMENT_COMBINATION_CON_INT_WIS" />
+  <grant type="Feat" id="ID_TEST_FEAT" />
+</rules></element>
+<element name="Odd" type="Background" source="Test 2024" id="ID_TEST_BACKGROUND_ODD"><rules>
+  <grant type="Ability Score Improvement" id="ID_INTERNAL_ABILITY_SCORE_IMPROVEMENT_COMBINATION_STR_WIS_CHA_" />
+</rules></element>
+<element name="Old" type="Background" source="Test 2014" id="ID_TEST_BACKGROUND_OLD"><rules>
+  <grant type="Proficiency" id="ID_PROFICIENCY_SKILL_HISTORY" />
+</rules></element>
+</elements>`;
+  const reg = new ContentRegistry();
+  reg.addXml(xml, "bg.xml");
+  reg.finalize();
+  const [sage, odd, old] = ["ID_TEST_BACKGROUND_SAGE", "ID_TEST_BACKGROUND_ODD", "ID_TEST_BACKGROUND_OLD"].map((id) => reg.get(id)!);
+
+  it("reads the ability scores from the combination grant", () => {
+    expect(backgroundAbilities(sage)).toEqual(["constitution", "intelligence", "wisdom"]);
+    expect(backgroundAbilities(odd)).toEqual(["strength", "wisdom", "charisma"]);
+    expect(backgroundAbilities(old)).toEqual([]);
+    expect(compendiumFacets(sage).abilities).toEqual(["constitution", "intelligence", "wisdom"]);
+  });
+
+  it("filters backgrounds by an ability score", () => {
+    expect(filterElements([sage, odd, old], { ability: "intelligence" }).map((e) => e.name)).toEqual(["Sage"]);
+    expect(filterElements([sage, odd, old], { ability: "wisdom" }).map((e) => e.name)).toEqual(["Sage", "Odd"]);
+    expect(filterElements([sage, odd, old], {}).length).toBe(3);
   });
 });

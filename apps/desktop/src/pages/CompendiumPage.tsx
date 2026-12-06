@@ -1,4 +1,4 @@
-import { CHALLENGE_RATINGS, compendiumFacets, facetValues, featCategory, matchesFilter, type CompendiumFilter, type ElementDef } from "@daybreakbuilder/engine";
+import { ABILITIES, CHALLENGE_RATINGS, compendiumFacets, facetValues, featCategory, matchesFilter, type Ability, type CompendiumFilter, type ElementDef } from "@daybreakbuilder/engine";
 import { useEffect, useMemo, useState } from "react";
 import { ElementDetail } from "../components/ElementDetail";
 import { settings } from "../platform";
@@ -44,6 +44,7 @@ export function CompendiumPage() {
   const active = Object.values(filter).some((v) => v !== undefined && v !== "");
   const isCreature = type === "Companion" || type === "Information";
   const hasCr = isCreature && ofType.some((el) => compendiumFacets(el).challenge);
+  const hasAbilities = type === "Background" && ofType.some((el) => compendiumFacets(el).abilities?.length);
   const select = (label: string, value: string | undefined, values: string[], set: (v: string | undefined) => void, show = (v: string) => v) => (
     <select value={value ?? ""} aria-label={label} onChange={(e) => set(e.target.value || undefined)}>
       <option value="">{label}: any</option>
@@ -77,7 +78,7 @@ export function CompendiumPage() {
             ))}
           </select>
         </div>
-        {(type === "Spell" || type === "Magic Item" || hasCr) && (
+        {(type === "Spell" || type === "Magic Item" || hasCr || hasAbilities) && (
           <div className="row wrap compendium-filters">
             {type === "Spell" && (
               <>
@@ -96,6 +97,14 @@ export function CompendiumPage() {
                 {yesNo("Attunement", filter.attunement, (attunement) => setFilter({ attunement }))}
               </>
             )}
+            {hasAbilities &&
+              select(
+                "Raises",
+                filter.ability,
+                ABILITIES.filter((a) => ofType.some((el) => compendiumFacets(el).abilities?.includes(a))),
+                (v) => setFilter({ ability: v as Ability | undefined }),
+                (v) => v.charAt(0).toUpperCase() + v.slice(1),
+              )}
             {hasCr && (
               <>
                 {select("CR from", filter.crMin, CHALLENGE_RATINGS, (crMin) => setFilter({ crMin }), (v) => `CR ${v}`)}

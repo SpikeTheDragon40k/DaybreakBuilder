@@ -11,7 +11,7 @@
 import { itemCost } from "./currency.js";
 import { challengeValue, normalizeChallenge } from "./encounters.js";
 import { supersededIn2024 } from "./editions.js";
-import { getSetter, getSetters, type ElementDef } from "./model.js";
+import { ABILITIES, ABILITY_ABBR, getSetter, getSetters, type Ability, type ElementDef } from "./model.js";
 import type { ContentRegistry } from "./registry.js";
 import type { RulesEdition } from "./editions.js";
 
@@ -34,6 +34,30 @@ export interface CompendiumFacets {
   weight?: number;
   /** Challenge rating as written ("1/4", "5"). */
   challenge?: string;
+  /** Backgrounds (2024 rules): the ability scores the background can increase. */
+  abilities?: Ability[];
+}
+
+const ABBR_TO_ABILITY = new Map(ABILITIES.map((a) => [ABILITY_ABBR[a].toUpperCase(), a]));
+
+/**
+ * The ability scores a 2024 background can increase. Community content grants
+ * them as `ID_INTERNAL_ABILITY_SCORE_IMPROVEMENT_COMBINATION_INT_WIS_CHA` (some
+ * ids carry a trailing "_" or a suffix); a background without such a grant
+ * (2014 backgrounds, the custom background) returns none.
+ */
+export function backgroundAbilities(el: ElementDef): Ability[] {
+  const out = new Set<Ability>();
+  for (const r of el.rules) {
+    if (r.kind !== "grant") continue;
+    const m = /ABILITY_SCORE_IMPROVEMENT_COMBINATION_([A-Z_]+)/.exec(r.id);
+    if (!m) continue;
+    for (const part of m[1].split("_")) {
+      const a = ABBR_TO_ABILITY.get(part);
+      if (a) out.add(a);
+    }
+  }
+  return ABILITIES.filter((a) => out.has(a));
 }
 
 const gp = (el: ElementDef) => {
@@ -78,6 +102,10 @@ export function compendiumFacets(el: ElementDef): CompendiumFacets {
       const challenge = cr ? normalizeChallenge(cr) : "";
       return challenge ? { challenge } : {};
     }
+    case "Background": {
+      const abilities = backgroundAbilities(el);
+      return abilities.length ? { abilities } : {};
+    }
     default:
       return {};
   }
@@ -97,6 +125,8 @@ export interface CompendiumFilter {
   category?: string;
   crMin?: string;
   crMax?: string;
+  /** Backgrounds that can increase this ability score. */
+  ability?: Ability;
 }
 
 export function matchesFilter(el: ElementDef, f: CompendiumFilter, facets = compendiumFacets(el)): boolean {
@@ -111,6 +141,7 @@ export function matchesFilter(el: ElementDef, f: CompendiumFilter, facets = comp
   if (f.rarity && facets.rarity?.toLowerCase() !== f.rarity.toLowerCase()) return false;
   if (f.attunement !== undefined && !!facets.attunement !== f.attunement) return false;
   if (f.category && facets.category?.toLowerCase() !== f.category.toLowerCase()) return false;
+  if (f.ability && !facets.abilities?.includes(f.ability)) return false;
   if (f.crMin || f.crMax) {
     if (!facets.challenge) return false;
     const cr = challengeValue(facets.challenge);
