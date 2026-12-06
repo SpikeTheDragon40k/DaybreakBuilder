@@ -1,5 +1,5 @@
 import { LevelUpDialog } from "../components/LevelUpDialog";
-import { displayName, attackDetails, currencyValue, formatCurrency, formatModifier, formatPrice, itemName, logPlay, newPlayState, type StatPart } from "@daybreakbuilder/engine";
+import { displayName, attackDetails, currencyValue, formatCurrency, formatModifier, formatPrice, itemName, logPlay, newPlayState } from "@daybreakbuilder/engine";
 import { useState, type ReactNode } from "react";
 import { getPlatform, settings } from "../platform";
 import type { PaperSize, PdfStyle } from "../pdf/characterSheetPdf";
@@ -7,8 +7,7 @@ import { CompanionBlock, PendingCompanion } from "../components/CompanionBlock";
 import { Portrait } from "../components/Portrait";
 import { useCharacter } from "../state/app";
 import { useUnits } from "../units";
-
-const tip = (parts: StatPart[]) => parts.map((p) => `${p.source}: ${formatModifier(p.value)}`).join("\n");
+import { tip } from "../sheetFormat";
 
 export function SheetPage() {
   const { sheet, character, content, update, setPage } = useCharacter();

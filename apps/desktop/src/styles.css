@@ -2995,3 +2995,125 @@ button.swatch.on {
   font-size: 0.9rem;
   white-space: pre-wrap;
 }
+
+/* Play mode: reference sections */
+.play-section > summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.play-section > summary::-webkit-details-marker {
+  display: none;
+}
+.play-section > summary::before {
+  content: "▸";
+  color: var(--muted);
+  transition: transform 0.15s;
+}
+.play-section[open] > summary::before {
+  transform: rotate(90deg);
+}
+.play-section > summary h3 {
+  margin: 0;
+}
+.play-section[open] > summary {
+  margin-bottom: 0.5rem;
+}
+.play-abilities {
+  margin-bottom: 0.3rem;
+}
+.play-abilities .score {
+  line-height: 1;
+}
+.play-save {
+  margin-top: 0.3rem;
+  padding-top: 0.25rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+}
+.play-skills {
+  columns: 2;
+  column-gap: 1rem;
+}
+.play-skills li {
+  break-inside: avoid;
+}
+.play-passives,
+.play-note {
+  margin: 0.4rem 0 0;
+}
+.play-ref-tabs {
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0.5rem;
+}
+.play-ref-search {
+  width: 100%;
+  margin-bottom: 0.4rem;
+}
+.play-ref-filter {
+  margin: 0 0 0.4rem;
+}
+.play-ref-level h4 {
+  margin: 0.6rem 0 0.2rem;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+}
+.play-ref-list {
+  max-height: 28rem;
+  overflow-y: auto;
+}
+.play-ref-row {
+  border-top: 1px solid var(--border);
+}
+.play-ref-head {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.05rem;
+  width: 100%;
+  min-height: 2.5rem;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0.35rem 0.2rem;
+}
+.play-ref-head:hover {
+  background: var(--panel-2);
+}
+.play-ref-row.open .play-ref-head {
+  background: var(--accent-soft);
+}
+.play-ref-name {
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+.play-badge {
+  font-size: 0.7rem;
+  padding: 0 0.35rem;
+}
+.play-ref-text {
+  margin: 0;
+  padding: 0.4rem 0.2rem 0.6rem;
+}
+p.play-ref-text {
+  white-space: pre-line;
+}
+.play-ref-text .element-detail h3 {
+  display: none;
+}
+@media (max-width: 420px) {
+  .play-skills {
+    columns: 1;
+  }
+}

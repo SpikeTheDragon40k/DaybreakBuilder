@@ -5,7 +5,9 @@ import {
   currentHp,
   damageRoll,
   damageTotal,
+  compendiumFacets,
   exhaustionPenalty,
+  featureTiming,
   formatModifier,
   gainTempHp,
   heal,
@@ -15,6 +17,7 @@ import {
   MAX_EXHAUSTION,
   newPlayState,
   playResources,
+  playSpells,
   resolveAttack,
   shortRest,
   slotKey,
@@ -23,10 +26,16 @@ import {
   takeDamage,
   usesLeft,
   type AttackRow,
+  type CharacterSheet,
+  type ContentRegistry,
+  type FeatureTiming,
   type PlayState,
   type RulesEdition,
 } from "@daybreakbuilder/engine";
 import { useMemo, useState, type ReactNode } from "react";
+import { ElementDetail } from "../components/ElementDetail";
+import { settings } from "../platform";
+import { tip } from "../sheetFormat";
 import { Portrait } from "../components/Portrait";
 import { DEFAULT_TOKEN_COLOR } from "../portraits";
 import { useCharacter } from "../state/app";
@@ -37,7 +46,7 @@ const numberOrUndefined = (s: string) => (s.trim() === "" || !Number.isFinite(Nu
 
 /** Play mode: the character at the table. Dice are rolled for real; the page asks for the results. */
 export function PlayPage() {
-  const { sheet, character, update, setPage } = useCharacter();
+  const { sheet, character, content, update, setPage } = useCharacter();
   const play = character.state.play ?? newPlayState();
   const rules = character.state.rules;
   const res = useMemo(() => playResources(sheet), [sheet]);
@@ -91,6 +100,7 @@ export function PlayPage() {
               </div>
             ))}
           </section>
+          <AbilitiesBox sheet={sheet} penalty={exhaustionPenalty(play, rules)} />
           <Conditions play={play} rules={rules} toggle={toggle} />
         </div>
 
@@ -156,6 +166,8 @@ export function PlayPage() {
         </div>
 
         <div className="play-col">
+          <SkillsBox sheet={sheet} penalty={exhaustionPenalty(play, rules)} />
+          <ReferenceBox sheet={sheet} registry={content.registry} />
           <section className="box">
             <h3>Session log</h3>
             {play.log.length === 0 ? (
@@ -540,5 +552,196 @@ function Attack({ attacks, penalty, onLog }: { attacks: AttackRow[]; penalty: nu
         </div>
       )}
     </section>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Reference: abilities, saves, skills, features and spells, so the Sheet isn't needed at the table
+
+/** A box that can be folded away; whether it's open is remembered on this device. */
+function Section({ id, title, children }: { id: string; title: ReactNode; children: ReactNode }) {
+  const [open, setOpen] = useState(() => settings.get<boolean>(`play:open:${id}`, true));
+  return (
+    <details
+      className="box play-section"
+      open={open}
+      onToggle={(e) => {
+        const now = (e.target as HTMLDetailsElement).open;
+        setOpen(now);
+        settings.set(`play:open:${id}`, now);
+      }}
+    >
+      <summary>
+        <h3>{title}</h3>
+      </summary>
+      {children}
+    </details>
+  );
+}
+
+function PenaltyNote({ penalty }: { penalty: number }) {
+  return penalty > 0 ? <p className="muted small play-note">Exhaustion −{penalty} included.</p> : null;
+}
+
+function AbilitiesBox({ sheet, penalty }: { sheet: CharacterSheet; penalty: number }) {
+  return (
+    <Section id="abilities" title="Abilities & saves">
+      <div className="ability-boxes play-abilities">
+        {sheet.abilities.map((a) => {
+          const save = sheet.savingThrows.find((t) => t.ability === a.ability);
+          return (
+            <div key={a.ability} className="ability-box" title={tip(a.breakdown)}>
+              <div className="abbr">{a.abbr}</div>
+              <div className="mod">{formatModifier(a.modifier)}</div>
+              <div className="score muted small">{a.score}</div>
+              {save && (
+                <div className="play-save" title={tip(save.breakdown)}>
+                  <span className={`prof ${save.proficient ? "on" : ""}`} aria-label={save.proficient ? "Proficient" : undefined} /> Save{" "}
+                  <strong>{formatModifier(save.total - penalty)}</strong>
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </div>
+      <PenaltyNote penalty={penalty} />
+    </Section>
+  );
+}
+
+function SkillsBox({ sheet, penalty }: { sheet: CharacterSheet; penalty: number }) {
+  return (
+    <Section id="skills" title="Skills">
+      <ul className="checks play-skills">
+        {sheet.skills.map((k) => (
+          <li key={k.name} title={tip(k.breakdown)}>
+            <span className={`prof ${k.expertise ? "exp" : k.proficient ? "on" : ""}`} aria-label={k.expertise ? "Expertise" : k.proficient ? "Proficient" : undefined} />
+            <span className="val">{formatModifier(k.total - penalty)}</span> {k.name}
+            <span className="muted small">{k.ability.slice(0, 3)}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="small play-passives">
+        Passive Perception <strong>{sheet.passivePerception}</strong> · Insight <strong>{sheet.passiveInsight}</strong> · Investigation{" "}
+        <strong>{sheet.passiveInvestigation}</strong>
+      </p>
+      <PenaltyNote penalty={penalty} />
+    </Section>
+  );
+}
+
+const TIMINGS: { key: FeatureTiming | "all"; label: string }[] = [
+  { key: "all", label: "All" },
+  { key: "action", label: "Actions" },
+  { key: "bonus", label: "Bonus actions" },
+  { key: "reaction", label: "Reactions" },
+];
+
+const LEVEL_NAMES = ["Cantrips", "1st level", "2nd level", "3rd level", "4th level", "5th level", "6th level", "7th level", "8th level", "9th level"];
+
+function ReferenceBox({ sheet, registry }: { sheet: CharacterSheet; registry: ContentRegistry }) {
+  const spells = useMemo(() => playSpells(sheet), [sheet]);
+  const hasSpells = spells.length > 0;
+  const [chosenTab, setTab] = useState<"features" | "spells">(() => (settings.get<string>("play:reference", "features") === "spells" ? "spells" : "features"));
+  const tab = hasSpells ? chosenTab : "features";
+  const [query, setQuery] = useState("");
+  const [timing, setTiming] = useState<FeatureTiming | "all">("all");
+  const [openId, setOpenId] = useState<string | null>(null);
+  const units = useUnits();
+  if (!sheet.features.length && !hasSpells) return null;
+  const q = query.trim().toLowerCase();
+  const pick = (t: "features" | "spells") => {
+    setTab(t);
+    setOpenId(null);
+    settings.set("play:reference", t);
+  };
+
+  const features = sheet.features.filter(
+    (f) => (timing === "all" || featureTiming(f.action) === timing) && (!q || f.name.toLowerCase().includes(q) || f.text.toLowerCase().includes(q)),
+  );
+  const multiClass = new Set(spells.flatMap((l) => l.spells.map((s) => s.className))).size > 1;
+
+  return (
+    <Section id="reference" title="Features & spells">
+      {hasSpells && (
+        <nav className="subtabs play-ref-tabs" aria-label="Reference">
+          <button className={`subtab ${tab === "features" ? "active" : ""}`} aria-current={tab === "features" ? "page" : undefined} onClick={() => pick("features")}>
+            Features
+          </button>
+          <button className={`subtab ${tab === "spells" ? "active" : ""}`} aria-current={tab === "spells" ? "page" : undefined} onClick={() => pick("spells")}>
+            Spells
+          </button>
+        </nav>
+      )}
+      <input type="search" className="play-ref-search" placeholder={tab === "spells" ? "Search spells…" : "Search features…"} value={query} onChange={(e) => setQuery(e.target.value)} aria-label="Search" />
+
+      {tab === "features" ? (
+        <>
+          <div className="chips play-ref-filter" role="group" aria-label="When it's used">
+            {TIMINGS.map((t) => (
+              <button key={t.key} className={`chip ${timing === t.key ? "on" : ""}`} aria-pressed={timing === t.key} onClick={() => setTiming(t.key)}>
+                {t.label}
+              </button>
+            ))}
+          </div>
+          {features.length === 0 ? (
+            <p className="muted small">No matching features.</p>
+          ) : (
+            <ul className="plain play-ref-list">
+              {features.map((f) => {
+                const open = openId === f.id;
+                return (
+                  <li key={f.id} className={`play-ref-row ${open ? "open" : ""}`}>
+                    <button className="play-ref-head" aria-expanded={open} onClick={() => setOpenId(open ? null : f.id)}>
+                      <span className="play-ref-name">{f.name}</span>
+                      <span className="muted small">{[f.action, f.usage && units.text(f.usage), f.origin].filter(Boolean).join(" · ")}</span>
+                    </button>
+                    {open && <p className="play-ref-text">{units.text(f.text) || "No description."}</p>}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </>
+      ) : (
+        spells.map((lvl) => {
+          const list = lvl.spells.filter((sp) => !q || sp.name.toLowerCase().includes(q));
+          if (!list.length) return null;
+          return (
+            <section key={lvl.level} className="play-ref-level">
+              <h4>{LEVEL_NAMES[lvl.level] ?? `Level ${lvl.level}`}</h4>
+              <ul className="plain play-ref-list">
+                {list.map((sp) => {
+                  const key = `${sp.className}|${sp.id}`;
+                  const open = openId === key;
+                  const el = registry.get(sp.id);
+                  const facets = el ? compendiumFacets(el) : {};
+                  return (
+                    <li key={key} className={`play-ref-row ${open ? "open" : ""}`}>
+                      <button className="play-ref-head" aria-expanded={open} onClick={() => setOpenId(open ? null : key)}>
+                        <span className="play-ref-name">
+                          {sp.name}
+                          {facets.concentration && <span className="badge play-badge" title="Concentration">C</span>}
+                          {facets.ritual && <span className="badge play-badge" title="Ritual">R</span>}
+                        </span>
+                        <span className="muted small">{[multiClass && sp.className, sp.alwaysPrepared && lvl.level > 0 && "always prepared"].filter(Boolean).join(" · ")}</span>
+                      </button>
+                      {open && (
+                        <div className="play-ref-text">
+                          <p className="small muted">
+                            {sp.className}: save DC {sp.dc}, spell attack {formatModifier(sp.attack)}
+                          </p>
+                          {el ? <ElementDetail element={el} registry={registry} /> : <p className="muted">Not in the loaded content.</p>}
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            </section>
+          );
+        })
+      )}
+    </Section>
   );
 }
