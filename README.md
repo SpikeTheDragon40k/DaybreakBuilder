@@ -123,6 +123,7 @@ Play), with Undo, Redo, the change history and *Close*.
 
 1. **Content** tab → *Download* (prefilled with the 2024-rules index; *Aurora Legacy: everything* switches to the full one) or *Import XML files…*. In the desktop app
    you can also drop XML files into `Documents/DaybreakBuilder/custom` (like Aurora's custom folder) and press *Rescan*.
+   To write your own content, see [Adding your own content (homebrew)](docs/homebrew.md).
 2. **Characters** → *New character* (or *Import…* an Aurora `.dnd5e` file).
 3. **Build**: choose class and levels, ability scores, and work through the choices. Red dots mark open choices.
    The choice lists can be searched and filtered by source; the background list also by the ability score a 2024
@@ -250,6 +251,9 @@ AuroraLegacy; to pick up upstream changes, merge them into `dnd-2024`. *Aurora L
 with every book, 2014 and 2024.
 
 ## Writing and converting content
+
+New to the format? [docs/homebrew.md](docs/homebrew.md) walks through a small homebrew file (a feat, a magic item
+and a spell): how to load it, what each part does, and how to share it.
 
 Check your own XML (homebrew, or books you own converted for personal use) before loading it:
 
