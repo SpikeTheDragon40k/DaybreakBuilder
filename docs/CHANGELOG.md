@@ -4,6 +4,11 @@ Everything DaybreakBuilder has gained, release by release, with the pull request
 The planned work is in [SUGGESTIONS.md](SUGGESTIONS.md); the content changes made in the separate content repository
 are at the end.
 
+## Unreleased
+
+- **Homebrew guide** ([docs/homebrew.md](homebrew.md)): writing your own content step by step, with an example file
+  (a feat, a magic item and a spell) that a test keeps working.
+
 ## 2.5.4
 
 - **Dependency updates**: DOMPurify 3.5.1 (clears two `npm audit` advisories for an option the app doesn't use), plus

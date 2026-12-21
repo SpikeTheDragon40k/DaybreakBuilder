@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<elements>
+	<info>
+		<name>My Homebrew</name>
+		<description>A feat, a magic item and a spell for my table.</description>
+		<author>Your Name</author>
+	</info>
+
+	<element name="Watchful Sentry" type="Feat" source="My Homebrew" id="ID_MYHB_FEAT_WATCHFUL_SENTRY">
+		<prerequisite>Wisdom 13 or higher</prerequisite>
+		<requirements>[wis:13]</requirements>
+		<description>
+			<p>Long nights on watch have sharpened your senses.</p>
+			<ul>
+				<li>Increase your Wisdom score by 1, to a maximum of 20.</li>
+				<li>You gain a +5 bonus to your passive Wisdom (Perception) score.</li>
+			</ul>
+		</description>
+		<sheet>
+			<description>+5 to passive Perception.</description>
+		</sheet>
+		<rules>
+			<stat name="wisdom" value="1" />
+			<stat name="perception:passive" value="5" />
+		</rules>
+	</element>
+
+	<element name="Cloak of First Light" type="Magic Item" source="My Homebrew" id="ID_MYHB_MAGIC_ITEM_CLOAK_OF_FIRST_LIGHT">
+		<description>
+			<p>This pale gold cloak glows faintly at dawn. While wearing it, you gain a +1 bonus to Armor Class and to Dexterity saving throws.</p>
+		</description>
+		<setters>
+			<set name="category">Wondrous Items</set>
+			<set name="type">Wondrous item</set>
+			<set name="rarity">Uncommon</set>
+			<set name="attunement">true</set>
+			<set name="cost" currency="gp">500</set>
+			<set name="slot">shoulders</set>
+		</setters>
+		<rules>
+			<stat name="ac:misc" value="1" />
+			<stat name="dexterity:save:misc" value="1" />
+		</rules>
+	</element>
+
+	<element name="Sunrise Spark" type="Spell" source="My Homebrew" id="ID_MYHB_SPELL_SUNRISE_SPARK">
+		<supports>Cleric, Sorcerer, Wizard</supports>
+		<description>
+			<p>A mote of dawn light streaks toward a creature you can see within range. Make a ranged spell attack. On a hit, the target takes 1d10 radiant damage and sheds dim light in a 5-foot radius until the start of your next turn.</p>
+			<p><b><i>Cantrip Upgrade.</i></b> The damage increases by 1d10 when you reach levels 5 (2d10), 11 (3d10) and 17 (4d10).</p>
+		</description>
+		<setters>
+			<set name="level">0</set>
+			<set name="school">Evocation</set>
+			<set name="time">1 action</set>
+			<set name="range">60 feet</set>
+			<set name="duration">Instantaneous</set>
+			<set name="hasVerbalComponent">true</set>
+			<set name="hasSomaticComponent">true</set>
+			<set name="hasMaterialComponent">false</set>
+			<set name="isConcentration">false</set>
+			<set name="isRitual">false</set>
+		</setters>
+	</element>
+</elements>
