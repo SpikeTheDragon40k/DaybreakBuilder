@@ -4,7 +4,7 @@ Everything DaybreakBuilder has gained, release by release, with the pull request
 The planned work is in [SUGGESTIONS.md](SUGGESTIONS.md); the content changes made in the separate content repository
 are at the end.
 
-## Unreleased
+## 2.5.5
 
 - **Homebrew guide** ([docs/homebrew.md](homebrew.md)): writing your own content step by step, with an example file
   (a feat, a magic item and a spell) that a test keeps working.
